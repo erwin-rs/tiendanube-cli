@@ -1,15 +1,10 @@
-# AGENTS.md
+# Working with Tiendanube and Cli-craft
 
-## 1. If a user asked you to install, update, or connect this MCP server
+## Agent setup
 
-The end user is typically non-technical and may be afraid to open a terminal or edit files. Execute [guides/AGENT_INSTALL.md](guides/AGENT_INSTALL.md) end-to-end yourself on the machine running **Claude Code**, **Codex**, or **Antigravity** (Desktop or `agy`) — never hand shell commands back to the user:
+Follow [SKILL.md](SKILL.md) and [guides/AGENT_INSTALL.md](guides/AGENT_INSTALL.md). Handle downloads, checksums and commands on the user's behalf. Never ask for access tokens or secrets in chat. Reuse an authorized profile. Request only necessary permissions and explain any missing scope first. The CLI works directly. Preserve existing MCP profiles and register a client only when requested.
 
-1. **Check for existing credentials first (`%APPDATA%\tiendanube-mcp\credentials.json` on Windows, `~/.config/tiendanube-mcp/credentials.json` on Linux/macOS).** If updating an existing installation, **NEVER rotate keys, create a new app, or re-authorize**: download and verify the latest release binary, replace the executable, run `tiendanube-mcp doctor --no-probe --json`, and run `tiendanube-mcp install --client <claude-code|codex|antigravity|all> --json`.
-2. For a fresh install, ask permission **once** in plain friendly language, explaining that you will guide them step-by-step to obtain credentials with **full read and write access** (there is no read-only mode), ask them for the keys, save and handle them locally yourself, and configure their AI app without them opening any terminal.
-3. Identify which client received the request (`claude-code`, `codex`, `antigravity`, `agy`, or `all`), download the native release binary and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/fedeclavero/tiendanube-mcp/releases/latest), verify the SHA-256 hash, extract into a stable user folder (`%LOCALAPPDATA%\Programs\tiendanube-mcp` on Windows, `~/.local/bin` on macOS/Linux), and confirm `tiendanube-mcp --version`.
-4. If no valid credentials exist yet, guide the merchant click-by-click ([guides/GETTING_CREDENTIALS.md](guides/GETTING_CREDENTIALS.md)) to enable **ALL available read and write permissions**, ask them for the credentials, and save them yourself via `tiendanube-mcp configure --store-id <ID> --token-stdin --json` or `tiendanube-mcp login --client-id <APP_ID> --client-secret-stdin --json` (cleaning temp variables right after; never commit keys or repeat them in your final summary).
-5. Register the server using `tiendanube-mcp install --client <claude-code|codex|antigravity|agy|all> --json` (never edit JSON/TOML client configs by hand). Verify `ok: true` and `launch_check.ok: true`.
-6. Run `tiendanube-mcp doctor --json` and fix any `nextSteps` yourself. Tell the user simply to close and reopen their AI app (or press *Refresh* in Antigravity), then call `tiendanube_start_here` and `tiendanube_store_get`.
+For store work use `cli-craft-tiendanube tools -s QUERY --json`, `describe NAME` and `call NAME`. The original tool names below also work with `call`. Keep actual writes separate from schema checks with `--dry-run`.
 
 ## 2. If this MCP is already connected and you must work on the user's store
 
@@ -36,8 +31,8 @@ Rules: i18n text fields are language objects (`{"es": "..."}`); price, SKU, weig
   - `cargo test --locked --all-targets`
   - `cargo package --locked --no-verify`
 - Layout:
-  - `src/main.rs` — CLI entry point (`serve`, `onboard`, `configure`, `login`, `install`, `uninstall`, `clients`, `doctor`, `http-token`, `tools-doc`) and default stdio/HTTP dispatch.
-  - `src/server.rs` — MCP server (`rmcp`), JSON Schema input validation + defaults, 199 tool dispatch, 4 Markdown resources.
+  - `src/main.rs`, `src/cli_exec.rs`, `src/cli_craft/` — portable Cli-craft interface and CLI entry point (`serve`, `onboard`, `configure`, `login`, `install`, `uninstall`, `clients`, `doctor`, `http-token`, `tools-doc`) and default stdio/HTTP dispatch.
+  - `src/server.rs` — MCP server (`rmcp`), JSON Schema input validation + defaults, 248 tool dispatch, 4 Markdown resources.
   - `src/http.rs` — Streamable HTTP transport (loopback-only, `Host`/`Origin` validation, Bearer + `/mcp/{token}` + `/t/{token}/mcp`, token rotation, local files disabled).
   - `src/client.rs` — Tiendanube/Nuvemshop HTTPS client (dual auth headers, leaky-bucket rate-limit pacing, safe GET-only 429 retries, secret stripping, route validation).
   - `src/catalog.rs` — Declarative catalog runner backed by `src/data/endpoints.json` and `src/data/mcp_contract.json`.

@@ -1,0 +1,975 @@
+{
+  "start-here": {},
+  "find-tool": {
+    "query": "42"
+  },
+  "get-recipe": {},
+  "doctor": {},
+  "api-request": {
+    "path": "/store"
+  },
+  "product-image-add-from-file": {
+    "product_id": "42",
+    "file_path": "42"
+  },
+  "create-combo": {
+    "name": "42",
+    "components": [
+      {
+        "product_id": "42"
+      }
+    ]
+  },
+  "store-get": {},
+  "store-media-quotas-get": {},
+  "catalog-audit": {},
+  "products-list": {},
+  "products-get": {
+    "id": "42"
+  },
+  "products-get-by-sku": {
+    "sku": "42"
+  },
+  "products-create": {
+    "name": {
+      "es": "Ejemplo"
+    }
+  },
+  "products-update": {
+    "id": "42"
+  },
+  "products-delete": {
+    "id": "42"
+  },
+  "products-batch-stock-price": {
+    "items": [
+      {
+        "id": 42
+      }
+    ]
+  },
+  "variants-list": {
+    "product_id": "42"
+  },
+  "variants-get": {
+    "product_id": "42",
+    "id": "42"
+  },
+  "variants-create": {
+    "product_id": "42"
+  },
+  "variants-update": {
+    "product_id": "42",
+    "id": "42"
+  },
+  "variants-batch-replace": {
+    "product_id": "42",
+    "variants": [
+      {
+        "id": 42
+      }
+    ]
+  },
+  "variants-batch-update": {
+    "product_id": "42",
+    "variants": [
+      {
+        "id": 42
+      }
+    ]
+  },
+  "variants-delete": {
+    "product_id": "42",
+    "id": "42"
+  },
+  "variants-update-stock": {
+    "product_id": "42",
+    "action": "replace",
+    "value": 1
+  },
+  "product-images-list": {
+    "product_id": "42"
+  },
+  "product-images-get": {
+    "product_id": "42",
+    "id": "42"
+  },
+  "product-images-create": {
+    "product_id": "42"
+  },
+  "product-images-upload-unattached": {},
+  "product-images-update": {
+    "product_id": "42",
+    "id": "42"
+  },
+  "product-images-delete": {
+    "product_id": "42",
+    "id": "42"
+  },
+  "categories-list": {},
+  "categories-get": {
+    "id": "42"
+  },
+  "categories-create": {
+    "name": {
+      "es": "Ejemplo"
+    }
+  },
+  "categories-update": {
+    "id": "42"
+  },
+  "categories-delete": {
+    "id": "42"
+  },
+  "kits-get": {
+    "id": "42"
+  },
+  "price-tables-list": {},
+  "price-tables-get": {
+    "id": "42"
+  },
+  "price-tables-create": {
+    "name": "42"
+  },
+  "price-tables-update": {
+    "id": "42"
+  },
+  "price-tables-delete": {
+    "id": "42"
+  },
+  "price-tables-categories-list": {
+    "table_id": "42"
+  },
+  "price-tables-categories-add": {
+    "table_id": "42",
+    "payload": {
+      "id": 42
+    }
+  },
+  "price-tables-categories-update": {
+    "table_id": "42",
+    "payload": {
+      "id": 42
+    }
+  },
+  "price-tables-categories-remove": {
+    "table_id": "42"
+  },
+  "price-tables-variants-list": {
+    "table_id": "42"
+  },
+  "price-tables-variants-add": {
+    "table_id": "42",
+    "payload": {
+      "id": 42
+    }
+  },
+  "price-tables-variants-update": {
+    "table_id": "42",
+    "payload": {
+      "id": 42
+    }
+  },
+  "price-tables-variants-remove": {
+    "table_id": "42"
+  },
+  "price-tables-customers-list": {
+    "table_id": "42"
+  },
+  "price-tables-customers-add": {
+    "table_id": "42",
+    "payload": {
+      "id": 42
+    }
+  },
+  "price-tables-customers-remove": {
+    "table_id": "42"
+  },
+  "orders-list": {},
+  "orders-get": {
+    "id": "42"
+  },
+  "orders-create": {
+    "products": [
+      {
+        "id": 42
+      }
+    ]
+  },
+  "orders-update": {
+    "id": "42"
+  },
+  "orders-close": {
+    "id": "42"
+  },
+  "orders-open": {
+    "id": "42"
+  },
+  "orders-cancel": {
+    "id": "42"
+  },
+  "orders-history-values-get": {
+    "id": "42"
+  },
+  "orders-history-editions-get": {
+    "id": "42"
+  },
+  "orders-subscriptions-get": {
+    "id": "42"
+  },
+  "orders-invoices-list": {
+    "id": "42"
+  },
+  "orders-invoices-create": {
+    "id": "42",
+    "invoice": {
+      "id": 42
+    }
+  },
+  "draft-orders-list": {},
+  "draft-orders-get": {
+    "id": "42"
+  },
+  "draft-orders-create": {},
+  "draft-orders-update": {
+    "id": "42"
+  },
+  "draft-orders-confirm": {
+    "id": "42"
+  },
+  "draft-orders-delete": {
+    "id": "42"
+  },
+  "fulfillment-orders-list": {
+    "order_id": "42"
+  },
+  "fulfillment-orders-get": {
+    "order_id": "42",
+    "id": "42"
+  },
+  "fulfillment-orders-update": {
+    "order_id": "42",
+    "id": "42"
+  },
+  "fulfillment-orders-delete": {
+    "order_id": "42",
+    "id": "42"
+  },
+  "fulfillment-tracking-events-create": {
+    "order_id": "42",
+    "id": "42",
+    "event": {
+      "id": 42
+    }
+  },
+  "fulfillment-tracking-events-update": {
+    "order_id": "42",
+    "id": "42",
+    "event_id": "42",
+    "event": {
+      "id": 42
+    }
+  },
+  "fulfillment-tracking-events-delete": {
+    "order_id": "42",
+    "id": "42",
+    "event_id": "42"
+  },
+  "carts-get": {
+    "id": "42"
+  },
+  "carts-delete-line-item": {
+    "id": "42",
+    "line_item_id": "42"
+  },
+  "carts-delete-coupon": {
+    "id": "42",
+    "coupon_id": "42"
+  },
+  "abandoned-checkouts-list": {},
+  "abandoned-checkouts-get": {
+    "id": "42"
+  },
+  "abandoned-checkouts-apply-coupon": {
+    "id": "42",
+    "coupon_id": "42"
+  },
+  "customers-list": {},
+  "customers-get": {
+    "id": "42"
+  },
+  "customers-create": {
+    "name": "42",
+    "email": "demo@example.com"
+  },
+  "customers-update": {
+    "id": "42"
+  },
+  "customers-delete": {
+    "id": "42"
+  },
+  "coupons-list": {},
+  "coupons-get": {
+    "id": "42"
+  },
+  "coupons-create": {
+    "code": "42",
+    "type": "percentage"
+  },
+  "coupons-update": {
+    "id": "42"
+  },
+  "coupons-delete": {
+    "id": "42"
+  },
+  "promotions-list": {},
+  "promotions-get": {
+    "id": "42"
+  },
+  "promotions-create": {
+    "promotion": {
+      "id": 42
+    }
+  },
+  "promotions-delete": {
+    "id": "42"
+  },
+  "discounts-callbacks-upsert": {
+    "callback": {
+      "id": 42
+    }
+  },
+  "discounts-callbacks-delete": {},
+  "locations-list": {},
+  "locations-get": {
+    "id": "42"
+  },
+  "locations-create": {
+    "name": {
+      "es": "Ejemplo"
+    }
+  },
+  "locations-update": {
+    "id": "42"
+  },
+  "locations-delete": {
+    "id": "42"
+  },
+  "locations-update-priorities": {
+    "priorities": {
+      "id": 42
+    }
+  },
+  "locations-set-default": {
+    "id": "42"
+  },
+  "locations-inventory-levels-list": {
+    "id": "42"
+  },
+  "shipping-carriers-list": {},
+  "shipping-carriers-get": {
+    "id": "42"
+  },
+  "shipping-carriers-create": {
+    "name": "42",
+    "callback_url": "42"
+  },
+  "shipping-carriers-update": {
+    "id": "42"
+  },
+  "shipping-carriers-delete": {
+    "id": "42"
+  },
+  "shipping-carrier-options-list": {
+    "carrier_id": "42"
+  },
+  "shipping-carrier-options-get": {
+    "carrier_id": "42",
+    "option_id": "42"
+  },
+  "shipping-carrier-options-create": {
+    "carrier_id": "42",
+    "option": {
+      "id": 42
+    }
+  },
+  "shipping-carrier-options-update": {
+    "carrier_id": "42",
+    "option_id": "42",
+    "option": {
+      "id": 42
+    }
+  },
+  "shipping-carrier-options-delete": {
+    "carrier_id": "42",
+    "option_id": "42"
+  },
+  "order-fulfillments-list": {
+    "order_id": "42"
+  },
+  "order-fulfillments-get": {
+    "order_id": "42",
+    "id": "42"
+  },
+  "order-fulfillments-create": {
+    "order_id": "42",
+    "fulfillment": {
+      "id": 42
+    }
+  },
+  "order-fulfillments-delete": {
+    "order_id": "42",
+    "id": "42"
+  },
+  "business-rules-upsert": {
+    "domain": "payments",
+    "rules": {
+      "id": 42
+    }
+  },
+  "payment-providers-list": {},
+  "payment-providers-get": {
+    "id": "42"
+  },
+  "payment-providers-create": {
+    "name": "42"
+  },
+  "payment-providers-update": {
+    "id": "42"
+  },
+  "payment-providers-delete": {
+    "id": "42"
+  },
+  "payment-options-list": {},
+  "payment-provider-options-list": {},
+  "transactions-list": {
+    "order_id": "42"
+  },
+  "transactions-get": {
+    "order_id": "42",
+    "id": "42"
+  },
+  "transactions-create": {
+    "order_id": "42",
+    "transaction": {
+      "id": 42
+    }
+  },
+  "transaction-events-create": {
+    "order_id": "42",
+    "transaction_id": "42",
+    "event": {
+      "id": 42
+    }
+  },
+  "disputes-create": {
+    "order_id": "42",
+    "transaction_id": "42",
+    "dispute": {
+      "id": 42
+    }
+  },
+  "disputes-update": {
+    "order_id": "42",
+    "transaction_id": "42",
+    "dispute_id": "42",
+    "dispute": {
+      "id": 42
+    }
+  },
+  "disputes-get": {
+    "order_id": "42",
+    "transaction_id": "42",
+    "dispute_id": "42"
+  },
+  "external-invoices-list": {
+    "order_id": "42"
+  },
+  "external-invoices-get": {
+    "order_id": "42",
+    "key": "42"
+  },
+  "external-invoices-create": {
+    "order_id": "42",
+    "key": "42"
+  },
+  "external-invoices-update": {
+    "order_id": "42",
+    "key": "42"
+  },
+  "external-invoices-delete": {
+    "order_id": "42",
+    "key": "42"
+  },
+  "billing-plans-create": {
+    "plan": {
+      "id": 42
+    }
+  },
+  "billing-plans-update": {
+    "plan_id": "42",
+    "plan": {
+      "id": 42
+    }
+  },
+  "billing-plans-delete": {
+    "plan_id": "42"
+  },
+  "billing-subscriptions-get": {
+    "service_id": "42"
+  },
+  "billing-subscriptions-update": {
+    "service_id": "42",
+    "subscription": {
+      "id": 42
+    }
+  },
+  "billing-charges-create": {
+    "service_id": "42",
+    "charge": {
+      "id": 42
+    }
+  },
+  "pages-list": {},
+  "pages-get": {
+    "pageID": "42"
+  },
+  "pages-create": {
+    "i18n": {
+      "id": 42
+    }
+  },
+  "pages-update": {
+    "pageID": "42"
+  },
+  "pages-delete": {
+    "pageID": "42"
+  },
+  "blogs-list": {},
+  "blog-posts-list": {
+    "blog_id": "42"
+  },
+  "email-templates-list": {},
+  "email-templates-get": {
+    "templateID": "42"
+  },
+  "email-templates-update": {
+    "templateID": "42"
+  },
+  "scripts-list": {},
+  "scripts-get": {
+    "id": "42"
+  },
+  "scripts-create": {
+    "script_id": "42"
+  },
+  "scripts-update": {
+    "id": "42"
+  },
+  "scripts-delete": {
+    "id": "42"
+  },
+  "metafields-list-by-resource": {
+    "owner_resource": "Product"
+  },
+  "metafields-get": {
+    "id": "42"
+  },
+  "metafields-create": {
+    "namespace": "42",
+    "key": "42",
+    "value": "42",
+    "owner_resource": "Product",
+    "owner_id": "42"
+  },
+  "metafields-update": {
+    "id": "42"
+  },
+  "metafields-delete": {
+    "id": "42"
+  },
+  "custom-fields-create": {
+    "entity": "categories",
+    "name": "42",
+    "value_type": "text"
+  },
+  "custom-fields-list": {
+    "entity": "categories"
+  },
+  "custom-fields-get": {
+    "entity": "categories",
+    "custom_field_id": "42"
+  },
+  "custom-fields-update": {
+    "entity": "categories",
+    "custom_field_id": "42"
+  },
+  "custom-fields-delete": {
+    "entity": "categories",
+    "custom_field_id": "42"
+  },
+  "custom-fields-get-by-entity-id": {
+    "entity": "categories",
+    "entity_id": "42"
+  },
+  "custom-fields-list-owners": {
+    "entity": "categories",
+    "custom_field_id": "42"
+  },
+  "custom-fields-set-values": {
+    "entity": "categories",
+    "entity_id": "42",
+    "values": {
+      "id": 42
+    }
+  },
+  "custom-field-defs-create": {
+    "entity": "categories",
+    "definition": {
+      "id": 42
+    }
+  },
+  "custom-field-defs-list": {
+    "entity": "categories"
+  },
+  "custom-field-defs-get": {
+    "entity": "categories",
+    "namespace": "42",
+    "slug": "42"
+  },
+  "custom-field-defs-delete": {
+    "entity": "categories",
+    "namespace": "42",
+    "slug": "42"
+  },
+  "custom-field-capabilities-list": {
+    "entity": "categories",
+    "namespace": "42",
+    "slug": "42"
+  },
+  "custom-field-capabilities-add": {
+    "entity": "categories",
+    "namespace": "42",
+    "slug": "42",
+    "capability": {
+      "id": 42
+    }
+  },
+  "custom-field-capabilities-remove": {
+    "entity": "categories",
+    "namespace": "42",
+    "slug": "42"
+  },
+  "custom-objects-create": {
+    "definition": {
+      "id": 42
+    }
+  },
+  "custom-objects-list": {},
+  "custom-objects-get": {
+    "namespace": "42",
+    "slug": "42"
+  },
+  "custom-objects-update": {
+    "namespace": "42",
+    "slug": "42",
+    "definition": {
+      "id": 42
+    }
+  },
+  "custom-objects-delete": {
+    "namespace": "42",
+    "slug": "42"
+  },
+  "custom-object-entries-create": {
+    "namespace": "42",
+    "slug": "42",
+    "entry": {
+      "id": 42
+    }
+  },
+  "custom-object-entries-list": {
+    "namespace": "42",
+    "slug": "42"
+  },
+  "custom-object-entries-get": {
+    "namespace": "42",
+    "slug": "42",
+    "entrySlug": "42"
+  },
+  "custom-object-entries-update": {
+    "namespace": "42",
+    "slug": "42",
+    "entrySlug": "42",
+    "entry": {
+      "id": 42
+    }
+  },
+  "custom-object-entries-delete": {
+    "namespace": "42",
+    "slug": "42",
+    "entrySlug": "42"
+  },
+  "webhooks-list": {},
+  "webhooks-get": {
+    "id": "42"
+  },
+  "webhooks-create": {
+    "url": "https://example.com",
+    "event": "app/uninstalled"
+  },
+  "webhooks-update": {
+    "id": "42"
+  },
+  "webhooks-delete": {
+    "id": "42"
+  },
+  "oauth-exchange-code": {},
+  "store-media-presign": {
+    "original_filename": "42",
+    "mime_type": "image/jpeg",
+    "file_size_bytes": 1
+  },
+  "store-media-confirm": {
+    "id": 1,
+    "original_filename": "42",
+    "mime_type": "image/jpeg",
+    "file_size_bytes": 1
+  },
+  "store-media-list": {},
+  "store-media-get": {
+    "id": 1
+  },
+  "store-media-update": {
+    "id": 1,
+    "alt_text": "42"
+  },
+  "store-media-delete": {
+    "id": 1
+  },
+  "blog-posts-get": {
+    "blog_id": 1,
+    "post_id": 1
+  },
+  "blog-posts-create": {
+    "blog_id": 1,
+    "metadata": {
+      "language": "42",
+      "title": "42",
+      "summary": "42",
+      "seo_title": "42",
+      "seo_description": "42",
+      "handle": "42"
+    }
+  },
+  "blog-posts-update": {
+    "blog_id": 1,
+    "post_id": 1,
+    "metadata": {
+      "language": "42",
+      "title": "42",
+      "summary": "42",
+      "seo_title": "42",
+      "seo_description": "42",
+      "handle": "42"
+    }
+  },
+  "blog-posts-delete": {
+    "blog_id": 1,
+    "post_id": 1
+  },
+  "blog-posts-publish": {
+    "blog_id": 1,
+    "post_id": 1
+  },
+  "blog-posts-unpublish": {
+    "blog_id": 1,
+    "post_id": 1
+  },
+  "blog-posts-media": {
+    "blog_id": 1,
+    "file": "demo.png"
+  },
+  "blog-posts-thumbnail": {
+    "blog_id": 1,
+    "file": "demo.png"
+  },
+  "fulfillment-orders-split": {
+    "order_id": 1,
+    "id": 1,
+    "payload": [
+      {
+        "id": 42
+      }
+    ]
+  },
+  "fulfillment-tracking-events-list": {
+    "order_id": 1,
+    "id": 1
+  },
+  "fulfillment-tracking-events-get": {
+    "order_id": 1,
+    "id": 1,
+    "event_id": 1
+  },
+  "fulfillment-labels-create": {
+    "payload": [
+      {
+        "id": 42
+      }
+    ]
+  },
+  "fulfillment-labels-update": {
+    "id": 1,
+    "label_id": 1,
+    "payload": {
+      "id": 42
+    }
+  },
+  "fulfillment-labels-status": {
+    "payload": [
+      {
+        "id": 42
+      }
+    ]
+  },
+  "fulfillment-labels-download": {
+    "id": 1,
+    "label_id": 1
+  },
+  "shipping-options-list": {},
+  "business-rules-remove": {
+    "domain": 1,
+    "events": "payments/before-filter"
+  },
+  "orders-edit": {
+    "id": 1,
+    "payload": {
+      "id": 42
+    }
+  },
+  "orders-invoices-get": {
+    "order_id": 1,
+    "key": 1
+  },
+  "coupons-eligibility-remove": {
+    "id": 1,
+    "owner": 1,
+    "restriction_id": 1
+  },
+  "promotions-update": {
+    "id": 1,
+    "payload": {
+      "id": 42
+    }
+  },
+  "promotions-delete-all": {
+    "confirm": true
+  },
+  "subscriptions-by-concept-get": {
+    "concept_code": 1,
+    "service_id": 1
+  },
+  "subscriptions-by-concept-update": {
+    "concept_code": 1,
+    "service_id": 1,
+    "payload": {
+      "id": 42
+    }
+  },
+  "price-tables-category-get": {
+    "table_id": 1,
+    "id": 1
+  },
+  "price-tables-category-delete": {
+    "table_id": 1,
+    "id": 1
+  },
+  "price-tables-product-variants-set": {
+    "table_id": 1,
+    "payload": [
+      {
+        "id": 42
+      }
+    ]
+  },
+  "price-tables-product-variants-list": {
+    "table_id": 1
+  },
+  "price-tables-product-variant-get": {
+    "table_id": 1,
+    "id": 1
+  },
+  "price-tables-product-variant-delete": {
+    "table_id": 1,
+    "id": 1
+  },
+  "price-tables-customer-get": {
+    "id": 1
+  },
+  "price-tables-customers-append": {
+    "table_id": 1,
+    "payload": [
+      "42"
+    ]
+  },
+  "price-tables-customers-approve": {
+    "table_id": 1,
+    "payload": [
+      "42"
+    ]
+  },
+  "price-tables-customer-delete": {
+    "table_id": 1,
+    "id": 1
+  },
+  "custom-field-definition-create": {
+    "entity": "products",
+    "namespace": 1,
+    "payload": {
+      "id": 42
+    }
+  },
+  "custom-field-definitions-in-namespace": {
+    "entity": "products",
+    "namespace": 1
+  },
+  "custom-field-capability-delete": {
+    "entity": "products",
+    "namespace": 1,
+    "slug": 1,
+    "capability": 1
+  },
+  "custom-field-values-in-namespace": {
+    "entity": "products",
+    "entity_id": 1,
+    "namespace": 1
+  },
+  "custom-field-value-set": {
+    "entity": "products",
+    "entity_id": 1,
+    "namespace": 1,
+    "slug": 1,
+    "value": "42"
+  },
+  "custom-field-value-delete": {
+    "entity": "products",
+    "entity_id": 1,
+    "namespace": 1,
+    "slug": 1
+  },
+  "custom-field-owners-by-slug": {
+    "entity": "products",
+    "namespace": 1,
+    "slug": 1
+  },
+  "custom-object-definition-create": {
+    "namespace": 1,
+    "payload": {
+      "id": 42
+    }
+  },
+  "custom-objects-in-namespace": {
+    "namespace": 1
+  }
+}

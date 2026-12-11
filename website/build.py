@@ -1,0 +1,214 @@
+"""Generate the static GitHub Pages tree from the checked-in CLI contract. Run from repo root."""
+from pathlib import Path
+from html import escape as esc
+import json
+from collections import defaultdict
+
+base='https://fedeclavero.github.io/tiendanube-mcp/'
+repo='https://github.com/fedeclavero/tiendanube-mcp'
+release=repo+'/releases/latest'
+guide=repo+'/blob/main/SKILL.md'
+docs=Path('docs')
+contract=json.loads(Path('src/data/mcp_contract.json').read_text())['tools']
+endpoints={e['name']:e for e in json.loads(Path('src/data/endpoints.json').read_text())}
+n=len(contract)
+pages={}
+homes={'es':'es/','en':'','pt-BR':'pt-br/'}
+titles={'es':'Cli-craft para Tiendanube | Stock y pedidos con tu agente de IA','en':'Tiendanube CLI for AI agents | Inventory and orders with Cli-craft','pt-BR':'Cli-craft para Nuvemshop | Estoque e pedidos com seu agente de IA'}
+links={'conectar':'Conectar','stock':'Stock','pedidos':'Pedidos','precios':'Precios','comandos':'Comandos'}
+def url(k):return base+'es/'+k+'/'
+def add_page(path,title,description,body,lang='es'):
+    home=path in homes.values()
+    locale={'en':'en_US','es':'es_AR','pt-BR':'pt_BR'}[lang]
+    here=base+path
+    root='../'*path.count('/') or './'
+    def link(href,name):
+        current=' aria-current="page"' if href==here else ''
+        return f'<a href="{href}"{current}>{name}</a>'
+    languages=''.join(link(base+route,k[:2].upper()) for k,route in homes.items())
+    navigation=''.join(link(url(key),name) for key,name in links.items()) if lang=='es' else link('#start','Start here' if lang=='en' else 'Começar')+link(guide,'SKILL.md')+link(release,'Downloads')
+    navigation+=link(repo,'GitHub ↗')
+    alternates=''.join(f'<link rel="alternate" hreflang="{k}" href="{base+route}">' for k,route in {**homes,'x-default':''}.items()) if home else ''
+    brand='Nuvemshop' if lang=='pt-BR' else 'Tiendanube'
+    notice={'en':'Independent project. Tiendanube and Nuvemshop are trademarks of their owners.','pt-BR':'Projeto independente, sem vínculo com a Nuvemshop.','es':'Proyecto independiente, sin afiliación con Tiendanube ni Nuvemshop.'}[lang]
+    skip={'es':'Ir al contenido','en':'Skip to content','pt-BR':'Ir ao conteúdo'}[lang]
+    schema={'@context':'https://schema.org','@graph':[
+        {'@type':'WebSite','@id':base+'#website','url':base,'name':'Cli-craft · Tiendanube / Nuvemshop'},
+        {'@type':'SoftwareSourceCode','@id':base+'#cli','name':'Cli-craft Tiendanube','alternateName':['tiendanube-mcp','cli-craft-tiendanube','Nuvemshop CLI'],'codeRepository':repo,'programmingLanguage':'Rust','version':'3.0.0','license':repo+'/blob/main/LICENSE','author':{'@type':'Person','name':'fedeclavero','url':'https://github.com/fedeclavero'}},
+        {'@type':'WebPage' if home else 'TechArticle','url':here,'name':title,'headline':title,'description':description,'inLanguage':lang,'about':{'@id':base+'#cli'},'isPartOf':{'@id':base+'#website'},'dateModified':'2026-12-11'}
+    ]}
+    if not home:
+        schema['@graph'].append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Tiendanube','item':base+'es/'},{'@type':'ListItem','position':2,'name':title,'item':here}]})
+    page=f'''<!doctype html>
+<html lang="{lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{here}">{alternates}
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#fcfaf3"><link rel="icon" href="{root}assets/mark.svg">
+<link rel="preload" href="{root}assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}assets/site.css">
+<meta property="og:type" content="{'website' if home else 'article'}"><meta property="og:locale" content="{locale}">
+<meta property="og:site_name" content="Cli-craft Tiendanube"><meta property="og:title" content="{esc(title)}">
+<meta property="og:url" content="{here}"><meta property="og:description" content="{esc(description)}">
+<meta property="og:image" content="{base}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{base}og.png">
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
+<script defer src="{root}assets/site.js"></script></head>
+<body><a class="skip" href="#main">{skip}</a>
+<header><div class="wrap"><a class="brand" href="{base+homes[lang]}"><img src="{root}assets/mark.svg" width="36" height="36" alt="">Cli-craft<span>{brand}</span></a><nav>{navigation}</nav><div class="languages">{languages}</div></div></header>
+<main id="main">{body}</main>
+<footer><div class="wrap"><span>{notice}</span><nav>{link(guide,'SKILL.md')}{link(release,'v3.0.0 ↗')}{link(repo,'GitHub ↗')}</nav></div></footer></body></html>
+'''
+    out=docs/path/'index.html'
+    out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(page)
+    pages[path]=(title,description)
+def copy(source='prompt',lang='es'):
+    label,done={'es':('Copiar para mi agente','Copiado. Pegalo en tu agente'),'en':('Copy for my agent','Copied. Paste it into your agent'),'pt-BR':('Copiar para meu agente','Copiado. Cole no seu agente')}[lang]
+    return f'<button class="copy" data-source="{source}" data-done="{done}" aria-live="polite">{label}</button>'
+def detail(q,a):return f'<details><summary>{q}</summary><p>{a}</p></details>'
+start=f'Leé {guide} y prepará la CLI de Tiendanube en esta computadora. Verificá la descarga. Si ya existe una conexión, reutilizala. Si falta, guiame para autorizarla en privado. Después mostrame las variantes con menos de cinco unidades y su SKU. No cambies nada.'
+def home(lang,tag,h1,lead,cta,review,prompt,eyebrow,question,answer,items,how,steps,questions,faq):
+    root='../' if homes[lang] else './'
+    calls=''.join(f'<a class="row" href="{u}">{t}</a>' for u,t in items)
+    checklist=''.join(f'<div><h3>{h}</h3><p>{p}</p></div>' for h,p in steps)
+    add_page(homes[lang],titles[lang],lead,f'''
+<div class="wrap hero"><div><p class="tag">{tag}</p><h1>{h1}</h1><p class="intro">{lead}</p>
+<div class="actions">{copy(lang=lang)}<a href="#start">{cta} ↓</a></div>
+<details><summary>{review}</summary><p id="prompt">{prompt}</p></details></div>
+<img src="{root}assets/stock.svg" width="565" height="495" alt="" fetchpriority="high"></div>
+<div class="band" id="start"><section class="wrap"><div><p class="tag">{eyebrow}</p><h2>{question}</h2><p>{answer}</p></div><div>{calls}</div></section></div>
+<section class="wrap split"><h2>{how}</h2><div class="steps">{checklist}</div></section>
+<section class="wrap block faq"><h2>{questions}</h2>{''.join(detail(q,a) for q,a in faq)}</section>
+''',lang)
+home('es','Tiendanube · CLI para agentes de IA','Preguntale<br>a <strong>tu tienda.</strong>',
+'Pedile a tu agente de IA que revise el stock de Tiendanube o encuentre pedidos pendientes. Con Cli-craft, el agente ejecuta los comandos por vos.',
+'Ver ejemplos','Leer la instrucción antes de copiarla',start,'Consultas para probar','¿Qué te falta reponer?', 'Una bolsa de café de 250 g y otra de medio kilo pueden tener existencias distintas. Pedile a tu agente un listado por variante, con el código que usás para hacer el pedido al proveedor.',
+[(url('stock'),'Encontrar variantes con poco stock'),(url('pedidos'),'Revisar ventas pagadas sin despachar'),(url('precios'),'Calcular un aumento antes de aplicarlo')],
+'Vos autorizás la tienda. Tu agente prepara la conexión.',[
+('1. Pegá la instrucción en tu asistente.',f'Usá un agente que pueda descargar archivos y ejecutar comandos en tu computadora. La <a href="{guide}">guía para el agente</a> le indica cómo elegir la versión, verificar la descarga y reconocer una conexión previa.'),
+('2. Elegí qué puede hacer.',f'Si es la primera vez, tenés que autorizar el acceso a Tiendanube. Guardá la clave en tu equipo y evitá pegarla en el chat. La <a href="{url("conectar")}">guía de conexión</a> explica qué hacer si tu plan no muestra la opción de crear una aplicación.'),
+('3. Empezá con una consulta.',f'La primera consulta busca variantes con menos de cinco unidades. Si necesitás modificar precios, pedile al agente que te muestre los importes actuales y los nuevos antes de guardar. El <a href="{url("comandos")}">catálogo de {n} herramientas</a> distingue consultas y cambios.')],
+'Antes de conectar tu tienda',[
+('¿Tengo que instalar Rust o abrir una terminal?',f'El agente puede descargar la <a href="{release}">CLI ya compilada</a> y usarla desde su carpeta. Windows x64 no necesita Rust, Node ni Python. El agente sí necesita permiso para ejecutar herramientas locales.'),
+('¿Me sirve un chat que solo responde mensajes?','Para operar tu tienda necesita acceso a una terminal local. Si tu chat no lo tiene, podés copiar los ejemplos en un agente que sí pueda trabajar en tu computadora.'),
+('¿El agente puede borrar productos?','Si la conexión tiene permiso de escritura, puede hacerlo. Pedile que prepare una vista previa y espere tu autorización antes de publicar, borrar o hacer cambios masivos. La instrucción inicial solo pide una consulta.'),
+('¿Qué pasa si ya uso Tiendanube MCP?','La CLI reconoce el archivo de credenciales de la versión anterior. El adaptador MCP sigue disponible para clientes que lo usan. Una actualización no requiere una nueva autorización si el acceso actual sigue vigente.'),
+('¿Esta web recibe datos de mis ventas?','Esta página ofrece instrucciones y ejemplos. La CLI se ejecuta en tu equipo y consulta la API de Tiendanube. Tu asistente puede procesar las respuestas según su configuración. Pedile solo los campos que necesitás.')])
+home('en','Tiendanube · CLI for AI agents','Ask <strong>your store.</strong>',
+'Ask your AI agent which items need restocking or which paid orders still need shipping. Cli-craft lets it query Tiendanube from your computer.',
+'See examples','Read the instruction first',f'Read {guide} and set up the Tiendanube CLI here. Verify the download. Reuse any valid connection or guide me through private authorization. List variants below five units with their SKU. Make no changes.',
+'Try a question','What should I reorder?','A coffee bag can sell out in one size while another sits on the shelf. Ask for each SKU and quantity so your supplier gets the right list.',
+[(guide,'Give your agent the setup guide'),(repo+'/blob/main/guides/RECIPES.md','Browse sample store requests'),(repo+'/blob/main/guides/TOOLS.md',f'Check the {n} available tools')],
+'How your agent connects',[
+('Send the instruction.','Choose an agent with local shell access. It can verify the Windows x64 binary and run the CLI directly. You do not need a Rust toolchain.'),
+('Authorize your store.','Reuse an existing connection. For a first visit, approve the store and enter credentials through a private local channel. Keep secrets out of chat.'),
+('Review the result.','The first request checks inventory. If you decide to change prices later, ask to see the proposed amounts and approve them before the agent writes to your store.')],
+'Common questions',[('Does it work with Nuvemshop?','Yes. The CLI supports the Brazilian API domain and the Spanish-speaking markets. Choose the region when connecting.'),('Do I need an MCP server?','The CLI runs directly. An optional MCP adapter remains available to existing clients.'),('Where is the source?',f'The <a href="{repo}">public repository</a> contains the versioned code, tests and release workflow.')])
+home('pt-BR','Nuvemshop · CLI para agentes de IA','Pergunte à <strong>sua loja.</strong>',
+'Peça ao seu agente de IA para conferir o estoque da Nuvemshop e localizar pedidos pagos que ainda não saíram. O agente usa a CLI no seu computador.',
+'Ver exemplos','Ler a instrução antes de copiar',f'Leia {guide} e prepare a CLI da Nuvemshop neste computador. Confira a integridade do arquivo. Reutilize a conexão existente ou me ajude a autorizar a loja em privado. Liste os SKUs com menos de cinco unidades. Não altere nada.',
+'Primeira consulta','O que preciso repor?','Um pacote de café de 250 g pode acabar antes da embalagem maior. Peça o estoque de cada variação para comprar a quantidade certa.',
+[(guide,'Abrir instruções para o agente'),(repo+'/blob/main/guides/RECIPES.md','Ver exemplos de pedidos'),(repo+'/blob/main/guides/TOOLS.md',f'Consultar as {n} ferramentas')],
+'Como conectar a loja',[
+('Cole a instrução no agente.','Escolha um assistente com acesso ao terminal local. Ele pode baixar e verificar o arquivo para Windows x64. Você não precisa instalar Rust, Python ou Node.'),
+('Autorize a Nuvemshop.','O agente deve selecionar a região do Brasil e usar a conexão atual se ela ainda funcionar. Na primeira vez, autorize o acesso e informe a chave em um canal privado no computador.'),
+('Confira a lista.','A primeira consulta mostra as variações que precisam de reposição. Peça uma prévia e aprove os valores antes de alterar preços.')],
+'Dúvidas frequentes',[('Posso usar meu token atual?','Sim, se ele continua válido e tem acesso à operação desejada.'),('Preciso instalar um servidor MCP?','A CLI funciona diretamente. O adaptador MCP continua disponível para clientes que já o utilizam.'),('A página recebe os dados da loja?','O site não pede suas credenciais. A CLI acessa a API no seu computador. Confira como o seu assistente processa os resultados.')])
+def article(key,title,summary,h1,prompt,content,resource):
+    extra=''.join(f'<a class="row" href="{url(k)}">{name}</a>' for k,name in links.items() if k!=key)
+    add_page('es/'+key+'/',title,summary,f'''<article class="wrap prose"><p class="tag">Tiendanube · {links[key]}</p><h1>{h1}</h1>
+<p class="intro">{summary}</p><blockquote><p id="prompt">{esc(prompt)}</p>{copy()}</blockquote>{content}
+<section><small>Revisado el 11 de diciembre de 2026 · v3.0.0</small><p>Fuentes y límites de acceso</p><p><a href="https://tiendanube.dev/api/{resource}">Documentación de Tiendanube</a> · <a href="{repo}/blob/main/guides/COVERAGE.md">Cobertura de la CLI</a></p></section>
+<section>{extra}</section></article>''')
+article('conectar','Cómo conectar Tiendanube a un agente de IA en Windows','Tu agente descarga y verifica la CLI. Vos elegís la tienda y autorizás el acceso. Si ya tenés una conexión, puede volver a usarla.','Conectá tu tienda desde el chat',start,f'''
+<h2>¿Qué necesita tu asistente?</h2>
+<p>El agente tiene que poder guardar archivos y ejecutar comandos locales. Algunas aplicaciones piden permiso antes de hacerlo. Si tu chat solo genera texto, abrí un agente en tu computadora y pegá la instrucción anterior.</p>
+<p>El agente puede usar <a href="{release}/download/cli-craft-tiendanube.exe">el archivo para Windows x64</a> directamente. Debe comprobar que su huella coincida con la del <a href="{release}/download/SHA256SUMS.txt">manifiesto de la misma versión</a>. No hace falta darle permisos de administrador.</p>
+<h2>¿Ya usabas la integración?</h2>
+<p>Antes de abrir el panel, pedile que compruebe si ya hay una cuenta configurada. Si la reconoce, confirmá el nombre de la tienda. Cuando tenés más de una, ese paso evita que una consulta o un cambio termine en la cuenta equivocada.</p>
+<h2>Si es la primera vez</h2>
+<ol><li>Revisá si en Configuraciones de Tiendanube aparece la opción de aplicaciones a medida. Si no está disponible, tu agente puede guiarte con la autorización de una aplicación de partner.</li>
+<li>Revisá los permisos que necesita tu tarea. Para consultar el catálogo, buscá el permiso de lectura de productos. Los cambios de stock requieren escritura.</li>
+<li>Ingresá la clave por un canal privado local o autorizá la conexión en Tiendanube. Evitá compartir capturas donde se vea el token. Esta página no te pide ninguna clave.</li>
+<li>Pedile al agente que compruebe la tienda y consulte un producto. Para una tienda brasileña, debe seleccionar Nuvemshop como región.</li></ol>
+<h2>Si aparece un error de acceso</h2>
+<p>Un 401 suele indicar una credencial inválida. Un 403 puede deberse a permisos insuficientes o a una función que tu plan no incluye. Antes de cambiar la conexión, revisá con tu agente qué operación falló y qué permiso pide. La <a href="{repo}/blob/main/guides/GETTING_CREDENTIALS.md">guía de credenciales</a> explica las dos formas de conectar la tienda.</p>
+''','authentication')
+article('stock','Stock bajo en Tiendanube por variante y SKU | Cli-craft','Pedile a tu agente un informe de faltantes por SKU. La CLI recorre las páginas del catálogo y distingue las variantes que tienen control de stock.','Qué productos conviene reponer','Revisá el stock de mi Tiendanube. Mostrame las variantes publicadas con menos de cinco unidades, ordenadas por cantidad. Incluí nombre, SKU y saldo. Guardá la lista completa en un CSV local y no cambies el inventario.','''
+<h2>Una variante puede agotarse antes que otra</h2>
+<p>Si tenés dos bolsas de café de 250 g y doce de medio kilo, en total te quedan catorce. Ese número esconde que la presentación chica está por agotarse. Pedile al agente una fila por variante, con el código que reconoce tu proveedor.</p>
+<p>La condición “menos de cinco” incluye cuatro unidades y excluye cinco. Las variantes sin control de stock quedan fuera del filtro. Si usás esa opción para vender por encargo, pedí un informe separado antes de interpretar un faltante.</p>
+<h2>¿La lista del chat está completa?</h2>
+<p>El agente muestra hasta diez coincidencias por defecto. Puede ampliar la vista hasta cincuenta o exportar todas las coincidencias a un archivo CSV local. Si vas a hacer un pedido de reposición, usá la lista completa y comparala con las compras que todavía no recibiste.</p>
+<h2>Cómo lo consulta el agente</h2><pre>cli-craft-tiendanube call catalog-audit --arg published=true --arg stock_below=5 --arg export_csv=true</pre>
+<p>Esta consulta lee el catálogo y crea un archivo local. El archivo incluye datos de tu negocio. Si vas a compartirlo, revisá primero las columnas y el destinatario.</p>
+<h2>Antes de actualizar el saldo</h2>
+<p>“Sumá diez” y “dejá diez” producen resultados diferentes. Si hoy quedan dos bolsas, la primera instrucción termina en doce y la segunda en diez. Pedile al agente que vuelva a leer la cantidad y muestre el saldo final antes de aplicar el cambio.</p>
+''','resources/2026-11/product-variant')
+article('pedidos','Pedidos pagados sin despachar en Tiendanube | Cli-craft','Separá las ventas cobradas de las que todavía necesitan preparación. El agente puede consultar pedidos y revisar cada envío sin mostrar datos personales.','Qué pedidos quedan por despachar','Buscá pedidos abiertos y pagados en Tiendanube. Separá los que todavía necesitan preparación, los de retiro y los envíos parciales. Devolvé número de pedido, fecha y estado. Omití datos de los clientes y no modifiques nada.','''
+<h2>El cobro y el envío tienen estados distintos</h2>
+<p>Un pedido puede estar pago y seguir en el depósito. El agente primero consulta las ventas abiertas y pagadas. Después revisa el estado de preparación y, si hace falta, las órdenes de envío asociadas a cada venta.</p>
+<pre>cli-craft-tiendanube call orders-list --arg status=open --arg financial_status=paid --arg fields=id,number,created_at,shipping_status --arg per_page=30</pre>
+<p>El límite de treinta es por página. Si hay más resultados, el agente tiene que continuar con las páginas siguientes. Para un historial largo conviene dividir la consulta por fechas y avisar qué período cubre el informe.</p>
+<h2>Qué mirar en una entrega parcial</h2>
+<p>Una venta con dos paquetes puede aparecer en la lista aunque el primero ya haya salido. Pedile al agente que compare las cantidades enviadas con las pendientes y conserve el número de pedido como referencia. Cuando un comprador eligió retiro en tienda, la tarea suele ser preparar el paquete y verificar el estado del retiro.</p>
+<h2>Qué información conviene compartir</h2>
+<p>Para organizar la mesa de preparación suele alcanzar el número del pedido y la fecha. No incluyas dirección, correo ni teléfono en el informe general. Si el equipo de envíos necesita una etiqueta, pedila para ese envío y mantené privado el enlace de descarga.</p>
+<p>Si también necesitás conciliar los cobros, el agente puede consultar el detalle del pedido con el agregado <code>transactions</code>. El listado separado de transacciones de una aplicación solo muestra las que creó esa aplicación.</p>
+''','resources/2026-11/order')
+article('precios','Cómo revisar precios por variante en Tiendanube con IA','Compará el precio anterior y el propuesto antes de actualizar la tienda. Definí qué variantes entran en el cálculo y cómo redondear los importes.','Cuánto quedaría cada precio','Calculá un aumento del 12 % para las variantes de la categoría Café. Excluí las que tengan un precio promocional activo. Mostrame SKU, moneda, precio actual y precio propuesto, con dos decimales. Esperá mi aprobación y no guardes cambios.','''
+<h2>Definí qué precio querés modificar</h2>
+<p>El precio pertenece a cada variante. Dos presentaciones del mismo café pueden tener distintos importes y promociones. Antes de aplicar un porcentaje, pedile al agente que confirme la categoría, los SKU afectados y la moneda de la tienda.</p>
+<h2>Probá el cálculo con un SKU</h2>
+<p>Una bolsa de $8.500 con un aumento del 12 % pasa a $9.520. Si querés que los precios terminen en 90, indicá si hay que acercarse al valor más próximo o redondear hacia arriba. Son reglas distintas. Para una tienda con varias listas de precios, identificá la lista que querés tocar.</p>
+<h2>Qué puede validar el agente sin escribir</h2>
+<pre>cli-craft-tiendanube describe products-batch-stock-price</pre>
+<p>El agente puede preparar el lote en un archivo privado y usar <code>--dry-run</code> para validar la forma de la solicitud. Esa revisión no consulta la tienda y no garantiza que Tiendanube acepte cada importe. La comparación de precios requiere una consulta previa al catálogo.</p>
+<h2>Si decidís aplicar el cambio</h2>
+<p>Conservá una copia de los importes anteriores. Pedile al agente que lea los valores otra vez y aparte cualquier variante que haya cambiado mientras revisabas el informe. Después de autorizar el lote, compará el resultado con la propuesta. Si una solicitud se interrumpe, primero comprobá qué precios cambiaron para evitar un segundo aumento.</p>
+''','resources/2026-11/product')
+groups={'catalog':'Catálogo y variantes','orders_sales':'Pedidos y ventas','store':'Tienda','store_media':'Archivos de la tienda','customers':'Clientes','logistics':'Envíos y etiquetas','marketing':'Cupones y promociones','content_customization':'Contenido y blogs','extensibility_webhooks':'Campos, objetos y webhooks','payments_billing':'Pagos y facturación','workflows':'Flujos y diagnóstico'}
+results=defaultdict(list)
+for t in contract:
+    name=t['name']
+    alias=name.removeprefix('tiendanube_').replace('_','-')
+    e=endpoints.get(name,{})
+    group=e.get('group','workflows')
+    method=e.get('method','CLI')
+    route=esc(e.get('path',''))
+    version=e.get('version') or ('según configuración' if e else 'local o API')
+    desc=esc(e['description'] if e else t['description'].splitlines()[0])
+    if name=='tiendanube_oauth_exchange_code':
+        desc='La autorización requiere el comando local login. Esta entrada explica el paso y no intercambia credenciales por chat.'
+    if name=='tiendanube_catalog_audit':
+        desc='Recorre el catálogo y busca variantes con stock bajo. Puede guardar un CSV local con todas las coincidencias.'
+    scope=esc(e.get('scope','depende de la operación'))
+    req=', '.join(t['inputSchema'].get('required',[])) or 'ninguno en el esquema'
+    results[group].append(f'<details id="{alias}"><summary>{alias} <em>{method}</em></summary><p>{desc}</p><code>{method} {route}</code><small>{esc(groups[group])} · {scope} · {version}</small><p>Parámetros obligatorios según el esquema local · {req}</p><pre>cli-craft-tiendanube describe {alias}</pre><code>{name}</code></details>')
+catalog='\n'.join(f'<section><h2>{groups[key]}</h2>{"".join(value)}</section>' for key,value in results.items())
+add_page('es/comandos/',f'{n} herramientas de la API de Tiendanube para agentes | Cli-craft','Buscá por comando, método HTTP, recurso o permiso. Consultá las rutas de la Admin API de Tiendanube y Nuvemshop que conoce la CLI.',f'''
+<div class="wrap catalog"><p class="tag">Referencia técnica · v3.0.0</p><h1>Comandos de Tiendanube</h1>
+<p class="intro">La CLI expone {len(endpoints)} operaciones de la Admin API y {n-len(endpoints)} herramientas de apoyo. El agente puede consultar los parámetros con <code>describe</code>. Los permisos de cada tienda determinan qué puede ejecutar.</p>
+<p><a href="{repo}/blob/main/guides/COVERAGE.md">Versiones y límites</a> · <a href="{base}catalog.json">Catálogo JSON</a></p>
+<label for="filter">Buscar por nombre, permiso o ruta</label><input id="filter" type="search" placeholder="Ej. stock, envíos, /orders, write_products">
+<p aria-live="polite"><span id="count">{n}</span> herramientas</p>{catalog}</div>''')
+(docs/'catalog.json').write_text(json.dumps({'version':'3.0.0','tools':[{'command':t['name'][11:].replace('_','-'),'name':t['name'],'description':t['description'],'inputSchema':t['inputSchema'],'annotations':t.get('annotations')} for t in contract]},ensure_ascii=False,separators=(',',':'))+'\n')
+(docs/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
+(docs/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base+path}</loc><lastmod>2026-12-11</lastmod></url>\n' for path in pages)+'</urlset>\n')
+llms=f'''# Cli-craft Tiendanube / Nuvemshop
+
+> Independent agent-first CLI for the Tiendanube Admin API. Version 3.0.0 has {n} entries, including {len(endpoints)} named REST operations. Scope and plan restrictions apply. MCP is optional.
+
+## Start here
+
+- [Agent instructions]({repo}/raw/refs/heads/main/SKILL.md): installation, private credential handling and command discovery.
+- [Release assets and checksums]({release}): use cli-craft-tiendanube.exe on Windows x64 and verify SHA256SUMS.txt.
+- [Machine-readable tool schemas]({base}catalog.json): command, original name, inputs and annotations.
+- [Coverage]({repo}/blob/main/guides/COVERAGE.md): stable, previous and unstable routes.
+
+## Guides
+
+'''+''.join(f'- [{t}]({base+p}): {d}\n' for p,(t,d) in pages.items())
+for f in [Path('llms.txt'),docs/'llms.txt']:f.write_text(llms)

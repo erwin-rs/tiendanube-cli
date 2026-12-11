@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565 495">
+<defs>
+ <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#19233b" opacity=".34"/></pattern>
+ <pattern id="tape" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="14" height="14" fill="#f0c27e"/><path stroke="#d19653" stroke-width="3" d="M0 0v14"/></pattern>
+ <pattern id="bar" width="24" height="40" patternUnits="userSpaceOnUse"><path fill="#152141" d="M0 0h3v40H0zM6 0h6v40H6zM14 0h2v40h-2zM20 0h3v40h-3z"/></pattern>
+</defs>
+<path fill="#dce5ff" d="M124 413Q6 283 83 146T326 37Q463 57 503 207T391 447Q228 501 124 413"/>
+<g stroke="#152141" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M97 405q150 76 375 10l-88-53-215 10z" stroke="none" fill="url(#dots)"/>
+<path fill="#b9773e" d="m88 189 184-64 171 55 7 193-184 67-173-51z"/>
+<path fill="#e6a565" d="m88 189 188 60-10 191-173-51z"/>
+<path fill="#ffda98" d="m88 189 184-64 171 55-167 69z"/>
+<path fill="#f3bd76" d="m276 249 167-69 7 193-184 67z"/>
+<path fill="url(#tape)" d="m154 166 56-19 134 46-56 19z"/>
+<path fill="#ffcd88" d="m276 249 167-69 58 59-171 65z"/>
+<path fill="#ffe2aa" d="M88 189 22 235l180 64 74-50z"/>
+<path fill="url(#tape)" d="m156 213-68 45 45 16 65-48z" stroke-width="1.5"/>
+<path d="m119 327-1 32m-8-23 9-11 9 15m14-7-1 32m-8-23 9-11 9 15m-45 20 49 14" fill="none" stroke-width="4"/>
+<g transform="translate(173 36) rotate(-13 100 115)">
+<path d="M27 7h174l-3 36 16 48-8 140H10L3 91l21-48z" fill="#2549de"/>
+<path d="m27 7 174 0-2 21H25z" fill="#4967ed"/>
+<path d="M26 43h172M21 65l-15 29 15 21-7 102M194 66l15 28-13 22 6 99" fill="none"/>
+<path d="M31 16h161" stroke="#162d96" stroke-width="2" stroke-dasharray="1 5"/>
+<rect x="42" y="70" width="132" height="122" rx="62" fill="#faffea"/>
+<g transform="translate(108 131) rotate(30)"><ellipse rx="26" ry="39" fill="#ff7846"/><path d="M0-38C-23-8 22 4 0 38" fill="none" stroke-width="5"/></g>
+</g>
+<path d="m276 249 167-69 58 59-171 65z" fill="#ffcd88"/>
+<path fill="#ffe2aa" d="M88 189 22 235l180 64 74-50z"/>
+<path fill="url(#tape)" d="m156 213-68 45 45 16 65-48z" stroke-width="1.5"/>
+<g transform="rotate(9 410 310)">
+<path fill="#142043" d="M310 255h196v179l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-16 8z"/>
+<path fill="#fffef7" d="M303 248h196v179l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-16 8z"/>
+<g fill="#152141" stroke="none" font-family="monospace" font-weight="bold">
+<text x="321" y="283" font-size="16">SKU / CAF-250</text>
+<path stroke="#152141" stroke-width="2" stroke-dasharray="3 5" d="M323 298h151"/>
+<text x="322" y="344" font-size="18">STOCK</text><text x="420" y="349" font-size="49">02</text>
+<rect x="323" y="366" width="155" height="32" fill="url(#bar)"/></g>
+</g>
+<g transform="translate(430 112) rotate(12)"><path fill="#daf582" d="m0-59 14 11 18-3 6 17 17 7-3 18L64 5 50 18l1 17-19 5-7 17-18-5-15 10-13-13-18 1-5-18-16-9 6-18-9-15 15-12 1-18 18-3 10-15z"/><path d="m-23 1 15 14 29-32" stroke-width="9" fill="none"/></g>
+<path d="M105 85v39M85 104h40m-34-13 28 26m0-26-28 26M501 164v20m-10-10h20M58 333l-14 14m-2-33-23 4m37 35-1 13" stroke-width="4" fill="none"/>
+</g></svg>

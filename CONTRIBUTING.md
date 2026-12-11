@@ -15,3 +15,11 @@ Thanks for helping Tiendanube merchants and developers! Bug reports, endpoint co
 5. Open a pull request describing what changed and which official API page it follows.
 
 **Reporting endpoint mismatches:** include the tool name, the request you expected (link to the official reference), and the API response. Redact tokens before posting.
+
+## Website and command index
+
+Run `python3 website/build.py` and `python3 website/check.py` from the repository root. The generated static pages in `docs/` ship through GitHub Pages. The social preview is a 1200 × 630 browser capture of `website/social.html`. It uses the same local artwork and typeface as the landing pages.
+
+The portable runtime includes the Cli-craft output, storage and error modules pinned to [d3f37c8](https://github.com/fedeclavero/Cli-craft/tree/d3f37c85df07a3ab3059339870495eb2b4c3df09/src/core). Retain the Apache license and document source changes in those files.
+
+Run `python3 website/check.py /path/to/cli-craft-tiendanube` to exercise every documented alias against its local input schema. The synthetic data in `website/dry-run-inputs.json` are only for offline validation. Never submit them to an actual store.

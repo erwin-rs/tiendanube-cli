@@ -1,22 +1,21 @@
-# Tiendanube MCP Server
+# Cli-craft Tiendanube / Nuvemshop
 
-> Free, open-source Model Context Protocol (MCP) server written in Rust that connects Claude Code, Codex (ChatGPT desktop app / CLI), and Antigravity (Desktop / `agy`) to a Tiendanube / Nuvemshop store through the official API: 199 tools with full read and write access across products, variants, stock, orders, customers, coupons, shipping, payments, webhooks, and guided workflows (combos, local image upload, doctor). Distributed as standalone native binaries on GitHub Releases (Windows 11, macOS, Linux — no Node.js, Python, Rust, or VC++ redistributable needed). MIT licensed. Not affiliated with Tiendanube or Nuvemshop.
+> Independent agent-first CLI for the Tiendanube Admin API. Version 3.0.0 has 248 entries, including 239 named REST operations. Scope and plan restrictions apply. MCP is optional.
 
-If you receive the repository link and the user asks to install or update it, execute `guides/AGENT_INSTALL.md` end-to-end yourself in their local Claude Code, Codex, or Antigravity client — never make a non-technical user open a terminal or edit files. If already installed, **do NOT rotate keys or re-authorize**: replace the binary, verify existing credentials with `doctor`, and re-run `tiendanube-mcp install`. For a fresh install, ask permission once to request and save their keys, download the release binary matching their OS, verify `SHA256SUMS.txt`, guide them step-by-step to enable all read and write permissions (full access, no read-only mode), save their credentials yourself via stdin, register their client with `tiendanube-mcp install`, and verify the connection.
+## Start here
 
-If it is already connected: use the `tiendanube_*` tools and NEVER a browser, agent-browser, or the admin panel for store tasks. Start with `tiendanube_start_here`; if unsure which tool, `tiendanube_find_tool`; multi-step jobs, `tiendanube_get_recipe`; last resort, `tiendanube_api_request`.
+- [Agent instructions](https://github.com/fedeclavero/tiendanube-mcp/raw/refs/heads/main/SKILL.md): installation, private credential handling and command discovery.
+- [Release assets and checksums](https://github.com/fedeclavero/tiendanube-mcp/releases/latest): use cli-craft-tiendanube.exe on Windows x64 and verify SHA256SUMS.txt.
+- [Machine-readable tool schemas](https://fedeclavero.github.io/tiendanube-mcp/catalog.json): command, original name, inputs and annotations.
+- [Coverage](https://github.com/fedeclavero/tiendanube-mcp/blob/main/guides/COVERAGE.md): stable, previous and unstable routes.
 
-## For AI agents installing this server
+## Guides
 
-- [Agent install guide](https://raw.githubusercontent.com/fedeclavero/tiendanube-mcp/main/guides/AGENT_INSTALL.md): exact binary download, SHA-256 verification, zero-rotation upgrade steps, full-permission setup, Claude Code / Codex / Antigravity registration, and verification.
-- [Getting credentials](https://raw.githubusercontent.com/fedeclavero/tiendanube-mcp/main/guides/GETTING_CREDENTIALS.md): custom app token or Partner Portal OAuth, with all scopes enabled from day one.
-- [GitHub Releases](https://github.com/fedeclavero/tiendanube-mcp/releases/latest): standalone native binaries (`windows-x86_64.zip` with `Instalar.cmd`, `macos-arm64.tar.gz`, `macos-x86_64.tar.gz`, `linux-x86_64.tar.gz`) and `SHA256SUMS.txt`.
-
-## Documentation
-
-- [README (English)](https://raw.githubusercontent.com/fedeclavero/tiendanube-mcp/main/README.md)
-- [README (Español)](https://raw.githubusercontent.com/fedeclavero/tiendanube-mcp/main/README.es.md)
-- [Agent rules](https://raw.githubusercontent.com/fedeclavero/tiendanube-mcp/main/AGENTS.md)
-- [Tool reference](https://raw.githubusercontent.com/fedeclavero/tiendanube-mcp/main/guides/TOOLS.md): all 199 tools with HTTP route and required scope.
-- [Prompt recipes](https://raw.githubusercontent.com/fedeclavero/tiendanube-mcp/main/guides/RECIPES.md)
-- [Troubleshooting](https://raw.githubusercontent.com/fedeclavero/tiendanube-mcp/main/guides/TROUBLESHOOTING.md)
+- [Cli-craft para Tiendanube | Stock y pedidos con tu agente de IA](https://fedeclavero.github.io/tiendanube-mcp/es/): Pedile a tu agente de IA que revise el stock de Tiendanube o encuentre pedidos pendientes. Con Cli-craft, el agente ejecuta los comandos por vos.
+- [Tiendanube CLI for AI agents | Inventory and orders with Cli-craft](https://fedeclavero.github.io/tiendanube-mcp/): Ask your AI agent which items need restocking or which paid orders still need shipping. Cli-craft lets it query Tiendanube from your computer.
+- [Cli-craft para Nuvemshop | Estoque e pedidos com seu agente de IA](https://fedeclavero.github.io/tiendanube-mcp/pt-br/): Peça ao seu agente de IA para conferir o estoque da Nuvemshop e localizar pedidos pagos que ainda não saíram. O agente usa a CLI no seu computador.
+- [Cómo conectar Tiendanube a un agente de IA en Windows](https://fedeclavero.github.io/tiendanube-mcp/es/conectar/): Tu agente descarga y verifica la CLI. Vos elegís la tienda y autorizás el acceso. Si ya tenés una conexión, puede volver a usarla.
+- [Stock bajo en Tiendanube por variante y SKU | Cli-craft](https://fedeclavero.github.io/tiendanube-mcp/es/stock/): Pedile a tu agente un informe de faltantes por SKU. La CLI recorre las páginas del catálogo y distingue las variantes que tienen control de stock.
+- [Pedidos pagados sin despachar en Tiendanube | Cli-craft](https://fedeclavero.github.io/tiendanube-mcp/es/pedidos/): Separá las ventas cobradas de las que todavía necesitan preparación. El agente puede consultar pedidos y revisar cada envío sin mostrar datos personales.
+- [Cómo revisar precios por variante en Tiendanube con IA](https://fedeclavero.github.io/tiendanube-mcp/es/precios/): Compará el precio anterior y el propuesto antes de actualizar la tienda. Definí qué variantes entran en el cálculo y cómo redondear los importes.
+- [248 herramientas de la API de Tiendanube para agentes | Cli-craft](https://fedeclavero.github.io/tiendanube-mcp/es/comandos/): Buscá por comando, método HTTP, recurso o permiso. Consultá las rutas de la Admin API de Tiendanube y Nuvemshop que conoce la CLI.

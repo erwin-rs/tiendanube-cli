@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0
+
+- Native Cli-craft commands for agents, including tool discovery, JSON Schema, stdin, dry runs, field selection and private file output. Existing MCP transports remain available.
+- Admin API 2026-11 as the default, 49 new operations and 248 total entries. See [coverage](guides/COVERAGE.md) for version exceptions.
+- Windows x64 standalone CLI, Unix archives, agent instructions and multilingual web guides.
+
 ## 2.0.2
 
 - Added `tiendanube_catalog_audit` and native `catalog-audit`. Fetches projected fields across pages and reports variant-level stock with an optional local CSV.

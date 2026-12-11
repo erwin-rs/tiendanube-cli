@@ -8,7 +8,7 @@
 | `401 Unauthorized` | Wrong, rotated, or revoked token, wrong Store ID, or uninstalled app | Run `tiendanube-mcp login` or `tiendanube-mcp configure` with fresh credentials for that store |
 | `400 Bad Request` on every call | Missing/invalid `User-Agent` | Run `tiendanube-mcp configure --user-agent "Name (email@domain.com)"` |
 | `402 Payment Required` | Store plan is unpaid | Check billing status in Tiendanube |
-| `403 Forbidden` on one tool | Token lacks the scope named in the message | Enable **all** available read and write permissions in your custom app or Partner Portal app, reinstall/reauthorize, and run `tiendanube-mcp login` or `tiendanube-mcp configure` (scopes only apply to new tokens). See [scopes](GETTING_CREDENTIALS.md#scopes) |
+| `403 Forbidden` on one tool | Token lacks the scope named in the message | Review the scope required for the requested task in your custom app or Partner Portal app, reinstall/reauthorize, and run `tiendanube-mcp login` or `tiendanube-mcp configure` (scopes only apply to new tokens). See [scopes](GETTING_CREDENTIALS.md#scopes) |
 | `404 Not Found` | Wrong ID, or resource requires `unstable` API | Check the ID with the corresponding list tool; `unstable` endpoints switch automatically |
 | `404` on a list with "Last page" | Empty result / page past the end | Handled automatically as an empty list |
 | `422 Unprocessable Entity` | Invalid field values | Check field details in the error (e.g. i18n fields must be `{"es": "..."}`) |
