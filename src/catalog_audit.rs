@@ -280,7 +280,7 @@ mod tests {
 
     #[tokio::test]
     async fn follows_pages_and_filters_tracked_variant_stock() -> Result<()> {
-        let app = Router::new().route("/2025-03/42/products", get(|Query(args): Query<HashMap<String, String>>| async move {
+        let app = Router::new().route("/2026-11/42/products", get(|Query(args): Query<HashMap<String, String>>| async move {
             assert_eq!(args["per_page"], "2");
             assert_eq!(args["published"], "true");
             assert_eq!(args["q"], "taza");

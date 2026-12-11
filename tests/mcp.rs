@@ -127,7 +127,7 @@ async fn streamable_http_enforces_auth_blocks_local_files_and_revokes_rotated_to
             .await?,
     )
     .await?;
-    assert_eq!(list["result"]["tools"].as_array().map(Vec::len), Some(199));
+    assert_eq!(list["result"]["tools"].as_array().map(Vec::len), Some(248));
     let start = rpc(request(json!({
         "jsonrpc":"2.0","id":3,"method":"tools/call",
         "params":{"name":"tiendanube_start_here","arguments":{}}
@@ -207,7 +207,7 @@ async fn stdio_exposes_contract_and_keeps_oauth_in_terminal() -> anyhow::Result<
         .spawn()?;
     let running = ().serve(transport).await?;
     let tools = running.list_all_tools().await?;
-    assert_eq!(tools.len(), 199);
+    assert_eq!(tools.len(), 248);
     let audit = running
         .call_tool(
             CallToolRequestParams::new("tiendanube_catalog_audit")
@@ -274,5 +274,111 @@ fn configure_via_stdin_and_tools_doc_work_end_to_end() -> anyhow::Result<()> {
     let md = String::from_utf8(doc.stdout)?;
     assert!(md.contains("`tiendanube_products_list`"));
     assert!(md.contains("`tiendanube_create_combo`"));
+    Ok(())
+}
+
+#[test]
+fn native_cli_tools_describe_and_exec_work_without_mcp_server() -> anyhow::Result<()> {
+    let state = tempfile::tempdir()?;
+    let out_file = state.path().join("find.json");
+
+    let tools = Command::new(BINARY)
+        .args(["tools", "--search", "catalog_audit", "--json"])
+        .output()?;
+    assert!(
+        tools.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&tools.stderr)
+    );
+    let tools_json: Value = serde_json::from_slice(&tools.stdout)?;
+    assert_eq!(tools_json["count"], 1);
+    assert_eq!(tools_json["tools"][0]["tool"], "tiendanube_catalog_audit");
+
+    let desc = Command::new(BINARY)
+        .args(["describe", "catalog-audit"])
+        .output()?;
+    assert!(
+        desc.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&desc.stderr)
+    );
+    let desc_json: Value = serde_json::from_slice(&desc.stdout)?;
+    assert_eq!(desc_json["name"], "tiendanube_catalog_audit");
+
+    let exec_res = Command::new(BINARY)
+        .env("TIENDANUBE_MCP_HOME", state.path())
+        .args([
+            "exec",
+            "find-tool",
+            "--arg",
+            "query=stock",
+            "--out",
+            out_file.to_str().unwrap(),
+        ])
+        .output()?;
+    assert!(
+        exec_res.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&exec_res.stderr)
+    );
+    let summary: Value = serde_json::from_slice(&exec_res.stdout)?;
+    assert_eq!(summary["saved"], out_file.display().to_string());
+    assert!(out_file.exists());
+
+    let env_res = Command::new(BINARY)
+        .env("TIENDANUBE_MCP_HOME", state.path())
+        .args(["exec", "tiendanube_start_here", "--envelope"])
+        .output()?;
+    assert!(
+        env_res.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&env_res.stderr)
+    );
+    let env_json: Value = serde_json::from_slice(&env_res.stdout)?;
+    assert_eq!(env_json["ok"], true);
+    assert_eq!(env_json["result"]["isError"], false);
+    Ok(())
+}
+
+#[test]
+fn cli_shortcuts_validate_inputs_without_network_or_output_files() -> anyhow::Result<()> {
+    let dir = tempfile::tempdir()?;
+    let target = dir.path().join("never-written");
+    let mut child = Command::new(BINARY)
+        .env("TIENDANUBE_MCP_HOME", dir.path())
+        .args(["blog-posts-delete", "--stdin", "--dry-run", "--out"])
+        .arg(&target)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()?;
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(br#"{"blog_id":"private-id","post_id":"private-id"}"#)?;
+    let result = child.wait_with_output()?;
+    assert!(result.status.success());
+    let plan: Value = serde_json::from_slice(&result.stdout)?;
+    assert_eq!(plan["method"], "DELETE");
+    assert_eq!(plan["dry_run"], true);
+    assert!(!plan.to_string().contains("private-id"));
+    assert!(!target.exists());
+    for args in [
+        vec!["blog-posts-delete", "--dry-run"],
+        vec!["call", "promotions-delete-all", "--dry-run"],
+        vec!["products-list", "--arg", "per_page=999", "--dry-run"],
+        vec!["products-list", "--arg", "typo=42", "--dry-run"],
+        vec!["api-request", "--arg", "path=/orders/../store", "--dry-run"],
+    ] {
+        let result = Command::new(BINARY)
+            .env("TIENDANUBE_MCP_HOME", dir.path())
+            .args(args)
+            .output()?;
+        assert!(!result.status.success());
+        assert_eq!(
+            serde_json::from_slice::<Value>(&result.stdout)?["ok"],
+            false
+        );
+    }
     Ok(())
 }

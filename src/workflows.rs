@@ -227,6 +227,52 @@ async fn load_files(paths: Vec<String>, local_files: bool) -> Result<Vec<ImageFi
         .context("Image decoding did not finish")?
 }
 
+pub(crate) async fn blog_form(
+    name: &str,
+    input: &Value,
+    local_files: bool,
+) -> Result<Option<reqwest::multipart::Form>> {
+    use reqwest::multipart::{Form, Part};
+    let mut form = Form::new();
+    match name {
+        "tiendanube_blog_posts_create" | "tiendanube_blog_posts_update" => {
+            for field in ["metadata", "content", "published", "thumbnail"] {
+                if let Some(value) = input.get(field) {
+                    form = form.text(
+                        field,
+                        value
+                            .as_str()
+                            .map_or_else(|| value.to_string(), str::to_owned),
+                    );
+                }
+            }
+        }
+        "tiendanube_blog_posts_media" | "tiendanube_blog_posts_thumbnail" => {
+            let path = input["file"]
+                .as_str()
+                .context("Next step: pass a local image file.")?;
+            let file = load_files(vec![path.to_owned()], local_files)
+                .await?
+                .pop()
+                .unwrap();
+            let field = if name.ends_with("media") {
+                "media"
+            } else {
+                "image"
+            };
+            let mime = image::guess_format(&file.bytes)?.to_mime_type();
+            form = form.part(
+                field,
+                Part::bytes(file.bytes)
+                    .file_name(file.filename)
+                    .mime_str(mime)?,
+            );
+        }
+        _ => return Ok(None),
+    }
+    Ok(Some(form))
+}
+
 async fn upload_image(
     api: &Api,
     product_id: &Value,
@@ -732,25 +778,25 @@ mod tests {
                         ]})
                     };
                     let (status, json) = match (method.as_str(), path.as_str()) {
-                        ("GET", "/2025-03/42/store") => {
+                        ("GET", "/2026-11/42/store") => {
                             (200, json!({"languages":["es"],"main_language":"es"}))
                         }
-                        ("GET", "/2025-03/42/products/111") => (
+                        ("GET", "/2026-11/42/products/111") => (
                             200,
                             product(111, "Remera <S>", "10000.00", 10, "0.3", "https://cdn/r.jpg"),
                         ),
-                        ("GET", "/2025-03/42/products/222") => (
+                        ("GET", "/2026-11/42/products/222") => (
                             200,
                             product(222, "Gorra", "4000.00", 7, "0.2", "https://cdn/g.jpg"),
                         ),
-                        ("POST", "/2025-03/42/products") => (
+                        ("POST", "/2026-11/42/products") => (
                             201,
                             json!({"id":900, "name":body["name"], "published":false, "handle":{"es":"combo"}}),
                         ),
-                        ("POST", "/2025-03/42/products/900/images") if fail_images => {
+                        ("POST", "/2026-11/42/products/900/images") if fail_images => {
                             (422, json!({"message":"Rejected fixture image"}))
                         }
-                        ("POST", "/2025-03/42/products/900/images") => (
+                        ("POST", "/2026-11/42/products/900/images") => (
                             201,
                             json!({"id":5, "src":"https://cdn/c.png"}),
                         ),
@@ -824,7 +870,7 @@ mod tests {
                 .unwrap()
                 .contains("Remera &lt;S&gt;")
         );
-        assert_eq!(posts[1].1, "/2025-03/42/products/900/images");
+        assert_eq!(posts[1].1, "/2026-11/42/products/900/images");
         assert_eq!(posts[1].2["filename"], "combo con ñ.png");
         assert_eq!(
             STANDARD

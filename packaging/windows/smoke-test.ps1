@@ -13,6 +13,11 @@ $env:AGY_CONFIG_DIR = Join-Path $root 'Agy'
 $env:TIENDANUBE_MCP_HOME = Join-Path $root 'Estado'
 $package = Join-Path $root 'Archivo extraido'
 Expand-Archive -LiteralPath $Zip -DestinationPath $package
+$cli = Join-Path $package 'cli-craft-tiendanube.exe'
+$tools = & $cli tools --json | Out-String | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $tools.count -ne 248) { throw 'CLI catalog failed' }
+$plan = & $cli products-list --arg per_page=1 --dry-run | Out-String | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or -not $plan.dry_run -or $plan.method -ne 'GET') { throw 'CLI dry run failed' }
 $exe = Join-Path $package 'tiendanube-mcp.exe'
 $setup = 'fixture-access-token' | & $exe configure --store-id 42 --token-stdin --no-verify --json
 if ($LASTEXITCODE -ne 0 -or -not ($setup | Out-String | ConvertFrom-Json).ok) { throw 'Configure failed' }
@@ -32,6 +37,6 @@ if (-not $codex.Contains('[mcp_servers.tiendanube]') -or -not $codex.Contains('t
 $antigravity = Get-Content -Encoding UTF8 -Raw (Join-Path $env:ANTIGRAVITY_CONFIG_DIR 'mcp_config.json') | ConvertFrom-Json
 if ($antigravity.mcpServers.tiendanube.command -ne $installed -or $antigravity.mcpServers.tiendanube.args[0] -ne 'serve') { throw 'Invalid Antigravity entry' }
 $report = & $installed install --client all --json | Out-String | ConvertFrom-Json
-if ($LASTEXITCODE -ne 0 -or -not $report.ok -or $report.launch_check.tools -ne 199 -or $report.installed.Count -lt 3) {
+if ($LASTEXITCODE -ne 0 -or -not $report.ok -or $report.launch_check.tools -ne 248 -or $report.installed.Count -lt 3) {
     throw 'MCP startup, discovery, or client registration failed'
 }

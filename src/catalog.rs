@@ -42,7 +42,7 @@ pub fn endpoints() -> &'static [Endpoint] {
 #[derive(Debug, serde::Serialize)]
 pub struct Request<'a> {
     method: &'a str,
-    path: String,
+    pub(crate) path: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     version: Option<&'a str>,
     query: Value,
@@ -134,7 +134,12 @@ impl Endpoint {
         })
     }
 
-    pub async fn invoke(&self, api: &Api, input: &Value) -> Result<CallToolResult> {
+    pub async fn invoke(
+        &self,
+        api: &Api,
+        input: &Value,
+        local_files: bool,
+    ) -> Result<CallToolResult> {
         let request = self.request(input)?;
         let page = request.query["page"].as_u64().unwrap_or(1);
         let per_page = request.query["per_page"].as_u64().unwrap_or(30);
@@ -146,13 +151,15 @@ impl Endpoint {
         if self.name.contains("external_invoices") && per_page > 50 {
             bail!("External invoices allow at most 50 items per page. Next step: lower per_page.");
         }
+        let form = crate::workflows::blog_form(&self.name, input, local_files).await?;
         let response = api
-            .request(
+            .send(
                 request.method,
                 &request.path,
                 request.version,
                 &request.query,
                 request.body.as_ref(),
+                form,
             )
             .await;
         let payload = match response {
@@ -236,7 +243,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn all_routes_match_the_typescript_reference() -> Result<()> {
+    fn all_routes_match_the_request_fixtures() -> Result<()> {
         let fixtures: Vec<Value> =
             serde_json::from_str(include_str!("../tests/fixtures/requests.json"))?;
         assert_eq!(fixtures.len(), endpoints().len());

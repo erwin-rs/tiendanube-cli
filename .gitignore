@@ -4,3 +4,5 @@ credentials.json
 credentials.lock
 pending-login.json
 http-token
+
+/node_modules/

@@ -14,7 +14,7 @@ use crate::state;
 
 pub const DEFAULT_USER_AGENT: &str =
     "Tiendanube MCP (https://github.com/fedeclavero/tiendanube-mcp)";
-pub const DEFAULT_API_VERSION: &str = "2025-03";
+pub const DEFAULT_API_VERSION: &str = "2026-11";
 pub const LATAM_API: &str = "https://api.tiendanube.com";
 pub const BRAZIL_API: &str = "https://api.nuvemshop.com.br";
 const MAX_RESPONSE: usize = 16 * 1024 * 1024;
@@ -150,6 +150,17 @@ impl Api {
         query: &Value,
         body: Option<&Value>,
     ) -> Result<ApiResponse> {
+        self.send(method, path, version, query, body, None).await
+    }
+    pub(crate) async fn send(
+        &self,
+        method: &str,
+        path: &str,
+        version: Option<&str>,
+        query: &Value,
+        body: Option<&Value>,
+        mut form: Option<reqwest::multipart::Form>,
+    ) -> Result<ApiResponse> {
         validate_path(path)?;
         let method = match method {
             "GET" => Method::GET,
@@ -161,8 +172,8 @@ impl Api {
         };
         let (origin, store, token, agent, default_version) = self.settings()?;
         let version = version.unwrap_or(&default_version);
-        if !matches!(version, "2025-03" | "v1" | "unstable") {
-            bail!("Unsupported API version. Next step: use 2025-03, v1 or unstable.");
+        if !matches!(version, "2026-11" | "2025-03" | "v1" | "unstable") {
+            bail!("Unsupported API version. Next step: use 2026-11, 2025-03, v1 or unstable.");
         }
         let mut url = Url::parse(&format!("{origin}/{version}/{store}{path}"))?;
         for (key, value) in query.as_object().into_iter().flatten() {
@@ -203,9 +214,10 @@ impl Api {
                 .header("Authentication", format!("bearer {token}"))
                 .bearer_auth(&token)
                 .header("User-Agent", &agent)
-                .header("Content-Type", "application/json; charset=utf-8")
                 .header("Accept", "application/json");
-            if let Some(body) = body {
+            if let Some(form) = form.take() {
+                request = request.multipart(form);
+            } else if let Some(body) = body {
                 request = request.json(body);
             }
             let mut response = request.send().await.map_err(|error| {

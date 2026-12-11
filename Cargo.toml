@@ -1,12 +1,13 @@
 [package]
 name = "tiendanube-mcp"
-version = "2.0.2"
+version = "3.0.0"
 edition = "2024"
+publish = false
 rust-version = "1.89"
-description = "Servidor MCP para vendedores de Tiendanube y Nuvemshop"
+description = "Cli-craft CLI and MCP server for Tiendanube and Nuvemshop"
 license = "MIT"
 repository = "https://github.com/fedeclavero/tiendanube-mcp"
-include = ["/src/*.rs", "/src/data/**", "/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE", "/tests/*.rs", "/tests/fixtures/*.json"]
+include = ["/src/*.rs", "/src/cli_craft/*.rs", "/LICENSE-Cli-craft", "/src/data/**", "/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE", "/tests/*.rs", "/tests/fixtures/*.json"]
 
 [dependencies]
 anyhow = "1"
@@ -24,7 +25,7 @@ libc = "0.2"
 open = "5"
 percent-encoding = "2"
 regex = "1"
-reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "query"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "query", "multipart"] }
 rmcp = { version = "3.11", features = ["client", "transport-child-process", "transport-io", "transport-streamable-http-server"] }
 rpassword = "7"
 rust_decimal = "1"

@@ -1,6 +1,8 @@
 name: CI
 on:
   push:
+    branches: [main]
+    paths-ignore: ['docs/**', '*.md', 'guides/**', 'llms.txt', 'website/**']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -52,8 +54,9 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
         run: |
           mkdir -p package
-          cp target/release/tiendanube-mcp LICENSE package/
-          tar -czf "tiendanube-mcp-${PLATFORM}.tar.gz" -C package tiendanube-mcp LICENSE
+          cp target/release/tiendanube-mcp LICENSE LICENSE-Cli-craft SKILL.md package/
+          ln package/tiendanube-mcp package/cli-craft-tiendanube
+          tar -czf "tiendanube-mcp-${PLATFORM}.tar.gz" -C package tiendanube-mcp cli-craft-tiendanube LICENSE LICENSE-Cli-craft SKILL.md
       - name: Package executable (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -69,13 +72,15 @@ jobs:
           if ($dlls -match '(?im)^\s*(?:vcruntime|msvcp|concrt|vcomp)\w*\.dll\s*$') {
             throw 'The executable depends on the Visual C++ Redistributable'
           }
-          Compress-Archive -LiteralPath $exe,'packaging/windows/Instalar.cmd','LICENSE' -DestinationPath 'tiendanube-mcp-windows-x86_64.zip'
+          Copy-Item $exe 'cli-craft-tiendanube.exe'
+          Compress-Archive -LiteralPath $exe,'cli-craft-tiendanube.exe','LICENSE-Cli-craft','SKILL.md','packaging/windows/Instalar.cmd','LICENSE' -DestinationPath 'tiendanube-mcp-windows-x86_64.zip'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: tiendanube-mcp-${{ matrix.platform }}
           path: |
             tiendanube-mcp-*.tar.gz
             tiendanube-mcp-*.zip
+            cli-craft-tiendanube.exe
           if-no-files-found: error
 
   windows-11:

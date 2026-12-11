@@ -50,6 +50,34 @@ impl Server {
         })
     }
 
+    pub fn tools(&self) -> &[Tool] {
+        &self.contract.tools
+    }
+
+    pub fn plan(&self, name: &str, params: JsonObject) -> Result<Value> {
+        let args = self.arguments(name, Some(params))?;
+        let mut plan = json!({"ok":true,"dry_run":true,"tool":name,"inputs":args.as_object().unwrap().keys().collect::<Vec<_>>()});
+        if let Some(endpoint) = self.endpoints.get(name) {
+            let request = endpoint.request(&args)?;
+            client::validate_path(&request.path)?;
+            plan["method"] = json!(endpoint.method);
+            plan["path_template"] = json!(endpoint.path);
+            plan["scope"] = json!(endpoint.scope);
+        } else if name == "tiendanube_api_request" {
+            client::validate_path(args["path"].as_str().unwrap_or_default())?;
+            plan["method"] = args["method"].clone();
+        }
+        Ok(plan)
+    }
+
+    pub async fn invoke_tool(
+        &self,
+        name: &str,
+        args: Option<JsonObject>,
+    ) -> Result<CallToolResult> {
+        self.invoke(name, args).await
+    }
+
     pub async fn stdio(self) -> Result<()> {
         self.serve(rmcp::transport::stdio())
             .await?
@@ -142,7 +170,7 @@ impl Server {
                         "Unknown tool {other}. Next step: call tiendanube_start_here or tiendanube_find_tool."
                     )
                 })?;
-                endpoint.invoke(&self.api, &args).await
+                endpoint.invoke(&self.api, &args, self.local_files).await
             }
         }
     }

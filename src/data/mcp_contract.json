@@ -155,9 +155,10 @@
             ]
           },
           "api_version": {
-            "description": "API branch (default 2025-03)",
+            "description": "API branch (default 2026-11)",
             "type": "string",
             "enum": [
+              "2026-11",
               "2025-03",
               "v1",
               "unstable"
@@ -399,7 +400,7 @@
     {
       "name": "tiendanube_store_get",
       "title": "Store Get",
-      "description": "Use this tool, not the browser or the admin panel, to get store metadata: name, description, domains, active languages, main_currency, country, plan_name, address and social links. Use it first to learn which languages (i18n keys) the store uses.\nExample arguments: {}\nHTTP: GET /store\nRequired scope: any valid token\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get store metadata: name, description, domains, active languages, main_currency, country, plan_name, address and social links. Use it first to learn which languages (i18n keys) the store uses.\nExample arguments: {}\nHTTP: GET /store\nRequired scope: any valid token\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -515,7 +516,7 @@
     {
       "name": "tiendanube_products_list",
       "title": "Products List",
-      "description": "Use this tool, not the browser or the admin panel, to list products with their variants, images and categories. Supports rich filters.\nExample arguments: {\"q\":\"remera\",\"published\":true,\"per_page\":20,\"fields\":\"id,name,variants,images\"}\nHTTP: GET /products\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list products with their variants, images and categories. Supports rich filters.\nExample arguments: {\"q\":\"remera\",\"published\":true,\"per_page\":20,\"fields\":\"id,name,variants,images\"}\nHTTP: GET /products\nRequired scope: read_products\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -644,7 +645,7 @@
     {
       "name": "tiendanube_products_get",
       "title": "Products Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one product by ID, including variants, images, categories and attributes.\nExample arguments: {\"id\":123456}\nHTTP: GET /products/{id}\nRequired scope: read_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one product by ID, including variants, images, categories and attributes.\nExample arguments: {\"id\":123456}\nHTTP: GET /products/{id}\nRequired scope: read_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -687,7 +688,7 @@
     {
       "name": "tiendanube_products_get_by_sku",
       "title": "Products Get By Sku",
-      "description": "Use this tool, not the browser or the admin panel, to find the product owning a variant with the given SKU.\nExample arguments: {\"sku\":\"REM-001-M\"}\nHTTP: GET /products/sku/{sku}\nRequired scope: read_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to find the product owning a variant with the given SKU.\nExample arguments: {\"sku\":\"REM-001-M\"}\nHTTP: GET /products/sku/{sku}\nRequired scope: read_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -727,7 +728,7 @@
     {
       "name": "tiendanube_products_create",
       "title": "Products Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a product (optionally with variants and images). Prices, SKU, weight and stock belong to variants.\nExample arguments: {\"name\":{\"es\":\"Remera Básica\"},\"published\":false,\"variants\":[{\"price\":\"15000.00\",\"stock_management\":true,\"stock\":10,\"sku\":\"REM-001\"}],\"categories\":[456]}\nHTTP: POST /products\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a product (optionally with variants and images). Prices, SKU, weight and stock belong to variants.\nExample arguments: {\"name\":{\"es\":\"Remera Básica\"},\"published\":false,\"variants\":[{\"price\":\"15000.00\",\"stock_management\":true,\"stock\":10,\"sku\":\"REM-001\"}],\"categories\":[456]}\nHTTP: POST /products\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -879,7 +880,7 @@
     {
       "name": "tiendanube_products_update",
       "title": "Products Update",
-      "description": "Use this tool, not the browser or the admin panel, to update product metadata. Does NOT modify variants; use the variants tools for price/stock/SKU.\nExample arguments: {\"id\":123456,\"published\":true,\"description\":{\"es\":\"<p>Texto nuevo</p>\"}}\nHTTP: PUT /products/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update product metadata. Does NOT modify variants; use the variants tools for price/stock/SKU.\nExample arguments: {\"id\":123456,\"published\":true,\"description\":{\"es\":\"<p>Texto nuevo</p>\"}}\nHTTP: PUT /products/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1038,7 +1039,7 @@
     {
       "name": "tiendanube_products_delete",
       "title": "Products Delete",
-      "description": "Use this tool, not the browser or the admin panel, to permanently delete a product with all its variants and images.\nHTTP: DELETE /products/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to permanently delete a product with all its variants and images.\nHTTP: DELETE /products/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1068,7 +1069,7 @@
     {
       "name": "tiendanube_products_batch_stock_price",
       "title": "Products Batch Stock Price",
-      "description": "Use this tool, not the browser or the admin panel, to bulk-update price, promotional price and inventory levels of many products/variants in one call. Body items: [{id: product_id, variants:[{id, price, promotional_price, inventory_levels:[{location_id, stock}]}]}].\nPrefer this over per-variant calls to save rate limit.\nExample arguments: {\"items\":[{\"id\":123456,\"variants\":[{\"id\":789,\"price\":\"16500.00\"}]}]}\nHTTP: PATCH /products/stock-price\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to bulk-update price, promotional price and inventory levels of many products/variants in one call. Body items: [{id: product_id, variants:[{id, price, promotional_price, inventory_levels:[{location_id, stock}]}]}].\nPrefer this over per-variant calls to save rate limit.\nExample arguments: {\"items\":[{\"id\":123456,\"variants\":[{\"id\":789,\"price\":\"16500.00\"}]}]}\nHTTP: PATCH /products/stock-price\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1102,7 +1103,7 @@
     {
       "name": "tiendanube_variants_list",
       "title": "Variants List",
-      "description": "Use this tool, not the browser or the admin panel, to list variants of a product.\nHTTP: GET /products/{product_id}/variants\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list variants of a product.\nHTTP: GET /products/{product_id}/variants\nRequired scope: read_products\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1182,7 +1183,7 @@
     {
       "name": "tiendanube_variants_get",
       "title": "Variants Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one variant.\nHTTP: GET /products/{product_id}/variants/{id}\nRequired scope: read_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one variant.\nHTTP: GET /products/{product_id}/variants/{id}\nRequired scope: read_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1233,7 +1234,7 @@
     {
       "name": "tiendanube_variants_create",
       "title": "Variants Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a variant (max 1000 per product).\nHTTP: POST /products/{product_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a variant (max 1000 per product).\nHTTP: POST /products/{product_id}/variants\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1388,7 +1389,7 @@
     {
       "name": "tiendanube_variants_update",
       "title": "Variants Update",
-      "description": "Use this tool, not the browser or the admin panel, to update one variant (price, SKU, weight, stock...).\nExample arguments: {\"product_id\":123456,\"id\":789,\"price\":\"16500.00\",\"promotional_price\":\"14900.00\"}\nHTTP: PUT /products/{product_id}/variants/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update one variant (price, SKU, weight, stock...).\nExample arguments: {\"product_id\":123456,\"id\":789,\"price\":\"16500.00\",\"promotional_price\":\"14900.00\"}\nHTTP: PUT /products/{product_id}/variants/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1551,7 +1552,7 @@
     {
       "name": "tiendanube_variants_batch_replace",
       "title": "Variants Batch Replace",
-      "description": "Use this tool, not the browser or the admin panel, to replace the full set of variants of a product in one call (array of variant objects). Costs rate limit proportional to variants/languages/inventory_levels (weighted token bucket).\nHTTP: PUT /products/{product_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to replace the full set of variants of a product in one call (array of variant objects). Costs rate limit proportional to variants/languages/inventory_levels (weighted token bucket).\nHTTP: PUT /products/{product_id}/variants\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1593,7 +1594,7 @@
     {
       "name": "tiendanube_variants_batch_update",
       "title": "Variants Batch Update",
-      "description": "Use this tool, not the browser or the admin panel, to partially update many existing variants of a product in one call (array of {id, ...fields}). Weighted token bucket applies.\nHTTP: PATCH /products/{product_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to partially update many existing variants of a product in one call (array of {id, ...fields}). Weighted token bucket applies.\nHTTP: PATCH /products/{product_id}/variants\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1635,7 +1636,7 @@
     {
       "name": "tiendanube_variants_delete",
       "title": "Variants Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a variant. The only variant of a product cannot be deleted.\nHTTP: DELETE /products/{product_id}/variants/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a variant. The only variant of a product cannot be deleted.\nHTTP: DELETE /products/{product_id}/variants/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1673,7 +1674,7 @@
     {
       "name": "tiendanube_variants_update_stock",
       "title": "Variants Update Stock",
-      "description": "Use this tool, not the browser or the admin panel, to set or adjust stock. action 'replace' sets an exact value (value null = infinite stock); 'variation' adds/subtracts a delta. Omit id to apply to all variants of the product.\nExample arguments: {\"product_id\":123456,\"id\":789,\"action\":\"replace\",\"value\":25}\nHTTP: POST /products/{product_id}/variants/stock\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to set or adjust stock. action 'replace' sets an exact value (value null = infinite stock); 'variation' adds/subtracts a delta. Omit id to apply to all variants of the product.\nExample arguments: {\"product_id\":123456,\"id\":789,\"action\":\"replace\",\"value\":25}\nHTTP: POST /products/{product_id}/variants/stock\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1748,7 +1749,7 @@
     {
       "name": "tiendanube_product_images_list",
       "title": "Product Images List",
-      "description": "Use this tool, not the browser or the admin panel, to list images of a product.\nHTTP: GET /products/{product_id}/images\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list images of a product.\nHTTP: GET /products/{product_id}/images\nRequired scope: read_products\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1820,7 +1821,7 @@
     {
       "name": "tiendanube_product_images_get",
       "title": "Product Images Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one product image.\nHTTP: GET /products/{product_id}/images/{id}\nRequired scope: read_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one product image.\nHTTP: GET /products/{product_id}/images/{id}\nRequired scope: read_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1871,7 +1872,7 @@
     {
       "name": "tiendanube_product_images_create",
       "title": "Product Images Create",
-      "description": "Use this tool, not the browser or the admin panel, to add an image from a public URL (src) or Base64 (attachment + filename). jpg/png/gif/webp, max 250 per product.\nExample arguments: {\"product_id\":123456,\"src\":\"https://example.com/foto.jpg\",\"position\":1}\nHTTP: POST /products/{product_id}/images\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to add an image from a public URL (src) or Base64 (attachment + filename). jpg/png/gif/webp, max 250 per product.\nExample arguments: {\"product_id\":123456,\"src\":\"https://example.com/foto.jpg\",\"position\":1}\nHTTP: POST /products/{product_id}/images\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1915,6 +1916,11 @@
               "type": "string"
             },
             "additionalProperties": {}
+          },
+          "store_media_uuid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "UUID of an already confirmed Store Media image."
           }
         },
         "required": [
@@ -1935,7 +1941,7 @@
     {
       "name": "tiendanube_product_images_upload_unattached",
       "title": "Product Images Upload Unattached",
-      "description": "Use this tool, not the browser or the admin panel, to upload an image to the store repository before attaching it to a product.\nHTTP: POST /products/images\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to upload an image to the store repository before attaching it to a product.\nHTTP: POST /products/images\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1975,7 +1981,7 @@
     {
       "name": "tiendanube_product_images_update",
       "title": "Product Images Update",
-      "description": "Use this tool, not the browser or the admin panel, to update an image's position, alt text or source.\nHTTP: PUT /products/{product_id}/images/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update an image's position, alt text or source.\nHTTP: PUT /products/{product_id}/images/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2018,6 +2024,11 @@
               "type": "string"
             },
             "additionalProperties": {}
+          },
+          "store_media_uuid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "UUID of an already confirmed Store Media image."
           }
         },
         "required": [
@@ -2039,7 +2050,7 @@
     {
       "name": "tiendanube_product_images_delete",
       "title": "Product Images Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a product image.\nHTTP: DELETE /products/{product_id}/images/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a product image.\nHTTP: DELETE /products/{product_id}/images/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2077,7 +2088,7 @@
     {
       "name": "tiendanube_categories_list",
       "title": "Categories List",
-      "description": "Use this tool, not the browser or the admin panel, to list categories.\nExample arguments: {}\nHTTP: GET /categories\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list categories.\nExample arguments: {}\nHTTP: GET /categories\nRequired scope: read_products\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2162,7 +2173,7 @@
     {
       "name": "tiendanube_categories_get",
       "title": "Categories Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one category.\nHTTP: GET /categories/{id}\nRequired scope: read_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one category.\nHTTP: GET /categories/{id}\nRequired scope: read_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2205,7 +2216,7 @@
     {
       "name": "tiendanube_categories_create",
       "title": "Categories Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a category (set parent for nesting).\nExample arguments: {\"name\":{\"es\":\"Remeras\"}}\nHTTP: POST /categories\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a category (set parent for nesting).\nExample arguments: {\"name\":{\"es\":\"Remeras\"}}\nHTTP: POST /categories\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2298,7 +2309,7 @@
     {
       "name": "tiendanube_categories_update",
       "title": "Categories Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a category.\nHTTP: PUT /categories/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a category.\nHTTP: PUT /categories/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2398,7 +2409,7 @@
     {
       "name": "tiendanube_categories_delete",
       "title": "Categories Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a category.\nHTTP: DELETE /categories/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a category.\nHTTP: DELETE /categories/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2428,7 +2439,7 @@
     {
       "name": "tiendanube_kits_get",
       "title": "Kits Get",
-      "description": "Use this tool, not the browser or the admin panel, to get a Kit/Combo product and the products/variants composing it.\nHTTP: GET /kits/{id}\nRequired scope: read_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get a Kit/Combo product and the products/variants composing it.\nHTTP: GET /kits/{id}\nRequired scope: read_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2471,7 +2482,7 @@
     {
       "name": "tiendanube_price_tables_list",
       "title": "Price Tables List",
-      "description": "Use this tool, not the browser or the admin panel, to list price tables (wholesale / B2B price lists).\nHTTP: GET /products/price-tables\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list price tables (wholesale / B2B price lists).\nHTTP: GET /products/price-tables\nRequired scope: read_products\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2518,7 +2529,7 @@
     {
       "name": "tiendanube_price_tables_get",
       "title": "Price Tables Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one price table.\nHTTP: GET /products/price-tables/{id}\nRequired scope: read_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one price table.\nHTTP: GET /products/price-tables/{id}\nRequired scope: read_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2561,7 +2572,7 @@
     {
       "name": "tiendanube_price_tables_create",
       "title": "Price Tables Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a price table.\nHTTP: POST /products/price-tables\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a price table.\nHTTP: POST /products/price-tables\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2600,7 +2611,7 @@
     {
       "name": "tiendanube_price_tables_update",
       "title": "Price Tables Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a price table.\nHTTP: PUT /products/price-tables/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a price table.\nHTTP: PUT /products/price-tables/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2646,7 +2657,7 @@
     {
       "name": "tiendanube_price_tables_delete",
       "title": "Price Tables Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a price table.\nHTTP: DELETE /products/price-tables/{id}\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a price table.\nHTTP: DELETE /products/price-tables/{id}\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2676,7 +2687,7 @@
     {
       "name": "tiendanube_price_tables_categories_list",
       "title": "Price Tables Categories List",
-      "description": "Use this tool, not the browser or the admin panel, to list categories assigned to a price table.\nHTTP: GET /products/price-tables/{table_id}/categories\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list categories assigned to a price table.\nHTTP: GET /products/price-tables/{table_id}/categories\nRequired scope: read_products\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2733,7 +2744,7 @@
     {
       "name": "tiendanube_price_tables_categories_add",
       "title": "Price Tables Categories Add",
-      "description": "Use this tool, not the browser or the admin panel, to assign categories to a price table. Body shape per the API reference.\nHTTP: POST /products/price-tables/{table_id}/categories\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to assign categories to a price table. Body shape per the API reference.\nHTTP: POST /products/price-tables/{table_id}/categories\nRequired scope: write_products\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2780,7 +2791,7 @@
     {
       "name": "tiendanube_price_tables_categories_update",
       "title": "Price Tables Categories Update",
-      "description": "Use this tool, not the browser or the admin panel, to update categories entries of a price table (e.g. prices). Body shape per the API reference.\nHTTP: PUT /products/price-tables/{table_id}/categories\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update categories entries of a price table (e.g. prices). Body shape per the API reference.\nHTTP: PUT /products/price-tables/{table_id}/categories\nRequired scope: write_products\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2827,7 +2838,7 @@
     {
       "name": "tiendanube_price_tables_categories_remove",
       "title": "Price Tables Categories Remove",
-      "description": "Use this tool, not the browser or the admin panel, to remove categories from a price table. Body shape per the API reference.\nHTTP: DELETE /products/price-tables/{table_id}/categories\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to remove categories from a price table. Body shape per the API reference.\nHTTP: DELETE /products/price-tables/{table_id}/categories\nRequired scope: write_products\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2873,7 +2884,7 @@
     {
       "name": "tiendanube_price_tables_variants_list",
       "title": "Price Tables Variants List",
-      "description": "Use this tool, not the browser or the admin panel, to list variants assigned to a price table.\nHTTP: GET /products/price-tables/{table_id}/variants\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to list variants assigned to a price table.\nHTTP: GET /products/price-tables/{table_id}/variants\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2930,7 +2941,7 @@
     {
       "name": "tiendanube_price_tables_variants_add",
       "title": "Price Tables Variants Add",
-      "description": "Use this tool, not the browser or the admin panel, to assign variants to a price table. Body shape per the API reference.\nHTTP: POST /products/price-tables/{table_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to assign variants to a price table. Body shape per the API reference.\nHTTP: POST /products/price-tables/{table_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2977,7 +2988,7 @@
     {
       "name": "tiendanube_price_tables_variants_update",
       "title": "Price Tables Variants Update",
-      "description": "Use this tool, not the browser or the admin panel, to update variants entries of a price table (e.g. prices). Body shape per the API reference.\nHTTP: PUT /products/price-tables/{table_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to update variants entries of a price table (e.g. prices). Body shape per the API reference.\nHTTP: PUT /products/price-tables/{table_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3024,7 +3035,7 @@
     {
       "name": "tiendanube_price_tables_variants_remove",
       "title": "Price Tables Variants Remove",
-      "description": "Use this tool, not the browser or the admin panel, to remove variants from a price table. Body shape per the API reference.\nHTTP: DELETE /products/price-tables/{table_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to remove variants from a price table. Body shape per the API reference.\nHTTP: DELETE /products/price-tables/{table_id}/variants\nRequired scope: write_products\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3070,7 +3081,7 @@
     {
       "name": "tiendanube_price_tables_customers_list",
       "title": "Price Tables Customers List",
-      "description": "Use this tool, not the browser or the admin panel, to list customers assigned to a price table.\nHTTP: GET /products/price-tables/{table_id}/customers\nRequired scope: read_products\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list customers assigned to a price table.\nHTTP: GET /products/price-tables/{table_id}/customers\nRequired scope: read_products\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3127,7 +3138,7 @@
     {
       "name": "tiendanube_price_tables_customers_add",
       "title": "Price Tables Customers Add",
-      "description": "Use this tool, not the browser or the admin panel, to assign customers to a price table. Body shape per the API reference.\nHTTP: POST /products/price-tables/{table_id}/customers\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to assign customers to a price table. Body shape per the API reference.\nHTTP: POST /products/price-tables/{table_id}/customers\nRequired scope: write_products\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3174,7 +3185,7 @@
     {
       "name": "tiendanube_price_tables_customers_remove",
       "title": "Price Tables Customers Remove",
-      "description": "Use this tool, not the browser or the admin panel, to remove customers from a price table. Body shape per the API reference.\nHTTP: DELETE /products/price-tables/{table_id}/customers\nRequired scope: write_products\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to remove customers from a price table. Body shape per the API reference.\nHTTP: DELETE /products/price-tables/{table_id}/customers\nRequired scope: write_products\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3220,7 +3231,7 @@
     {
       "name": "tiendanube_orders_list",
       "title": "Orders List",
-      "description": "Use this tool, not the browser or the admin panel, to list orders. Hard cap: page * per_page must be <= 10000 — for deeper history slice by created_at/updated_at ranges or use since_id.\nExample arguments: {\"financial_status\":\"paid\",\"shipping_status\":\"unpacked\",\"per_page\":50}\nHTTP: GET /orders\nRequired scope: read_orders\nAPI version: 2025-03 (unstable if noted)\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list orders. Hard cap: page * per_page must be <= 10000 — for deeper history slice by created_at/updated_at ranges or use since_id.\nExample arguments: {\"financial_status\":\"paid\",\"shipping_status\":\"unpacked\",\"per_page\":50}\nHTTP: GET /orders\nRequired scope: read_orders\nAPI version: 2026-11 (unstable if noted)\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3309,7 +3320,7 @@
           },
           "aggregates": {
             "type": "string",
-            "description": "Comma-separated extras: fulfillment_orders, custom_fields (price_tables switches to the unstable API)"
+            "description": "Comma-separated aggregates. Use transactions for payments across all apps."
           },
           "page": {
             "default": 1,
@@ -3354,7 +3365,7 @@
     {
       "name": "tiendanube_orders_get",
       "title": "Orders Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one order. Note: products[].id values are 64-bit; they are returned as-is (treat as strings).\nExample arguments: {\"id\":1042}\nHTTP: GET /orders/{id}\nRequired scope: read_orders\nAPI version: 2025-03 (unstable if noted)",
+      "description": "Use this tool, not the browser or the admin panel, to get one order. Note: products[].id values are 64-bit; they are returned as-is (treat as strings).\nExample arguments: {\"id\":1042}\nHTTP: GET /orders/{id}\nRequired scope: read_orders\nAPI version: 2026-11 (unstable if noted)",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3367,7 +3378,7 @@
           },
           "aggregates": {
             "type": "string",
-            "description": "Comma-separated extras: fulfillment_orders, custom_fields (price_tables → unstable)"
+            "description": "Comma-separated aggregates. Use transactions for payments across all apps."
           },
           "fields": {
             "description": "Comma-separated list of fields to return, to reduce payload size (e.g. 'id,name,variants')",
@@ -3401,7 +3412,7 @@
     {
       "name": "tiendanube_orders_create",
       "title": "Orders Create",
-      "description": "Use this tool, not the browser or the admin panel, to create an order (e.g. for imports or manual sales). Check inventory_behaviour to control stock.\nHTTP: POST /orders\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create an order (e.g. for imports or manual sales). Check inventory_behaviour to control stock.\nHTTP: POST /orders\nRequired scope: write_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3552,7 +3563,7 @@
     {
       "name": "tiendanube_orders_update",
       "title": "Orders Update",
-      "description": "Use this tool, not the browser or the admin panel, to update an order's owner_note, status or gateway_link.\nHTTP: PUT /orders/{id}\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update an order's owner_note, status or gateway_link.\nHTTP: PUT /orders/{id}\nRequired scope: write_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3607,7 +3618,7 @@
     {
       "name": "tiendanube_orders_close",
       "title": "Orders Close",
-      "description": "Use this tool, not the browser or the admin panel, to close (archive) an open order.\nHTTP: POST /orders/{id}/close\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to close (archive) an open order.\nHTTP: POST /orders/{id}/close\nRequired scope: write_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3637,7 +3648,7 @@
     {
       "name": "tiendanube_orders_open",
       "title": "Orders Open",
-      "description": "Use this tool, not the browser or the admin panel, to re-open a closed order.\nHTTP: POST /orders/{id}/open\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to re-open a closed order.\nHTTP: POST /orders/{id}/open\nRequired scope: write_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3667,7 +3678,7 @@
     {
       "name": "tiendanube_orders_cancel",
       "title": "Orders Cancel",
-      "description": "Use this tool, not the browser or the admin panel, to cancel an order. Irreversible; can email the buyer and restock inventory.\nExample arguments: {\"id\":1050,\"reason\":\"inventory\",\"restock\":true,\"email\":true}\nHTTP: POST /orders/{id}/cancel\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to cancel an order. Irreversible; can email the buyer and restock inventory.\nExample arguments: {\"id\":1050,\"reason\":\"inventory\",\"restock\":true,\"email\":true}\nHTTP: POST /orders/{id}/cancel\nRequired scope: write_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3723,7 +3734,7 @@
     {
       "name": "tiendanube_orders_history_values_get",
       "title": "Orders History Values Get",
-      "description": "Use this tool, not the browser or the admin panel, to get the history of financial values of an edited order.\nHTTP: GET /orders/{id}/history/values\nRequired scope: read_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get the history of financial values of an edited order.\nHTTP: GET /orders/{id}/history/values\nRequired scope: read_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3766,7 +3777,7 @@
     {
       "name": "tiendanube_orders_history_editions_get",
       "title": "Orders History Editions Get",
-      "description": "Use this tool, not the browser or the admin panel, to get the log of product/quantity edits applied to an order.\nHTTP: GET /orders/{id}/history/editions\nRequired scope: read_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get the log of product/quantity edits applied to an order.\nHTTP: GET /orders/{id}/history/editions\nRequired scope: read_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3809,7 +3820,7 @@
     {
       "name": "tiendanube_orders_subscriptions_get",
       "title": "Orders Subscriptions Get",
-      "description": "Use this tool, not the browser or the admin panel, to list subscriptions linked to an order.\nHTTP: GET /orders/{id}/subscriptions\nRequired scope: read_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to list subscriptions linked to an order.\nHTTP: GET /orders/{id}/subscriptions\nRequired scope: read_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3852,7 +3863,7 @@
     {
       "name": "tiendanube_orders_invoices_list",
       "title": "Orders Invoices List",
-      "description": "Use this tool, not the browser or the admin panel, to list invoices attached to an order.\nHTTP: GET /orders/{id}/invoices\nRequired scope: read_orders\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list invoices attached to an order.\nHTTP: GET /orders/{id}/invoices\nRequired scope: read_orders\nAPI version: unstable\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3875,7 +3886,7 @@
             "description": "Items per page (default 30, max 200; max 50 for external invoices)",
             "type": "integer",
             "minimum": 1,
-            "maximum": 200
+            "maximum": 50
           },
           "fields": {
             "description": "Comma-separated list of fields to return, to reduce payload size (e.g. 'id,name,variants')",
@@ -3889,6 +3900,18 @@
               "markdown",
               "json"
             ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subtype": {
+            "type": "string"
+          },
+          "fulfillment_order_id": {
+            "type": "string"
           }
         },
         "required": [
@@ -3909,7 +3932,7 @@
     {
       "name": "tiendanube_orders_invoices_create",
       "title": "Orders Invoices Create",
-      "description": "Use this tool, not the browser or the admin panel, to attach an invoice to an order. Body per the API reference.\nHTTP: POST /orders/{id}/invoices\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to attach an invoice to an order. Body per the API reference.\nHTTP: POST /orders/{id}/invoices\nRequired scope: write_orders\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3956,7 +3979,7 @@
     {
       "name": "tiendanube_draft_orders_list",
       "title": "Draft Orders List",
-      "description": "Use this tool, not the browser or the admin panel, to list draft orders.\nHTTP: GET /draft_orders\nRequired scope: read_draft_orders\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list draft orders.\nHTTP: GET /draft_orders\nRequired scope: read_draft_orders\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4003,7 +4026,7 @@
     {
       "name": "tiendanube_draft_orders_get",
       "title": "Draft Orders Get",
-      "description": "Use this tool, not the browser or the admin panel, to get a draft order.\nHTTP: GET /draft_orders/{id}\nRequired scope: read_draft_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get a draft order.\nHTTP: GET /draft_orders/{id}\nRequired scope: read_draft_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4046,7 +4069,7 @@
     {
       "name": "tiendanube_draft_orders_create",
       "title": "Draft Orders Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a draft order. The response includes a checkout_url to share with the buyer.\nHTTP: POST /draft_orders\nRequired scope: write_draft_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a draft order. The response includes a checkout_url to share with the buyer.\nHTTP: POST /draft_orders\nRequired scope: write_draft_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4117,7 +4140,7 @@
     {
       "name": "tiendanube_draft_orders_update",
       "title": "Draft Orders Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a draft order.\nHTTP: PUT /draft_orders/{id}\nRequired scope: write_draft_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a draft order.\nHTTP: PUT /draft_orders/{id}\nRequired scope: write_draft_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4198,7 +4221,7 @@
     {
       "name": "tiendanube_draft_orders_confirm",
       "title": "Draft Orders Confirm",
-      "description": "Use this tool, not the browser or the admin panel, to convert a draft order into a real confirmed Order.\nHTTP: POST /draft_orders/{id}/confirm\nRequired scope: write_draft_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to convert a draft order into a real confirmed Order.\nHTTP: POST /draft_orders/{id}/confirm\nRequired scope: write_draft_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4228,7 +4251,7 @@
     {
       "name": "tiendanube_draft_orders_delete",
       "title": "Draft Orders Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a draft order.\nHTTP: DELETE /draft_orders/{id}\nRequired scope: write_draft_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a draft order.\nHTTP: DELETE /draft_orders/{id}\nRequired scope: write_draft_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4258,7 +4281,7 @@
     {
       "name": "tiendanube_fulfillment_orders_list",
       "title": "Fulfillment Orders List",
-      "description": "Use this tool, not the browser or the admin panel, to list fulfillment orders of an order (modern way to manage packing, dispatch and tracking).\nHTTP: GET /orders/{order_id}/fulfillment-orders\nRequired scope: read_fulfillment_orders\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list fulfillment orders of an order (modern way to manage packing, dispatch and tracking).\nHTTP: GET /orders/{order_id}/fulfillment-orders\nRequired scope: read_fulfillment_orders\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4315,7 +4338,7 @@
     {
       "name": "tiendanube_fulfillment_orders_get",
       "title": "Fulfillment Orders Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one fulfillment order.\nHTTP: GET /orders/{order_id}/fulfillment-orders/{id}\nRequired scope: read_fulfillment_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one fulfillment order.\nHTTP: GET /orders/{order_id}/fulfillment-orders/{id}\nRequired scope: read_fulfillment_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4366,7 +4389,7 @@
     {
       "name": "tiendanube_fulfillment_orders_update",
       "title": "Fulfillment Orders Update",
-      "description": "Use this tool, not the browser or the admin panel, to update fulfillment status, tracking info and customer notification.\nExample arguments: {\"order_id\":1042,\"id\":\"abc123\",\"status\":\"DISPATCHED\",\"tracking_info\":{\"code\":\"ABC123\"},\"notify_customer\":true}\nHTTP: PATCH /orders/{order_id}/fulfillment-orders/{id}\nRequired scope: write_fulfillment_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update fulfillment status, tracking info and customer notification.\nExample arguments: {\"order_id\":1042,\"id\":\"abc123\",\"status\":\"DISPATCHED\",\"tracking_info\":{\"code\":\"ABC123\"},\"notify_customer\":true}\nHTTP: PATCH /orders/{order_id}/fulfillment-orders/{id}\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4437,7 +4460,7 @@
     {
       "name": "tiendanube_fulfillment_orders_delete",
       "title": "Fulfillment Orders Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a fulfillment order.\nHTTP: DELETE /orders/{order_id}/fulfillment-orders/{id}\nRequired scope: write_fulfillment_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a fulfillment order.\nHTTP: DELETE /orders/{order_id}/fulfillment-orders/{id}\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4475,7 +4498,7 @@
     {
       "name": "tiendanube_fulfillment_tracking_events_create",
       "title": "Fulfillment Tracking Events Create",
-      "description": "Use this tool, not the browser or the admin panel, to add a tracking event to a fulfillment order.\nHTTP: POST /orders/{order_id}/fulfillment-orders/{id}/tracking-events\nRequired scope: write_fulfillment_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to add a tracking event to a fulfillment order.\nHTTP: POST /orders/{order_id}/fulfillment-orders/{id}/tracking-events\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4530,7 +4553,7 @@
     {
       "name": "tiendanube_fulfillment_tracking_events_update",
       "title": "Fulfillment Tracking Events Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a tracking event.\nHTTP: PUT /orders/{order_id}/fulfillment-orders/{id}/tracking-events/{event_id}\nRequired scope: write_fulfillment_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a tracking event.\nHTTP: PUT /orders/{order_id}/fulfillment-orders/{id}/tracking-events/{event_id}\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4593,7 +4616,7 @@
     {
       "name": "tiendanube_fulfillment_tracking_events_delete",
       "title": "Fulfillment Tracking Events Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a tracking event.\nHTTP: DELETE /orders/{order_id}/fulfillment-orders/{id}/tracking-events/{event_id}\nRequired scope: write_fulfillment_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a tracking event.\nHTTP: DELETE /orders/{order_id}/fulfillment-orders/{id}/tracking-events/{event_id}\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4639,7 +4662,7 @@
     {
       "name": "tiendanube_carts_get",
       "title": "Carts Get",
-      "description": "Use this tool, not the browser or the admin panel, to get the state and contents of an active cart.\nHTTP: GET /carts/{id}\nRequired scope: read_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get the state and contents of an active cart.\nHTTP: GET /carts/{id}\nRequired scope: read_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4682,7 +4705,7 @@
     {
       "name": "tiendanube_carts_delete_line_item",
       "title": "Carts Delete Line Item",
-      "description": "Use this tool, not the browser or the admin panel, to remove one line item from an active cart.\nHTTP: DELETE /carts/{id}/line-items/{line_item_id}\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to remove one line item from an active cart.\nHTTP: DELETE /carts/{id}/line-items/{line_item_id}\nRequired scope: write_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4720,7 +4743,7 @@
     {
       "name": "tiendanube_carts_delete_coupon",
       "title": "Carts Delete Coupon",
-      "description": "Use this tool, not the browser or the admin panel, to remove a coupon applied to an active cart.\nHTTP: DELETE /carts/{id}/coupons/{coupon_id}\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to remove a coupon applied to an active cart.\nHTTP: DELETE /carts/{id}/coupons/{coupon_id}\nRequired scope: write_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4758,7 +4781,7 @@
     {
       "name": "tiendanube_abandoned_checkouts_list",
       "title": "Abandoned Checkouts List",
-      "description": "Use this tool, not the browser or the admin panel, to list abandoned checkouts (abandoned > 6 hours ago, up to 30 days back).\nExample arguments: {\"created_at_min\":\"2026-10-30T00:00:00-03:00\"}\nHTTP: GET /checkouts\nRequired scope: read_orders\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list abandoned checkouts (abandoned > 6 hours ago, up to 30 days back).\nExample arguments: {\"created_at_min\":\"2026-10-30T00:00:00-03:00\"}\nHTTP: GET /checkouts\nRequired scope: read_orders\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4828,7 +4851,7 @@
     {
       "name": "tiendanube_abandoned_checkouts_get",
       "title": "Abandoned Checkouts Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one abandoned checkout.\nHTTP: GET /checkouts/{id}\nRequired scope: read_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one abandoned checkout.\nHTTP: GET /checkouts/{id}\nRequired scope: read_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4871,7 +4894,7 @@
     {
       "name": "tiendanube_abandoned_checkouts_apply_coupon",
       "title": "Abandoned Checkouts Apply Coupon",
-      "description": "Use this tool, not the browser or the admin panel, to attach a coupon to an abandoned checkout (recovery campaigns).\nHTTP: POST /checkouts/{id}/coupon\nRequired scope: write_orders\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to attach a coupon to an abandoned checkout (recovery campaigns).\nHTTP: POST /checkouts/{id}/coupon\nRequired scope: write_orders\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4917,7 +4940,7 @@
     {
       "name": "tiendanube_customers_list",
       "title": "Customers List",
-      "description": "Use this tool, not the browser or the admin panel, to list customers.\nExample arguments: {\"q\":\"ana@example.com\"}\nHTTP: GET /customers\nRequired scope: read_customers\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list customers.\nExample arguments: {\"q\":\"ana@example.com\"}\nHTTP: GET /customers\nRequired scope: read_customers\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5003,7 +5026,7 @@
     {
       "name": "tiendanube_customers_get",
       "title": "Customers Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one customer.\nHTTP: GET /customers/{id}\nRequired scope: read_customers\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one customer.\nHTTP: GET /customers/{id}\nRequired scope: read_customers\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5046,7 +5069,7 @@
     {
       "name": "tiendanube_customers_create",
       "title": "Customers Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a customer.\nHTTP: POST /customers\nRequired scope: write_customers\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a customer.\nHTTP: POST /customers\nRequired scope: write_customers\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5125,7 +5148,7 @@
     {
       "name": "tiendanube_customers_update",
       "title": "Customers Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a customer.\nHTTP: PUT /customers/{id}\nRequired scope: write_customers\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a customer.\nHTTP: PUT /customers/{id}\nRequired scope: write_customers\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5210,7 +5233,7 @@
     {
       "name": "tiendanube_customers_delete",
       "title": "Customers Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a customer. Only possible if the customer has no orders.\nHTTP: DELETE /customers/{id}\nRequired scope: write_customers\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a customer. Only possible if the customer has no orders.\nHTTP: DELETE /customers/{id}\nRequired scope: write_customers\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5240,7 +5263,7 @@
     {
       "name": "tiendanube_coupons_list",
       "title": "Coupons List",
-      "description": "Use this tool, not the browser or the admin panel, to list coupons.\nHTTP: GET /coupons\nRequired scope: read_coupons\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list coupons.\nHTTP: GET /coupons\nRequired scope: read_coupons\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5355,7 +5378,7 @@
     {
       "name": "tiendanube_coupons_get",
       "title": "Coupons Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one coupon.\nHTTP: GET /coupons/{id}\nRequired scope: read_coupons\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one coupon.\nHTTP: GET /coupons/{id}\nRequired scope: read_coupons\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5398,7 +5421,7 @@
     {
       "name": "tiendanube_coupons_create",
       "title": "Coupons Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a discount coupon.\nExample arguments: {\"code\":\"BIENVENIDA15\",\"type\":\"percentage\",\"value\":\"15\",\"max_uses_per_client\":1,\"end_date\":\"2026-12-31\"}\nHTTP: POST /coupons\nRequired scope: write_coupons\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a discount coupon.\nExample arguments: {\"code\":\"BIENVENIDA15\",\"type\":\"percentage\",\"value\":\"15\",\"max_uses_per_client\":1,\"end_date\":\"2026-12-31\"}\nHTTP: POST /coupons\nRequired scope: write_coupons\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5503,7 +5526,7 @@
     {
       "name": "tiendanube_coupons_update",
       "title": "Coupons Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a coupon.\nHTTP: PUT /coupons/{id}\nRequired scope: write_coupons\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a coupon.\nHTTP: PUT /coupons/{id}\nRequired scope: write_coupons\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5614,7 +5637,7 @@
     {
       "name": "tiendanube_coupons_delete",
       "title": "Coupons Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a coupon.\nHTTP: DELETE /coupons/{id}\nRequired scope: write_coupons\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a coupon.\nHTTP: DELETE /coupons/{id}\nRequired scope: write_coupons\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5644,7 +5667,7 @@
     {
       "name": "tiendanube_promotions_list",
       "title": "Promotions List",
-      "description": "Use this tool, not the browser or the admin panel, to list automatic promotions (2x1, 3x2, volume discounts...).\nHTTP: GET /promotions\nRequired scope: read_discounts\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list automatic promotions (2x1, 3x2, volume discounts...).\nHTTP: GET /promotions\nRequired scope: read_discounts\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5691,7 +5714,7 @@
     {
       "name": "tiendanube_promotions_get",
       "title": "Promotions Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one promotion.\nHTTP: GET /promotions/{id}\nRequired scope: read_discounts\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to get one promotion.\nHTTP: GET /promotions/{id}\nRequired scope: read_discounts\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5734,7 +5757,7 @@
     {
       "name": "tiendanube_promotions_create",
       "title": "Promotions Create",
-      "description": "Use this tool, not the browser or the admin panel, to create an automatic cart/catalog promotion. Body per the Discount API reference.\nHTTP: POST /promotions\nRequired scope: write_discounts\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create an automatic cart/catalog promotion. Body per the Discount API reference.\nHTTP: POST /promotions\nRequired scope: write_discounts\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5773,7 +5796,7 @@
     {
       "name": "tiendanube_promotions_delete",
       "title": "Promotions Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a promotion.\nHTTP: DELETE /promotions/{id}\nRequired scope: write_discounts\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a promotion.\nHTTP: DELETE /promotions/{id}\nRequired scope: write_discounts\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5803,7 +5826,7 @@
     {
       "name": "tiendanube_discounts_callbacks_upsert",
       "title": "Discounts Callbacks Upsert",
-      "description": "Use this tool, not the browser or the admin panel, to register/replace the external callback used to compute dynamic discounts.\nHTTP: PUT /discounts/callbacks\nRequired scope: write_discounts\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to register/replace the external callback used to compute dynamic discounts.\nHTTP: PUT /discounts/callbacks\nRequired scope: write_discounts\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5842,7 +5865,7 @@
     {
       "name": "tiendanube_discounts_callbacks_delete",
       "title": "Discounts Callbacks Delete",
-      "description": "Use this tool, not the browser or the admin panel, to remove the registered discount callback.\nHTTP: DELETE /discounts/callbacks\nRequired scope: write_discounts\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to remove the registered discount callback.\nHTTP: DELETE /discounts/callbacks\nRequired scope: write_discounts\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -5861,7 +5884,7 @@
     {
       "name": "tiendanube_locations_list",
       "title": "Locations List",
-      "description": "Use this tool, not the browser or the admin panel, to list locations (branches / distribution centers).\nHTTP: GET /locations\nRequired scope: read_locations\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list locations (branches / distribution centers).\nHTTP: GET /locations\nRequired scope: read_locations\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5908,7 +5931,7 @@
     {
       "name": "tiendanube_locations_get",
       "title": "Locations Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one location.\nHTTP: GET /locations/{id}\nRequired scope: read_locations\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one location.\nHTTP: GET /locations/{id}\nRequired scope: read_locations\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5951,7 +5974,7 @@
     {
       "name": "tiendanube_locations_create",
       "title": "Locations Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a location.\nHTTP: POST /locations\nRequired scope: write_locations\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a location.\nHTTP: POST /locations\nRequired scope: write_locations\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6004,7 +6027,7 @@
     {
       "name": "tiendanube_locations_update",
       "title": "Locations Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a location.\nHTTP: PUT /locations/{id}\nRequired scope: write_locations\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a location.\nHTTP: PUT /locations/{id}\nRequired scope: write_locations\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6064,7 +6087,7 @@
     {
       "name": "tiendanube_locations_delete",
       "title": "Locations Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a location.\nHTTP: DELETE /locations/{id}\nRequired scope: write_locations\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a location.\nHTTP: DELETE /locations/{id}\nRequired scope: write_locations\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6094,7 +6117,7 @@
     {
       "name": "tiendanube_locations_update_priorities",
       "title": "Locations Update Priorities",
-      "description": "Use this tool, not the browser or the admin panel, to set the order in which locations are used to deduct stock.\nHTTP: PATCH /locations/priorities\nRequired scope: write_locations\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to set the order in which locations are used to deduct stock.\nHTTP: PATCH /locations/priorities\nRequired scope: write_locations\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6133,7 +6156,7 @@
     {
       "name": "tiendanube_locations_set_default",
       "title": "Locations Set Default",
-      "description": "Use this tool, not the browser or the admin panel, to mark a location as the default one.\nHTTP: PATCH /locations/{id}/chosen-as-default\nRequired scope: write_locations\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to mark a location as the default one.\nHTTP: PATCH /locations/{id}/chosen-as-default\nRequired scope: write_locations\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6163,7 +6186,7 @@
     {
       "name": "tiendanube_locations_inventory_levels_list",
       "title": "Locations Inventory Levels List",
-      "description": "Use this tool, not the browser or the admin panel, to list stock levels of variants at one location.\nHTTP: GET /locations/{id}/inventory-levels\nRequired scope: read_locations\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list stock levels of variants at one location.\nHTTP: GET /locations/{id}/inventory-levels\nRequired scope: read_locations\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6220,7 +6243,7 @@
     {
       "name": "tiendanube_shipping_carriers_list",
       "title": "Shipping Carriers List",
-      "description": "Use this tool, not the browser or the admin panel, to list shipping carriers registered by the app.\nHTTP: GET /shipping_carriers\nRequired scope: read_shipping\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list shipping carriers registered by the app.\nHTTP: GET /shipping_carriers\nRequired scope: read_shipping\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6267,7 +6290,7 @@
     {
       "name": "tiendanube_shipping_carriers_get",
       "title": "Shipping Carriers Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one shipping carrier.\nHTTP: GET /shipping_carriers/{id}\nRequired scope: read_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one shipping carrier.\nHTTP: GET /shipping_carriers/{id}\nRequired scope: read_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6310,7 +6333,7 @@
     {
       "name": "tiendanube_shipping_carriers_create",
       "title": "Shipping Carriers Create",
-      "description": "Use this tool, not the browser or the admin panel, to register a shipping carrier with a live-rate callback.\nHTTP: POST /shipping_carriers\nRequired scope: write_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to register a shipping carrier with a live-rate callback.\nHTTP: POST /shipping_carriers\nRequired scope: write_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6358,7 +6381,7 @@
     {
       "name": "tiendanube_shipping_carriers_update",
       "title": "Shipping Carriers Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a shipping carrier.\nHTTP: PUT /shipping_carriers/{id}\nRequired scope: write_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a shipping carrier.\nHTTP: PUT /shipping_carriers/{id}\nRequired scope: write_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6412,7 +6435,7 @@
     {
       "name": "tiendanube_shipping_carriers_delete",
       "title": "Shipping Carriers Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a shipping carrier.\nHTTP: DELETE /shipping_carriers/{id}\nRequired scope: write_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a shipping carrier.\nHTTP: DELETE /shipping_carriers/{id}\nRequired scope: write_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6442,7 +6465,7 @@
     {
       "name": "tiendanube_shipping_carrier_options_list",
       "title": "Shipping Carrier Options List",
-      "description": "Use this tool, not the browser or the admin panel, to list options of a shipping carrier.\nHTTP: GET /shipping_carriers/{carrier_id}/options\nRequired scope: read_shipping\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list options of a shipping carrier.\nHTTP: GET /shipping_carriers/{carrier_id}/options\nRequired scope: read_shipping\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6499,7 +6522,7 @@
     {
       "name": "tiendanube_shipping_carrier_options_get",
       "title": "Shipping Carrier Options Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one carrier option.\nHTTP: GET /shipping_carriers/{carrier_id}/options/{option_id}\nRequired scope: read_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one carrier option.\nHTTP: GET /shipping_carriers/{carrier_id}/options/{option_id}\nRequired scope: read_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6550,7 +6573,7 @@
     {
       "name": "tiendanube_shipping_carrier_options_create",
       "title": "Shipping Carrier Options Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a carrier option. Body per the API reference.\nHTTP: POST /shipping_carriers/{carrier_id}/options\nRequired scope: write_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a carrier option. Body per the API reference.\nHTTP: POST /shipping_carriers/{carrier_id}/options\nRequired scope: write_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6597,7 +6620,7 @@
     {
       "name": "tiendanube_shipping_carrier_options_update",
       "title": "Shipping Carrier Options Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a carrier option.\nHTTP: PUT /shipping_carriers/{carrier_id}/options/{option_id}\nRequired scope: write_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a carrier option.\nHTTP: PUT /shipping_carriers/{carrier_id}/options/{option_id}\nRequired scope: write_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6652,7 +6675,7 @@
     {
       "name": "tiendanube_shipping_carrier_options_delete",
       "title": "Shipping Carrier Options Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a carrier option.\nHTTP: DELETE /shipping_carriers/{carrier_id}/options/{option_id}\nRequired scope: write_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a carrier option.\nHTTP: DELETE /shipping_carriers/{carrier_id}/options/{option_id}\nRequired scope: write_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6690,7 +6713,7 @@
     {
       "name": "tiendanube_order_fulfillments_list",
       "title": "Order Fulfillments List",
-      "description": "Use this tool, not the browser or the admin panel, to list legacy fulfillment events of an order (prefer fulfillment orders).\nHTTP: GET /orders/{order_id}/fulfillments\nRequired scope: read_shipping\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list legacy fulfillment events of an order (prefer fulfillment orders).\nHTTP: GET /orders/{order_id}/fulfillments\nRequired scope: read_shipping\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6747,7 +6770,7 @@
     {
       "name": "tiendanube_order_fulfillments_get",
       "title": "Order Fulfillments Get",
-      "description": "Use this tool, not the browser or the admin panel, to get a legacy fulfillment event.\nHTTP: GET /orders/{order_id}/fulfillments/{id}\nRequired scope: read_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get a legacy fulfillment event.\nHTTP: GET /orders/{order_id}/fulfillments/{id}\nRequired scope: read_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6798,7 +6821,7 @@
     {
       "name": "tiendanube_order_fulfillments_create",
       "title": "Order Fulfillments Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a legacy fulfillment event (e.g. shipped with tracking).\nHTTP: POST /orders/{order_id}/fulfillments\nRequired scope: write_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a legacy fulfillment event (e.g. shipped with tracking).\nHTTP: POST /orders/{order_id}/fulfillments\nRequired scope: write_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6845,7 +6868,7 @@
     {
       "name": "tiendanube_order_fulfillments_delete",
       "title": "Order Fulfillments Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a legacy fulfillment event.\nHTTP: DELETE /orders/{order_id}/fulfillments/{id}\nRequired scope: write_shipping\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a legacy fulfillment event.\nHTTP: DELETE /orders/{order_id}/fulfillments/{id}\nRequired scope: write_shipping\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6883,7 +6906,7 @@
     {
       "name": "tiendanube_business_rules_upsert",
       "title": "Business Rules Upsert",
-      "description": "Use this tool, not the browser or the admin panel, to create or replace conditional business rules that filter payment methods, carriers, locations or cart behaviour at checkout.\nHTTP: PUT /business_rules/integrations/{domain}\nRequired scope: write_shipping (domain shipping) | read_payment_options (payments) | write_locations (location) | write_orders (cart)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create or replace conditional business rules that filter payment methods, carriers, locations or cart behaviour at checkout.\nHTTP: PUT /business_rules/integrations/{domain}\nRequired scope: write_shipping (domain shipping) | read_payment_options (payments) | write_locations (location) | write_orders (cart)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6933,7 +6956,7 @@
     {
       "name": "tiendanube_payment_providers_list",
       "title": "Payment Providers List",
-      "description": "Use this tool, not the browser or the admin panel, to list payment providers registered by the app.\nHTTP: GET /payment_providers\nRequired scope: read_payments\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list payment providers registered by the app.\nHTTP: GET /payment_providers\nRequired scope: read_payments\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6980,7 +7003,7 @@
     {
       "name": "tiendanube_payment_providers_get",
       "title": "Payment Providers Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one payment provider.\nHTTP: GET /payment_providers/{id}\nRequired scope: read_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one payment provider.\nHTTP: GET /payment_providers/{id}\nRequired scope: read_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7023,7 +7046,7 @@
     {
       "name": "tiendanube_payment_providers_create",
       "title": "Payment Providers Create",
-      "description": "Use this tool, not the browser or the admin panel, to register a payment provider.\nHTTP: POST /payment_providers\nRequired scope: write_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to register a payment provider.\nHTTP: POST /payment_providers\nRequired scope: write_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7112,7 +7135,7 @@
     {
       "name": "tiendanube_payment_providers_update",
       "title": "Payment Providers Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a payment provider.\nHTTP: PUT /payment_providers/{id}\nRequired scope: write_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a payment provider.\nHTTP: PUT /payment_providers/{id}\nRequired scope: write_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7208,7 +7231,7 @@
     {
       "name": "tiendanube_payment_providers_delete",
       "title": "Payment Providers Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a payment provider.\nHTTP: DELETE /payment_providers/{id}\nRequired scope: write_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a payment provider.\nHTTP: DELETE /payment_providers/{id}\nRequired scope: write_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7238,7 +7261,7 @@
     {
       "name": "tiendanube_payment_options_list",
       "title": "Payment Options List",
-      "description": "Use this tool, not the browser or the admin panel, to list the payment options available in the store.\nHTTP: GET /payment-options\nRequired scope: read_payment_options\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list the payment options available in the store.\nHTTP: GET /payment-options\nRequired scope: read_payment_options\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7285,7 +7308,7 @@
     {
       "name": "tiendanube_payment_provider_options_list",
       "title": "Payment Provider Options List",
-      "description": "Use this tool, not the browser or the admin panel, to list the options of the app's payment providers.\nHTTP: GET /payment_providers/options\nRequired scope: read_payments\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list the options of the app's payment providers.\nHTTP: GET /payment_providers/options\nRequired scope: read_payments\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7332,7 +7355,7 @@
     {
       "name": "tiendanube_transactions_list",
       "title": "Transactions List",
-      "description": "Use this tool, not the browser or the admin panel, to list payment transactions of an order.\nHTTP: GET /orders/{order_id}/transactions\nRequired scope: read_payments\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list payment transactions of an order.\nHTTP: GET /orders/{order_id}/transactions\nRequired scope: read_payments\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7389,7 +7412,7 @@
     {
       "name": "tiendanube_transactions_get",
       "title": "Transactions Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one transaction.\nHTTP: GET /orders/{order_id}/transactions/{id}\nRequired scope: read_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one transaction.\nHTTP: GET /orders/{order_id}/transactions/{id}\nRequired scope: read_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7440,7 +7463,7 @@
     {
       "name": "tiendanube_transactions_create",
       "title": "Transactions Create",
-      "description": "Use this tool, not the browser or the admin panel, to record a financial transaction (authorization, capture, charge, refund, void) on an order.\nHTTP: POST /orders/{order_id}/transactions\nRequired scope: write_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to record a financial transaction (authorization, capture, charge, refund, void) on an order.\nHTTP: POST /orders/{order_id}/transactions\nRequired scope: write_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7487,7 +7510,7 @@
     {
       "name": "tiendanube_transaction_events_create",
       "title": "Transaction Events Create",
-      "description": "Use this tool, not the browser or the admin panel, to add a lifecycle event to an existing transaction.\nHTTP: POST /orders/{order_id}/transactions/{transaction_id}/events\nRequired scope: write_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to add a lifecycle event to an existing transaction.\nHTTP: POST /orders/{order_id}/transactions/{transaction_id}/events\nRequired scope: write_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7542,7 +7565,7 @@
     {
       "name": "tiendanube_disputes_create",
       "title": "Disputes Create",
-      "description": "Use this tool, not the browser or the admin panel, to open a dispute/chargeback on a transaction.\nHTTP: POST /orders/{order_id}/transactions/{transaction_id}/disputes\nRequired scope: write_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to open a dispute/chargeback on a transaction.\nHTTP: POST /orders/{order_id}/transactions/{transaction_id}/disputes\nRequired scope: write_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7577,9 +7600,10 @@
             "description": "Dispute fields per the Disputes API reference"
           },
           "api_version": {
-            "description": "API branch to call (default 2025-03)",
+            "description": "API branch to call (default 2026-11)",
             "type": "string",
             "enum": [
+              "2026-11",
               "2025-03",
               "unstable"
             ]
@@ -7605,7 +7629,7 @@
     {
       "name": "tiendanube_disputes_update",
       "title": "Disputes Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a dispute (status, evidence...).\nHTTP: PUT /orders/{order_id}/transactions/{transaction_id}/disputes/{dispute_id}\nRequired scope: write_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a dispute (status, evidence...).\nHTTP: PUT /orders/{order_id}/transactions/{transaction_id}/disputes/{dispute_id}\nRequired scope: write_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7647,9 +7671,10 @@
             "description": "Dispute fields to update"
           },
           "api_version": {
-            "description": "API branch to call (default 2025-03)",
+            "description": "API branch to call (default 2026-11)",
             "type": "string",
             "enum": [
+              "2026-11",
               "2025-03",
               "unstable"
             ]
@@ -7676,7 +7701,7 @@
     {
       "name": "tiendanube_disputes_get",
       "title": "Disputes Get",
-      "description": "Use this tool, not the browser or the admin panel, to get a dispute.\nHTTP: GET /orders/{order_id}/transactions/{transaction_id}/disputes/{dispute_id}\nRequired scope: read_payments\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get a dispute.\nHTTP: GET /orders/{order_id}/transactions/{transaction_id}/disputes/{dispute_id}\nRequired scope: read_payments\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7706,9 +7731,10 @@
             "type": "string"
           },
           "api_version": {
-            "description": "API branch to call (default 2025-03)",
+            "description": "API branch to call (default 2026-11)",
             "type": "string",
             "enum": [
+              "2026-11",
               "2025-03",
               "unstable"
             ]
@@ -7743,7 +7769,7 @@
     {
       "name": "tiendanube_external_invoices_list",
       "title": "External Invoices List",
-      "description": "Use this tool, not the browser or the admin panel, to list external fiscal invoices of an order (unstable API; per_page max 50).\nHTTP: GET /orders/{order_id}/invoices/external\nRequired scope: read_orders\nAPI version: unstable\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Deprecated read. Use orders-invoices-list or orders-invoices-get. Use this tool, not the browser or the admin panel, to list external fiscal invoices of an order (unstable API; per_page max 50).\nHTTP: GET /orders/{order_id}/invoices/external\nRequired scope: read_orders\nAPI version: unstable\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7800,7 +7826,7 @@
     {
       "name": "tiendanube_external_invoices_get",
       "title": "External Invoices Get",
-      "description": "Use this tool, not the browser or the admin panel, to get an external invoice by fiscal key.\nHTTP: GET /orders/{order_id}/invoices/external/{key}\nRequired scope: read_orders\nAPI version: unstable",
+      "description": "Deprecated read. Use orders-invoices-list or orders-invoices-get. Use this tool, not the browser or the admin panel, to get an external invoice by fiscal key.\nHTTP: GET /orders/{order_id}/invoices/external/{key}\nRequired scope: read_orders\nAPI version: unstable",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8001,7 +8027,7 @@
     {
       "name": "tiendanube_billing_plans_create",
       "title": "Billing Plans Create",
-      "description": "Use this tool, not the browser or the admin panel, to create an app billing plan.\nHTTP: POST /plans\nRequired scope: write_plans\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create an app billing plan.\nHTTP: POST /plans\nRequired scope: write_plans\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8040,7 +8066,7 @@
     {
       "name": "tiendanube_billing_plans_update",
       "title": "Billing Plans Update",
-      "description": "Use this tool, not the browser or the admin panel, to update an app billing plan.\nHTTP: PATCH /plans/{plan_id}\nRequired scope: write_plans\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update an app billing plan.\nHTTP: PATCH /plans/{plan_id}\nRequired scope: write_plans\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8087,7 +8113,7 @@
     {
       "name": "tiendanube_billing_plans_delete",
       "title": "Billing Plans Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete an app billing plan.\nHTTP: DELETE /plans/{plan_id}\nRequired scope: write_plans\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete an app billing plan.\nHTTP: DELETE /plans/{plan_id}\nRequired scope: write_plans\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8117,7 +8143,7 @@
     {
       "name": "tiendanube_billing_subscriptions_get",
       "title": "Billing Subscriptions Get",
-      "description": "Use this tool, not the browser or the admin panel, to get the store's subscription(s) for an app service.\nHTTP: GET /concepts/app-cost/services/{service_id}/subscriptions\nRequired scope: read_subscriptions\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get the store's subscription(s) for an app service.\nHTTP: GET /concepts/app-cost/services/{service_id}/subscriptions\nRequired scope: read_subscriptions\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8160,7 +8186,7 @@
     {
       "name": "tiendanube_billing_subscriptions_update",
       "title": "Billing Subscriptions Update",
-      "description": "Use this tool, not the browser or the admin panel, to update the store's subscription for an app service.\nHTTP: PATCH /concepts/app-cost/services/{service_id}/subscriptions\nRequired scope: write_subscriptions\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update the store's subscription for an app service.\nHTTP: PATCH /concepts/app-cost/services/{service_id}/subscriptions\nRequired scope: write_subscriptions\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8207,7 +8233,7 @@
     {
       "name": "tiendanube_billing_charges_create",
       "title": "Billing Charges Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a one-off or usage charge for an app service.\nHTTP: POST /services/{service_id}/charges\nRequired scope: write_charges\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a one-off or usage charge for an app service.\nHTTP: POST /services/{service_id}/charges\nRequired scope: write_charges\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8254,7 +8280,7 @@
     {
       "name": "tiendanube_pages_list",
       "title": "Pages List",
-      "description": "Use this tool, not the browser or the admin panel, to list store pages (about, FAQ, policies...).\nHTTP: GET /pages\nRequired scope: read_content\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list store pages (about, FAQ, policies...).\nHTTP: GET /pages\nRequired scope: read_content\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8301,7 +8327,7 @@
     {
       "name": "tiendanube_pages_get",
       "title": "Pages Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one page.\nHTTP: GET /pages/{pageID}\nRequired scope: read_content\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one page.\nHTTP: GET /pages/{pageID}\nRequired scope: read_content\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8344,7 +8370,7 @@
     {
       "name": "tiendanube_pages_create",
       "title": "Pages Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a page.\nHTTP: POST /pages\nRequired scope: write_content\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a page.\nHTTP: POST /pages\nRequired scope: write_content\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8387,7 +8413,7 @@
     {
       "name": "tiendanube_pages_update",
       "title": "Pages Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a page.\nHTTP: PUT /pages/{pageID}\nRequired scope: write_content\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a page.\nHTTP: PUT /pages/{pageID}\nRequired scope: write_content\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8437,7 +8463,7 @@
     {
       "name": "tiendanube_pages_delete",
       "title": "Pages Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a page.\nHTTP: DELETE /pages/{pageID}\nRequired scope: write_content\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a page.\nHTTP: DELETE /pages/{pageID}\nRequired scope: write_content\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8467,7 +8493,7 @@
     {
       "name": "tiendanube_blogs_list",
       "title": "Blogs List",
-      "description": "Use this tool, not the browser or the admin panel, to list blogs of the store.\nHTTP: GET /blogs\nRequired scope: read_content\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list blogs of the store.\nHTTP: GET /blogs\nRequired scope: read_content\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8514,7 +8540,7 @@
     {
       "name": "tiendanube_blog_posts_list",
       "title": "Blog Posts List",
-      "description": "Use this tool, not the browser or the admin panel, to list posts of a blog.\nHTTP: GET /blogs/{blog_id}/posts\nRequired scope: read_content\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list posts of a blog.\nHTTP: GET /blogs/{blog_id}/posts\nRequired scope: read_content\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8571,7 +8597,7 @@
     {
       "name": "tiendanube_email_templates_list",
       "title": "Email Templates List",
-      "description": "Use this tool, not the browser or the admin panel, to list transactional email templates.\nHTTP: GET /email-templates\nRequired scope: read_email_templates\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list transactional email templates.\nHTTP: GET /email-templates\nRequired scope: read_email_templates\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8618,7 +8644,7 @@
     {
       "name": "tiendanube_email_templates_get",
       "title": "Email Templates Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one email template.\nHTTP: GET /email-templates/{templateID}\nRequired scope: read_email_templates\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one email template.\nHTTP: GET /email-templates/{templateID}\nRequired scope: read_email_templates\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8661,7 +8687,7 @@
     {
       "name": "tiendanube_email_templates_update",
       "title": "Email Templates Update",
-      "description": "Use this tool, not the browser or the admin panel, to update an email template's subject and HTML.\nHTTP: PUT /email-templates/{templateID}\nRequired scope: write_email_templates\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update an email template's subject and HTML.\nHTTP: PUT /email-templates/{templateID}\nRequired scope: write_email_templates\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8719,7 +8745,7 @@
     {
       "name": "tiendanube_scripts_list",
       "title": "Scripts List",
-      "description": "Use this tool, not the browser or the admin panel, to list scripts associated with the store.\nHTTP: GET /scripts\nRequired scope: none (any valid token)\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list scripts associated with the store.\nHTTP: GET /scripts\nRequired scope: none (any valid token)\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8766,7 +8792,7 @@
     {
       "name": "tiendanube_scripts_get",
       "title": "Scripts Get",
-      "description": "Use this tool, not the browser or the admin panel, to get a script association.\nHTTP: GET /scripts/{id}\nRequired scope: none (any valid token)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get a script association.\nHTTP: GET /scripts/{id}\nRequired scope: none (any valid token)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8809,7 +8835,7 @@
     {
       "name": "tiendanube_scripts_create",
       "title": "Scripts Create",
-      "description": "Use this tool, not the browser or the admin panel, to associate a Partner Portal script with the store.\nHTTP: POST /scripts\nRequired scope: write_scripts\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to associate a Partner Portal script with the store.\nHTTP: POST /scripts\nRequired scope: write_scripts\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8851,7 +8877,7 @@
     {
       "name": "tiendanube_scripts_update",
       "title": "Scripts Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a store's script association/parameters.\nHTTP: PUT /scripts/{id}\nRequired scope: write_scripts\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a store's script association/parameters.\nHTTP: PUT /scripts/{id}\nRequired scope: write_scripts\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8900,7 +8926,7 @@
     {
       "name": "tiendanube_scripts_delete",
       "title": "Scripts Delete",
-      "description": "Use this tool, not the browser or the admin panel, to remove a script from the store.\nHTTP: DELETE /scripts/{id}\nRequired scope: write_scripts\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to remove a script from the store.\nHTTP: DELETE /scripts/{id}\nRequired scope: write_scripts\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8930,7 +8956,7 @@
     {
       "name": "tiendanube_metafields_list_by_resource",
       "title": "Metafields List By Resource",
-      "description": "Use this tool, not the browser or the admin panel, to list metafields of a resource type, optionally filtered by owner/namespace/key/value.\nHTTP: GET /metafields/{owner_resource}\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list metafields of a resource type, optionally filtered by owner/namespace/key/value.\nHTTP: GET /metafields/{owner_resource}\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9011,7 +9037,7 @@
     {
       "name": "tiendanube_metafields_get",
       "title": "Metafields Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one metafield.\nHTTP: GET /metafields/{id}\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one metafield.\nHTTP: GET /metafields/{id}\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9054,7 +9080,7 @@
     {
       "name": "tiendanube_metafields_create",
       "title": "Metafields Create",
-      "description": "Use this tool, not the browser or the admin panel, to create a metafield.\nHTTP: POST /metafields\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to create a metafield.\nHTTP: POST /metafields\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9124,7 +9150,7 @@
     {
       "name": "tiendanube_metafields_update",
       "title": "Metafields Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a metafield.\nHTTP: PUT /metafields/{id}\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to update a metafield.\nHTTP: PUT /metafields/{id}\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9170,7 +9196,7 @@
     {
       "name": "tiendanube_metafields_delete",
       "title": "Metafields Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a metafield.\nHTTP: DELETE /metafields/{id}\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a metafield.\nHTTP: DELETE /metafields/{id}\nRequired scope: read_*/write_* matching owner_resource: products (Product, Product_Variant, Category) | content (Page) | orders (Order) | customers (Customer)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9200,7 +9226,7 @@
     {
       "name": "tiendanube_custom_fields_create",
       "title": "Custom Fields Create",
-      "description": "Use this tool, not the browser or the admin panel, to define a custom field for an entity.\nHTTP: POST /{entity}/custom-fields\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to define a custom field for an entity.\nHTTP: POST /{entity}/custom-fields\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9273,7 +9299,7 @@
     {
       "name": "tiendanube_custom_fields_list",
       "title": "Custom Fields List",
-      "description": "Use this tool, not the browser or the admin panel, to list custom field definitions of an entity.\nHTTP: GET /{entity}/custom-fields\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list custom field definitions of an entity.\nHTTP: GET /{entity}/custom-fields\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9334,7 +9360,7 @@
     {
       "name": "tiendanube_custom_fields_get",
       "title": "Custom Fields Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one custom field definition.\nHTTP: GET /{entity}/custom-fields/{custom_field_id}\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to get one custom field definition.\nHTTP: GET /{entity}/custom-fields/{custom_field_id}\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9389,7 +9415,7 @@
     {
       "name": "tiendanube_custom_fields_update",
       "title": "Custom Fields Update",
-      "description": "Use this tool, not the browser or the admin panel, to update a custom field definition.\nHTTP: PUT /{entity}/custom-fields/{custom_field_id}\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to update a custom field definition.\nHTTP: PUT /{entity}/custom-fields/{custom_field_id}\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9456,7 +9482,7 @@
     {
       "name": "tiendanube_custom_fields_delete",
       "title": "Custom Fields Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a custom field definition (and its values).\nHTTP: DELETE /{entity}/custom-fields/{custom_field_id}\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to delete a custom field definition (and its values).\nHTTP: DELETE /{entity}/custom-fields/{custom_field_id}\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9498,7 +9524,7 @@
     {
       "name": "tiendanube_custom_fields_get_by_entity_id",
       "title": "Custom Fields Get By Entity Id",
-      "description": "Use this tool, not the browser or the admin panel, to get the custom field values of one entity instance (e.g. one product).\nHTTP: GET /{entity}/{entity_id}/custom-fields\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get the custom field values of one entity instance (e.g. one product).\nHTTP: GET /{entity}/{entity_id}/custom-fields\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9553,7 +9579,7 @@
     {
       "name": "tiendanube_custom_fields_list_owners",
       "title": "Custom Fields List Owners",
-      "description": "Use this tool, not the browser or the admin panel, to list entity instances that have a value for a custom field.\nHTTP: GET /{entity}/custom-fields/{custom_field_id}/owners\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Legacy route. Confirm availability for your store. Use this tool, not the browser or the admin panel, to list entity instances that have a value for a custom field.\nHTTP: GET /{entity}/custom-fields/{custom_field_id}/owners\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9622,7 +9648,7 @@
     {
       "name": "tiendanube_custom_fields_set_values",
       "title": "Custom Fields Set Values",
-      "description": "Use this tool, not the browser or the admin panel, to set custom field values on one entity instance.\nHTTP: PUT /{entity}/{entity_id}/custom-fields/values\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to set custom field values on one entity instance.\nHTTP: PUT /{entity}/{entity_id}/custom-fields/values\nRequired scope: read_products/write_products (categories, products, products/variants) | read_customers/write_customers (customers) | read_orders/write_orders (orders)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10529,7 +10555,7 @@
     {
       "name": "tiendanube_webhooks_list",
       "title": "Webhooks List",
-      "description": "Use this tool, not the browser or the admin panel, to list webhooks registered by the app.\nHTTP: GET /webhooks\nRequired scope: scope of the event's entity (none for app/* and GDPR events)\nAPI version: 2025-03\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
+      "description": "Use this tool, not the browser or the admin panel, to list webhooks registered by the app.\nHTTP: GET /webhooks\nRequired scope: scope of the event's entity (none for app/* and GDPR events)\nAPI version: 2026-11\nReturns {count, page, per_page, total?, has_more, next_page?, items[]}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10607,7 +10633,7 @@
     {
       "name": "tiendanube_webhooks_get",
       "title": "Webhooks Get",
-      "description": "Use this tool, not the browser or the admin panel, to get one webhook.\nHTTP: GET /webhooks/{id}\nRequired scope: scope of the event's entity\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to get one webhook.\nHTTP: GET /webhooks/{id}\nRequired scope: scope of the event's entity\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10650,7 +10676,7 @@
     {
       "name": "tiendanube_webhooks_create",
       "title": "Webhooks Create",
-      "description": "Use this tool, not the browser or the admin panel, to subscribe an HTTPS URL to a store event.\nExample arguments: {\"url\":\"https://my-api.example.com/hooks\",\"event\":\"order/paid\"}\nHTTP: POST /webhooks\nRequired scope: scope of the event's entity (none for app/* and GDPR events)\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to subscribe an HTTPS URL to a store event.\nExample arguments: {\"url\":\"https://my-api.example.com/hooks\",\"event\":\"order/paid\"}\nHTTP: POST /webhooks\nRequired scope: scope of the event's entity (none for app/* and GDPR events)\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10730,7 +10756,7 @@
     {
       "name": "tiendanube_webhooks_update",
       "title": "Webhooks Update",
-      "description": "Use this tool, not the browser or the admin panel, to change a webhook's URL or event.\nHTTP: PUT /webhooks/{id}\nRequired scope: scope of the event's entity\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to change a webhook's URL or event.\nHTTP: PUT /webhooks/{id}\nRequired scope: scope of the event's entity\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10816,7 +10842,7 @@
     {
       "name": "tiendanube_webhooks_delete",
       "title": "Webhooks Delete",
-      "description": "Use this tool, not the browser or the admin panel, to delete a webhook.\nHTTP: DELETE /webhooks/{id}\nRequired scope: scope of the event's entity\nAPI version: 2025-03",
+      "description": "Use this tool, not the browser or the admin panel, to delete a webhook.\nHTTP: DELETE /webhooks/{id}\nRequired scope: scope of the event's entity\nAPI version: 2026-11",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10855,6 +10881,2076 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_store_media_presign",
+      "title": "Store Media Presign",
+      "description": "Request a short-lived private upload URL. Upload bytes separately without store credentials, then confirm.\nHTTP: POST /store-media/presign\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "original_filename": {
+            "type": "string"
+          },
+          "mime_type": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/gif",
+              "image/webp",
+              "image/avif"
+            ]
+          },
+          "file_size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20971520
+          }
+        },
+        "required": [
+          "original_filename",
+          "mime_type",
+          "file_size_bytes"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_store_media_confirm",
+      "title": "Store Media Confirm",
+      "description": "Confirm a completed upload with the original metadata.\nHTTP: POST /store-media/{id}/confirm\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "original_filename": {
+            "type": "string"
+          },
+          "mime_type": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/gif",
+              "image/webp",
+              "image/avif"
+            ]
+          },
+          "file_size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20971520
+          }
+        },
+        "required": [
+          "id",
+          "original_filename",
+          "mime_type",
+          "file_size_bytes"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_store_media_list",
+      "title": "Store Media List",
+      "description": "Find files by filename. Limit defaults to 20 and allows up to 100.\nHTTP: GET /store-media\nRequired scope: read_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_store_media_get",
+      "title": "Store Media Get",
+      "description": "Get media metadata by UUID.\nHTTP: GET /store-media/{id}\nRequired scope: read_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_store_media_update",
+      "title": "Store Media Update",
+      "description": "Set the image description. Pass null to clear it.\nHTTP: PATCH /store-media/{id}\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "alt_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255
+          }
+        },
+        "required": [
+          "id",
+          "alt_text"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_store_media_delete",
+      "title": "Store Media Delete",
+      "description": "Delete a media asset by UUID.\nHTTP: DELETE /store-media/{id}\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_blog_posts_get",
+      "title": "Blog Posts Get",
+      "description": "Read a blog post by UUID.\nHTTP: GET /blogs/{blog_id}/posts/{post_id}\nRequired scope: read_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blog_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "post_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "blog_id",
+          "post_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_blog_posts_create",
+      "title": "Blog Posts Create",
+      "description": "Create a blog post using multipart form data. Leave published false for a draft.\nHTTP: POST /blogs/{blog_id}/posts\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blog_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "metadata": {
+            "type": "object",
+            "required": [
+              "language",
+              "title",
+              "summary",
+              "seo_title",
+              "seo_description",
+              "handle"
+            ],
+            "properties": {
+              "language": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "content": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "blog_id",
+          "metadata"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_blog_posts_update",
+      "title": "Blog Posts Update",
+      "description": "Update blog metadata, HTML or thumbnail using multipart form data.\nHTTP: PUT /blogs/{blog_id}/posts/{post_id}\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blog_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "post_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "metadata": {
+            "type": "object",
+            "required": [
+              "language",
+              "title",
+              "summary",
+              "seo_title",
+              "seo_description",
+              "handle"
+            ],
+            "properties": {
+              "language": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "content": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "blog_id",
+          "post_id",
+          "metadata"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_blog_posts_delete",
+      "title": "Blog Posts Delete",
+      "description": "Delete a blog post.\nHTTP: DELETE /blogs/{blog_id}/posts/{post_id}\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blog_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "post_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "blog_id",
+          "post_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_blog_posts_publish",
+      "title": "Blog Posts Publish",
+      "description": "Publish one blog post.\nHTTP: PATCH /blogs/{blog_id}/posts/{post_id}/publish\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blog_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "post_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "blog_id",
+          "post_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_blog_posts_unpublish",
+      "title": "Blog Posts Unpublish",
+      "description": "Unpublish one blog post.\nHTTP: PATCH /blogs/{blog_id}/posts/{post_id}/unpublish\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blog_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "post_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "blog_id",
+          "post_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_blog_posts_media",
+      "title": "Blog Posts Media",
+      "description": "Upload a local image for the blog media. Use the returned URL when updating the post. CLI or stdio only.\nHTTP: POST /blogs/{blog_id}/posts/media\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blog_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "file": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "blog_id",
+          "file"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_blog_posts_thumbnail",
+      "title": "Blog Posts Thumbnail",
+      "description": "Upload a local image for the blog thumbnail. Use the returned URL when updating the post. CLI or stdio only.\nHTTP: POST /blogs/{blog_id}/posts/thumbnail\nRequired scope: write_content\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blog_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "file": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "blog_id",
+          "file"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_fulfillment_orders_split",
+      "title": "Fulfillment Orders Split",
+      "description": "Move line items into new partitions. Send an array of objects with id \"new\" and line_items.\nHTTP: POST /orders/{order_id}/fulfillment-orders/{id}/split\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "order_id",
+          "id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_fulfillment_tracking_events_list",
+      "title": "Fulfillment Tracking Events List",
+      "description": "List tracking events of one fulfillment order.\nHTTP: GET /orders/{order_id}/fulfillment-orders/{id}/tracking-events\nRequired scope: read_fulfillment_orders\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "order_id",
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_fulfillment_tracking_events_get",
+      "title": "Fulfillment Tracking Events Get",
+      "description": "Read one tracking event.\nHTTP: GET /orders/{order_id}/fulfillment-orders/{id}/tracking-events/{event_id}\nRequired scope: read_fulfillment_orders\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "event_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "order_id",
+          "id",
+          "event_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_fulfillment_labels_create",
+      "title": "Fulfillment Labels Create",
+      "description": "Request labels for up to 50 fulfillment orders. Each array item needs an id.\nHTTP: POST /fulfillment-orders/labels\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_fulfillment_labels_update",
+      "title": "Fulfillment Labels Update",
+      "description": "Update the status and documents of one label.\nHTTP: PATCH /fulfillment-orders/{id}/labels/{label_id}\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "label_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "object",
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "id",
+          "label_id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_fulfillment_labels_status",
+      "title": "Fulfillment Labels Status",
+      "description": "Update labels for up to 200 fulfillment orders.\nHTTP: PATCH /fulfillment-orders/labels/status\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_fulfillment_labels_download",
+      "title": "Fulfillment Labels Download",
+      "description": "Request a private download link. The default document format is PDF.\nHTTP: POST /fulfillment-orders/{id}/labels/{label_id}/download\nRequired scope: write_fulfillment_orders\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "label_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "format": {
+            "type": "string"
+          },
+          "types": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_shipping_options_list",
+      "title": "Shipping Options List",
+      "description": "List shipping option codes for business rules.\nHTTP: GET /shipping_carriers/options\nRequired scope: read_shipping\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_business_rules_remove",
+      "title": "Business Rules Remove",
+      "description": "Remove business rule callbacks for the specified events.\nHTTP: DELETE /business_rules/integrations/{domain}\nRequired scope: depends on domain\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "events": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "events"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_orders_edit",
+      "title": "Orders Edit",
+      "description": "Edit order line items or discounts. This can recalculate shipping.\nHTTP: POST /orders/{id}/edit\nRequired scope: write_orders\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "object",
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_orders_invoices_get",
+      "title": "Orders Invoices Get",
+      "description": "Get an internal or external invoice by key.\nHTTP: GET /orders/{order_id}/invoices/{key}\nRequired scope: read_orders\nAPI version: unstable",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "key": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "order_id",
+          "key"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_coupons_eligibility_remove",
+      "title": "Coupons Eligibility Remove",
+      "description": "Remove one coupon eligibility restriction.\nHTTP: DELETE /coupons/{id}/eligibilities/{owner}/{restriction_id}\nRequired scope: write_coupons\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "owner": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "restriction_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "owner",
+          "restriction_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_promotions_update",
+      "title": "Promotions Update",
+      "description": "Change promotion activation or combinability.\nHTTP: PATCH /promotions/{id}\nRequired scope: write_discounts\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "object",
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_promotions_delete_all",
+      "title": "Promotions Delete All",
+      "description": "Delete every promotion registered by this app. Requires explicit confirmation.\nHTTP: DELETE /promotions\nRequired scope: write_discounts\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "const": true
+          }
+        },
+        "required": [
+          "confirm"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_subscriptions_by_concept_get",
+      "title": "Subscriptions By Concept Get",
+      "description": "Read a subscription by concept code and service ID.\nHTTP: GET /concepts/{concept_code}/services/{service_id}/subscriptions\nRequired scope: read_subscriptions\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "concept_code": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "service_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "concept_code",
+          "service_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_subscriptions_by_concept_update",
+      "title": "Subscriptions By Concept Update",
+      "description": "Change a subscription by concept code and service ID.\nHTTP: PATCH /concepts/{concept_code}/services/{service_id}/subscriptions\nRequired scope: write_subscriptions\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "concept_code": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "service_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "object",
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "concept_code",
+          "service_id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_category_get",
+      "title": "Price Tables Category Get",
+      "description": "Read one category exception.\nHTTP: GET /products/price-tables/{table_id}/categories/{id}\nRequired scope: read_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "table_id",
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_category_delete",
+      "title": "Price Tables Category Delete",
+      "description": "Remove one category exception.\nHTTP: DELETE /products/price-tables/{table_id}/categories/{id}\nRequired scope: write_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "table_id",
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_product_variants_set",
+      "title": "Price Tables Product Variants Set",
+      "description": "Set product variant exceptions. Each item identifies a product and variant.\nHTTP: PUT /products/price-tables/{table_id}/product-variants\nRequired scope: write_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "table_id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_product_variants_list",
+      "title": "Price Tables Product Variants List",
+      "description": "List product variant exceptions.\nHTTP: GET /products/price-tables/{table_id}/product-variants\nRequired scope: read_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "table_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_product_variant_get",
+      "title": "Price Tables Product Variant Get",
+      "description": "Read one product variant exception.\nHTTP: GET /products/price-tables/{table_id}/product-variants/{id}\nRequired scope: read_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "table_id",
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_product_variant_delete",
+      "title": "Price Tables Product Variant Delete",
+      "description": "Delete one product variant exception.\nHTTP: DELETE /products/price-tables/{table_id}/product-variants/{id}\nRequired scope: write_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "table_id",
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_customer_get",
+      "title": "Price Tables Customer Get",
+      "description": "Find the price table for one customer.\nHTTP: GET /products/price-tables/customers/{id}\nRequired scope: read_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_customers_append",
+      "title": "Price Tables Customers Append",
+      "description": "Append customer IDs. A conflict rejects the full batch.\nHTTP: PUT /products/price-tables/{table_id}/customers\nRequired scope: write_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "table_id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_customers_approve",
+      "title": "Price Tables Customers Approve",
+      "description": "Approve customers by ID.\nHTTP: POST /products/price-tables/{table_id}/approve-customers\nRequired scope: write_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "table_id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_price_tables_customer_delete",
+      "title": "Price Tables Customer Delete",
+      "description": "Remove one customer from the price table.\nHTTP: DELETE /products/price-tables/{table_id}/customers/{id}\nRequired scope: write_products\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "table_id",
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_field_definition_create",
+      "title": "Custom Field Definition Create",
+      "description": "Create a custom field definition inside a namespace.\nHTTP: POST /{entity}/custom-fields/{namespace}\nRequired scope: write_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "enum": [
+              "products",
+              "products/variants",
+              "categories",
+              "customers"
+            ]
+          },
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "object",
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "entity",
+          "namespace",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_field_definitions_in_namespace",
+      "title": "Custom Field Definitions In Namespace",
+      "description": "List definitions in one namespace.\nHTTP: GET /{entity}/custom-fields/{namespace}\nRequired scope: read_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "enum": [
+              "products",
+              "products/variants",
+              "categories",
+              "customers"
+            ]
+          },
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "entity",
+          "namespace"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_field_capability_delete",
+      "title": "Custom Field Capability Delete",
+      "description": "Remove one capability.\nHTTP: DELETE /{entity}/custom-fields/{namespace}/{slug}/capabilities/{capability}\nRequired scope: write_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "enum": [
+              "products",
+              "products/variants",
+              "categories",
+              "customers"
+            ]
+          },
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "slug": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "capability": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "entity",
+          "namespace",
+          "slug",
+          "capability"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_field_values_in_namespace",
+      "title": "Custom Field Values In Namespace",
+      "description": "Read values in a namespace for one record.\nHTTP: GET /{entity}/{entity_id}/custom-fields/{namespace}\nRequired scope: read_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "enum": [
+              "products",
+              "products/variants",
+              "categories",
+              "customers"
+            ]
+          },
+          "entity_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "entity",
+          "entity_id",
+          "namespace"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_field_value_set",
+      "title": "Custom Field Value Set",
+      "description": "Set a single value. Match its definition schema.\nHTTP: PUT /{entity}/{entity_id}/custom-fields/{namespace}/{slug}/value\nRequired scope: write_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "enum": [
+              "products",
+              "products/variants",
+              "categories",
+              "customers"
+            ]
+          },
+          "entity_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "slug": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "value": {}
+        },
+        "required": [
+          "entity",
+          "entity_id",
+          "namespace",
+          "slug",
+          "value"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_field_value_delete",
+      "title": "Custom Field Value Delete",
+      "description": "Clear one custom field value.\nHTTP: DELETE /{entity}/{entity_id}/custom-fields/{namespace}/{slug}/value\nRequired scope: write_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "enum": [
+              "products",
+              "products/variants",
+              "categories",
+              "customers"
+            ]
+          },
+          "entity_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "slug": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "entity",
+          "entity_id",
+          "namespace",
+          "slug"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_field_owners_by_slug",
+      "title": "Custom Field Owners By Slug",
+      "description": "Find records with a value for this field.\nHTTP: GET /{entity}/custom-fields/{namespace}/{slug}/owners\nRequired scope: read_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "enum": [
+              "products",
+              "products/variants",
+              "categories",
+              "customers"
+            ]
+          },
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "slug": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "entity",
+          "namespace",
+          "slug"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_object_definition_create",
+      "title": "Custom Object Definition Create",
+      "description": "Define a custom object in a namespace.\nHTTP: POST /custom-objects/{namespace}\nRequired scope: write_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          },
+          "payload": {
+            "type": "object",
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tiendanube_custom_objects_in_namespace",
+      "title": "Custom Objects In Namespace",
+      "description": "List custom object definitions in one namespace.\nHTTP: GET /custom-objects/{namespace}\nRequired scope: read_products or customers (by entity)\nAPI version: 2026-11",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minLength": 1,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "namespace"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": true
       },
       "execution": {

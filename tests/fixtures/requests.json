@@ -573,7 +573,8 @@
     "request": {
       "method": "POST",
       "path": "/products/price-tables/9007199254741234/categories",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -595,7 +596,8 @@
     "request": {
       "method": "DELETE",
       "path": "/products/price-tables/9007199254741234/categories",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -609,7 +611,8 @@
       "query": {
         "page": 1,
         "per_page": 30
-      }
+      },
+      "version": "2025-03"
     }
   },
   {
@@ -620,7 +623,8 @@
     "request": {
       "method": "POST",
       "path": "/products/price-tables/9007199254741234/variants",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -631,7 +635,8 @@
     "request": {
       "method": "PUT",
       "path": "/products/price-tables/9007199254741234/variants",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -642,7 +647,8 @@
     "request": {
       "method": "DELETE",
       "path": "/products/price-tables/9007199254741234/variants",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -667,7 +673,8 @@
     "request": {
       "method": "POST",
       "path": "/products/price-tables/9007199254741234/customers",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -678,7 +685,8 @@
     "request": {
       "method": "DELETE",
       "path": "/products/price-tables/9007199254741234/customers",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -848,7 +856,8 @@
       "query": {
         "page": 1,
         "per_page": 30
-      }
+      },
+      "version": "unstable"
     }
   },
   {
@@ -859,7 +868,8 @@
     "request": {
       "method": "POST",
       "path": "/orders/9007199254741234/invoices",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -1302,7 +1312,8 @@
     "request": {
       "method": "GET",
       "path": "/promotions/9007199254741234",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -2157,7 +2168,8 @@
       "method": "POST",
       "path": "/products/variants/custom-fields",
       "query": {},
-      "body": {}
+      "body": {},
+      "version": "2025-03"
     }
   },
   {
@@ -2183,7 +2195,8 @@
     "request": {
       "method": "GET",
       "path": "/products/variants/custom-fields/9007199254741234",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -2196,7 +2209,8 @@
       "method": "PUT",
       "path": "/products/variants/custom-fields/9007199254741234",
       "query": {},
-      "body": {}
+      "body": {},
+      "version": "2025-03"
     }
   },
   {
@@ -2208,7 +2222,8 @@
     "request": {
       "method": "DELETE",
       "path": "/products/variants/custom-fields/9007199254741234",
-      "query": {}
+      "query": {},
+      "version": "2025-03"
     }
   },
   {
@@ -2235,7 +2250,8 @@
       "query": {
         "page": 1,
         "per_page": 30
-      }
+      },
+      "version": "2025-03"
     }
   },
   {
@@ -2554,6 +2570,749 @@
     "request": {
       "method": "DELETE",
       "path": "/webhooks/9007199254741234",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_store_media_presign",
+    "input": {
+      "original_filename": "demo",
+      "mime_type": "demo",
+      "file_size_bytes": 42
+    },
+    "request": {
+      "method": "POST",
+      "path": "/store-media/presign",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "original_filename": "demo",
+        "mime_type": "demo",
+        "file_size_bytes": 42
+      }
+    }
+  },
+  {
+    "name": "tiendanube_store_media_confirm",
+    "input": {
+      "id": "42",
+      "original_filename": "demo",
+      "mime_type": "demo",
+      "file_size_bytes": 42
+    },
+    "request": {
+      "method": "POST",
+      "path": "/store-media/42/confirm",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "original_filename": "demo",
+        "mime_type": "demo",
+        "file_size_bytes": 42
+      }
+    }
+  },
+  {
+    "name": "tiendanube_store_media_list",
+    "input": {},
+    "request": {
+      "method": "GET",
+      "path": "/store-media",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_store_media_get",
+    "input": {
+      "id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/store-media/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_store_media_update",
+    "input": {
+      "id": "42",
+      "alt_text": "demo"
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/store-media/42",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "alt_text": "demo"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_store_media_delete",
+    "input": {
+      "id": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/store-media/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_blog_posts_get",
+    "input": {
+      "blog_id": "42",
+      "post_id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/blogs/42/posts/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_blog_posts_create",
+    "input": {
+      "blog_id": "42",
+      "metadata": "demo"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/blogs/42/posts",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "metadata": "demo"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_blog_posts_update",
+    "input": {
+      "blog_id": "42",
+      "post_id": "42",
+      "metadata": "demo"
+    },
+    "request": {
+      "method": "PUT",
+      "path": "/blogs/42/posts/42",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "metadata": "demo"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_blog_posts_delete",
+    "input": {
+      "blog_id": "42",
+      "post_id": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/blogs/42/posts/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_blog_posts_publish",
+    "input": {
+      "blog_id": "42",
+      "post_id": "42"
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/blogs/42/posts/42/publish",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_blog_posts_unpublish",
+    "input": {
+      "blog_id": "42",
+      "post_id": "42"
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/blogs/42/posts/42/unpublish",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_blog_posts_media",
+    "input": {
+      "blog_id": "42",
+      "file": "demo"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/blogs/42/posts/media",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "file": "demo"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_blog_posts_thumbnail",
+    "input": {
+      "blog_id": "42",
+      "file": "demo"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/blogs/42/posts/thumbnail",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "file": "demo"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_fulfillment_orders_split",
+    "input": {
+      "order_id": "42",
+      "id": "42",
+      "payload": [
+        {
+          "id": "42"
+        }
+      ]
+    },
+    "request": {
+      "method": "POST",
+      "path": "/orders/42/fulfillment-orders/42/split",
+      "version": "2026-11",
+      "query": {},
+      "body": [
+        {
+          "id": "42"
+        }
+      ]
+    }
+  },
+  {
+    "name": "tiendanube_fulfillment_tracking_events_list",
+    "input": {
+      "order_id": "42",
+      "id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/orders/42/fulfillment-orders/42/tracking-events",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_fulfillment_tracking_events_get",
+    "input": {
+      "order_id": "42",
+      "id": "42",
+      "event_id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/orders/42/fulfillment-orders/42/tracking-events/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_fulfillment_labels_create",
+    "input": {
+      "payload": [
+        {
+          "id": "42"
+        }
+      ]
+    },
+    "request": {
+      "method": "POST",
+      "path": "/fulfillment-orders/labels",
+      "version": "2026-11",
+      "query": {},
+      "body": [
+        {
+          "id": "42"
+        }
+      ]
+    }
+  },
+  {
+    "name": "tiendanube_fulfillment_labels_update",
+    "input": {
+      "id": "42",
+      "label_id": "42",
+      "payload": {
+        "id": "42"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/fulfillment-orders/42/labels/42",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "id": "42"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_fulfillment_labels_status",
+    "input": {
+      "payload": [
+        {
+          "id": "42"
+        }
+      ]
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/fulfillment-orders/labels/status",
+      "version": "2026-11",
+      "query": {},
+      "body": [
+        {
+          "id": "42"
+        }
+      ]
+    }
+  },
+  {
+    "name": "tiendanube_fulfillment_labels_download",
+    "input": {
+      "id": "42",
+      "label_id": "42"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/fulfillment-orders/42/labels/42/download",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_shipping_options_list",
+    "input": {},
+    "request": {
+      "method": "GET",
+      "path": "/shipping_carriers/options",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_business_rules_remove",
+    "input": {
+      "domain": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/business_rules/integrations/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_orders_edit",
+    "input": {
+      "id": "42",
+      "payload": {
+        "id": "42"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/orders/42/edit",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "id": "42"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_orders_invoices_get",
+    "input": {
+      "order_id": "42",
+      "key": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/orders/42/invoices/42",
+      "version": "unstable",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_coupons_eligibility_remove",
+    "input": {
+      "id": "42",
+      "owner": "42",
+      "restriction_id": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/coupons/42/eligibilities/42/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_promotions_update",
+    "input": {
+      "id": "42",
+      "payload": {
+        "id": "42"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/promotions/42",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "id": "42"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_promotions_delete_all",
+    "input": {},
+    "request": {
+      "method": "DELETE",
+      "path": "/promotions",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_subscriptions_by_concept_get",
+    "input": {
+      "concept_code": "42",
+      "service_id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/concepts/42/services/42/subscriptions",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_subscriptions_by_concept_update",
+    "input": {
+      "concept_code": "42",
+      "service_id": "42",
+      "payload": {
+        "id": "42"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/concepts/42/services/42/subscriptions",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "id": "42"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_category_get",
+    "input": {
+      "table_id": "42",
+      "id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/products/price-tables/42/categories/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_category_delete",
+    "input": {
+      "table_id": "42",
+      "id": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/products/price-tables/42/categories/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_product_variants_set",
+    "input": {
+      "table_id": "42",
+      "payload": [
+        {
+          "id": "42"
+        }
+      ]
+    },
+    "request": {
+      "method": "PUT",
+      "path": "/products/price-tables/42/product-variants",
+      "version": "2026-11",
+      "query": {},
+      "body": [
+        {
+          "id": "42"
+        }
+      ]
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_product_variants_list",
+    "input": {
+      "table_id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/products/price-tables/42/product-variants",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_product_variant_get",
+    "input": {
+      "table_id": "42",
+      "id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/products/price-tables/42/product-variants/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_product_variant_delete",
+    "input": {
+      "table_id": "42",
+      "id": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/products/price-tables/42/product-variants/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_customer_get",
+    "input": {
+      "id": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/products/price-tables/customers/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_customers_append",
+    "input": {
+      "table_id": "42",
+      "payload": [
+        "42"
+      ]
+    },
+    "request": {
+      "method": "PUT",
+      "path": "/products/price-tables/42/customers",
+      "version": "2026-11",
+      "query": {},
+      "body": [
+        "42"
+      ]
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_customers_approve",
+    "input": {
+      "table_id": "42",
+      "payload": [
+        "42"
+      ]
+    },
+    "request": {
+      "method": "POST",
+      "path": "/products/price-tables/42/approve-customers",
+      "version": "2026-11",
+      "query": {},
+      "body": [
+        "42"
+      ]
+    }
+  },
+  {
+    "name": "tiendanube_price_tables_customer_delete",
+    "input": {
+      "table_id": "42",
+      "id": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/products/price-tables/42/customers/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_custom_field_definition_create",
+    "input": {
+      "entity": "products",
+      "namespace": "42",
+      "payload": {
+        "id": "42"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/products/custom-fields/42",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "id": "42"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_custom_field_definitions_in_namespace",
+    "input": {
+      "entity": "products",
+      "namespace": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/products/custom-fields/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_custom_field_capability_delete",
+    "input": {
+      "entity": "products",
+      "namespace": "42",
+      "slug": "42",
+      "capability": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/products/custom-fields/42/42/capabilities/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_custom_field_values_in_namespace",
+    "input": {
+      "entity": "products",
+      "entity_id": "42",
+      "namespace": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/products/42/custom-fields/42",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_custom_field_value_set",
+    "input": {
+      "entity": "products",
+      "entity_id": "42",
+      "namespace": "42",
+      "slug": "42",
+      "value": "demo"
+    },
+    "request": {
+      "method": "PUT",
+      "path": "/products/42/custom-fields/42/42/value",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "value": "demo"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_custom_field_value_delete",
+    "input": {
+      "entity": "products",
+      "entity_id": "42",
+      "namespace": "42",
+      "slug": "42"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/products/42/custom-fields/42/42/value",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_custom_field_owners_by_slug",
+    "input": {
+      "entity": "products",
+      "namespace": "42",
+      "slug": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/products/custom-fields/42/42/owners",
+      "version": "2026-11",
+      "query": {}
+    }
+  },
+  {
+    "name": "tiendanube_custom_object_definition_create",
+    "input": {
+      "namespace": "42",
+      "payload": {
+        "id": "42"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/custom-objects/42",
+      "version": "2026-11",
+      "query": {},
+      "body": {
+        "id": "42"
+      }
+    }
+  },
+  {
+    "name": "tiendanube_custom_objects_in_namespace",
+    "input": {
+      "namespace": "42"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/custom-objects/42",
+      "version": "2026-11",
       "query": {}
     }
   }

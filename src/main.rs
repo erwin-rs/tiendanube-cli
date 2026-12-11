@@ -1,7 +1,11 @@
 mod auth;
 mod catalog;
 mod catalog_audit;
+mod cli_exec;
 mod client;
+#[path = "cli_craft/mod.rs"]
+#[allow(dead_code)]
+mod core;
 mod doctor;
 mod format;
 mod guidance;
@@ -21,7 +25,7 @@ use serde_json::json;
 #[derive(Parser)]
 #[command(
     version,
-    about = "Servidor MCP de Tiendanube / Nuvemshop y su instalación guiada (guides/AGENT_INSTALL.md)"
+    about = "Cli-craft para Tiendanube y Nuvemshop. Usá tools, describe o call. MCP opcional mediante serve."
 )]
 struct Cli {
     /// Alias de compatibilidad para `doctor`.
@@ -60,6 +64,13 @@ enum Command {
     HttpToken(http::TokenArgs),
     /// Imprime la referencia completa de herramientas en Markdown.
     ToolsDoc,
+    /// Lista las herramientas disponibles (modo CLI nativo directo).
+    Tools(cli_exec::ToolsArgs),
+    /// Muestra el esquema JSON de una herramienta.
+    Describe(cli_exec::DescribeArgs),
+    /// Ejecuta cualquier herramienta directamente en Rust (sin servidor MCP ni daemon).
+    #[command(visible_alias = "call")]
+    Exec(cli_exec::ExecArgs),
 }
 
 #[derive(Args)]
@@ -100,6 +111,8 @@ impl Command {
             Self::Uninstall(args) => args.json,
             Self::Clients(args) => args.json,
             Self::HttpToken(args) => args.json,
+            Self::Tools(args) => args.json,
+            Self::Describe(_) | Self::Exec(_) => true,
             Self::Onboard | Self::Serve(_) | Self::ToolsDoc => false,
         }
     }
@@ -130,6 +143,9 @@ impl Command {
             Self::Clients(args) => return args.run().await,
             Self::HttpToken(args) => args.run()?,
             Self::ToolsDoc => print!("{}", guidance::tool_reference()),
+            Self::Tools(args) => return args.run(),
+            Self::Describe(args) => return args.run(),
+            Self::Exec(args) => return args.run().await,
         }
         Ok(ExitCode::SUCCESS)
     }
@@ -161,7 +177,41 @@ async fn run_default_server() -> Result<ExitCode> {
 
 #[tokio::main]
 async fn main() -> ExitCode {
-    let cli = Cli::parse();
+    let mut argv: Vec<_> = std::env::args_os().collect();
+    let portable = argv
+        .first()
+        .and_then(|path| std::path::Path::new(path).file_stem())
+        .is_some_and(|name| name.eq_ignore_ascii_case("cli-craft-tiendanube"));
+    if portable && argv.len() == 1 {
+        argv.push("--help".into());
+    }
+    if let Some(first) = argv.get(1).and_then(|arg| arg.to_str())
+        && !first.starts_with('-')
+        && !matches!(
+            first,
+            "help"
+                | "onboard"
+                | "configure"
+                | "setup"
+                | "login"
+                | "authorize"
+                | "serve"
+                | "doctor"
+                | "catalog-audit"
+                | "install"
+                | "uninstall"
+                | "clients"
+                | "http-token"
+                | "tools-doc"
+                | "tools"
+                | "describe"
+                | "call"
+                | "exec"
+        )
+    {
+        argv.insert(1, "call".into());
+    }
+    let cli = Cli::parse_from(argv);
     let (as_json, result) = if let Some(command) = cli.command {
         (command.json(), command.run().await)
     } else if cli.check {

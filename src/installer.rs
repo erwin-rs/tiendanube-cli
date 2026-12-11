@@ -198,7 +198,10 @@ fn executable_name(command: &str) -> &str {
 fn known_command(command: &str) -> bool {
     matches!(
         executable_name(command).to_ascii_lowercase().as_str(),
-        "tiendanube-mcp" | "tiendanube-mcp.exe"
+        "tiendanube-mcp"
+            | "tiendanube-mcp.exe"
+            | "cli-craft-tiendanube"
+            | "cli-craft-tiendanube.exe"
     )
 }
 
