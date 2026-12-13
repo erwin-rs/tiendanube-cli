@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0
+
+- Run `tiendanube products list --per-page 5 --dry-run` with a single executable. The Cli-craft 0.2 command parser and typed options connect to the native Rust backend. No generator, MCP process or profile is needed for command discovery.
+- Inspect any of the 248 entries with `tiendanube schema COMMAND`. Direct destructive commands require `--yes`. The agent can validate inputs without making a request.
+- Upgrade from `tiendanube-mcp`, `cli-craft-tiendanube` or `tiendanube-tools` without rotating tokens. Existing MCP registrations and legacy command forms remain supported. See [the upgrade steps](guides/AGENT_INSTALL.md).
+
 ## 3.0.0
 
 - Native Cli-craft commands for agents, including tool discovery, JSON Schema, stdin, dry runs, field selection and private file output. Existing MCP transports remain available.

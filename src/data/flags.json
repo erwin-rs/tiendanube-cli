@@ -1,0 +1,1522 @@
+{
+  "tiendanube_start_here": {},
+  "tiendanube_find_tool": {
+    "query": "query"
+  },
+  "tiendanube_get_recipe": {
+    "id": "id",
+    "query": "query"
+  },
+  "tiendanube_doctor": {
+    "probe-scopes": "probe_scopes"
+  },
+  "tiendanube_api_request": {
+    "method": "method",
+    "path": "path",
+    "query": "query",
+    "body": "body",
+    "api-version": "api_version"
+  },
+  "tiendanube_product_image_add_from_file": {
+    "product-id": "product_id",
+    "file-path": "file_path",
+    "position": "position",
+    "alt": "alt"
+  },
+  "tiendanube_create_combo": {
+    "name": "name",
+    "components": "components",
+    "discount-percent": "discount_percent",
+    "price": "price",
+    "description": "description",
+    "sku": "sku",
+    "category-ids": "category_ids",
+    "stock": "stock",
+    "image-files": "image_files",
+    "use-component-images": "use_component_images",
+    "published": "published",
+    "arg-dry-run": "dry_run"
+  },
+  "tiendanube_store_get": {
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_store_media_quotas_get": {
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_catalog_audit": {
+    "published": "published",
+    "q": "q",
+    "stock-below": "stock_below",
+    "sample-limit": "sample_limit",
+    "per-page": "per_page",
+    "export-csv": "export_csv"
+  },
+  "tiendanube_products_list": {
+    "ids": "ids",
+    "since-id": "since_id",
+    "language": "language",
+    "q": "q",
+    "handle": "handle",
+    "category-id": "category_id",
+    "published": "published",
+    "free-shipping": "free_shipping",
+    "max-stock": "max_stock",
+    "min-stock": "min_stock",
+    "has-promotional-price": "has_promotional_price",
+    "has-weight": "has_weight",
+    "has-dimensions": "has_dimensions",
+    "has-skus": "has_skus",
+    "created-at-min": "created_at_min",
+    "created-at-max": "created_at_max",
+    "updated-at-min": "updated_at_min",
+    "updated-at-max": "updated_at_max",
+    "sort-by": "sort_by",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_products_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_products_get_by_sku": {
+    "sku": "sku",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_products_create": {
+    "name": "name",
+    "description": "description",
+    "handle": "handle",
+    "attributes": "attributes",
+    "variants": "variants",
+    "images": "images",
+    "categories": "categories",
+    "brand": "brand",
+    "published": "published",
+    "free-shipping": "free_shipping",
+    "video-url": "video_url",
+    "seo-title": "seo_title",
+    "seo-description": "seo_description",
+    "tags": "tags",
+    "requires-shipping": "requires_shipping",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_products_update": {
+    "id": "id",
+    "name": "name",
+    "description": "description",
+    "handle": "handle",
+    "attributes": "attributes",
+    "variants": "variants",
+    "images": "images",
+    "categories": "categories",
+    "brand": "brand",
+    "published": "published",
+    "free-shipping": "free_shipping",
+    "video-url": "video_url",
+    "seo-title": "seo_title",
+    "seo-description": "seo_description",
+    "tags": "tags",
+    "requires-shipping": "requires_shipping",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_products_delete": {
+    "id": "id"
+  },
+  "tiendanube_products_batch_stock_price": {
+    "items": "items"
+  },
+  "tiendanube_variants_list": {
+    "product-id": "product_id",
+    "since-id": "since_id",
+    "created-at-min": "created_at_min",
+    "created-at-max": "created_at_max",
+    "updated-at-min": "updated_at_min",
+    "updated-at-max": "updated_at_max",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_variants_get": {
+    "product-id": "product_id",
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_variants_create": {
+    "product-id": "product_id",
+    "price": "price",
+    "promotional-price": "promotional_price",
+    "cost": "cost",
+    "stock-management": "stock_management",
+    "stock": "stock",
+    "weight": "weight",
+    "width": "width",
+    "height": "height",
+    "depth": "depth",
+    "sku": "sku",
+    "barcode": "barcode",
+    "mpn": "mpn",
+    "age-group": "age_group",
+    "gender": "gender",
+    "values": "values",
+    "image-id": "image_id",
+    "inventory-levels": "inventory_levels",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_variants_update": {
+    "product-id": "product_id",
+    "id": "id",
+    "price": "price",
+    "promotional-price": "promotional_price",
+    "cost": "cost",
+    "stock-management": "stock_management",
+    "stock": "stock",
+    "weight": "weight",
+    "width": "width",
+    "height": "height",
+    "depth": "depth",
+    "sku": "sku",
+    "barcode": "barcode",
+    "mpn": "mpn",
+    "age-group": "age_group",
+    "gender": "gender",
+    "values": "values",
+    "image-id": "image_id",
+    "inventory-levels": "inventory_levels",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_variants_batch_replace": {
+    "product-id": "product_id",
+    "variants": "variants"
+  },
+  "tiendanube_variants_batch_update": {
+    "product-id": "product_id",
+    "variants": "variants"
+  },
+  "tiendanube_variants_delete": {
+    "product-id": "product_id",
+    "id": "id"
+  },
+  "tiendanube_variants_update_stock": {
+    "product-id": "product_id",
+    "action": "action",
+    "value": "value",
+    "id": "id",
+    "location-id": "location_id",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_product_images_list": {
+    "product-id": "product_id",
+    "since-id": "since_id",
+    "src": "src",
+    "position": "position",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_product_images_get": {
+    "product-id": "product_id",
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_product_images_create": {
+    "product-id": "product_id",
+    "src": "src",
+    "attachment": "attachment",
+    "filename": "filename",
+    "position": "position",
+    "alt": "alt",
+    "additional-fields": "additional_fields",
+    "store-media-uuid": "store_media_uuid"
+  },
+  "tiendanube_product_images_upload_unattached": {
+    "src": "src",
+    "attachment": "attachment",
+    "filename": "filename",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_product_images_update": {
+    "product-id": "product_id",
+    "id": "id",
+    "position": "position",
+    "alt": "alt",
+    "src": "src",
+    "additional-fields": "additional_fields",
+    "store-media-uuid": "store_media_uuid"
+  },
+  "tiendanube_product_images_delete": {
+    "product-id": "product_id",
+    "id": "id"
+  },
+  "tiendanube_categories_list": {
+    "since-id": "since_id",
+    "created-at-min": "created_at_min",
+    "created-at-max": "created_at_max",
+    "updated-at-min": "updated_at_min",
+    "updated-at-max": "updated_at_max",
+    "language": "language",
+    "handle": "handle",
+    "parent-id": "parent_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_categories_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_categories_create": {
+    "name": "name",
+    "description": "description",
+    "handle": "handle",
+    "parent": "parent",
+    "google-shopping-category": "google_shopping_category",
+    "seo-title": "seo_title",
+    "seo-description": "seo_description",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_categories_update": {
+    "id": "id",
+    "name": "name",
+    "description": "description",
+    "handle": "handle",
+    "parent": "parent",
+    "google-shopping-category": "google_shopping_category",
+    "seo-title": "seo_title",
+    "seo-description": "seo_description",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_categories_delete": {
+    "id": "id"
+  },
+  "tiendanube_kits_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_price_tables_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_price_tables_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_price_tables_create": {
+    "name": "name",
+    "description": "description",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_price_tables_update": {
+    "id": "id",
+    "name": "name",
+    "description": "description",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_price_tables_delete": {
+    "id": "id"
+  },
+  "tiendanube_price_tables_categories_list": {
+    "table-id": "table_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_price_tables_categories_add": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_categories_update": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_categories_remove": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_variants_list": {
+    "table-id": "table_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_price_tables_variants_add": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_variants_update": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_variants_remove": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_customers_list": {
+    "table-id": "table_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_price_tables_customers_add": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_customers_remove": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_orders_list": {
+    "since-id": "since_id",
+    "created-at-min": "created_at_min",
+    "created-at-max": "created_at_max",
+    "updated-at-min": "updated_at_min",
+    "updated-at-max": "updated_at_max",
+    "status": "status",
+    "financial-status": "financial_status",
+    "shipping-status": "shipping_status",
+    "customer-id": "customer_id",
+    "q": "q",
+    "total-min": "total_min",
+    "total-max": "total_max",
+    "channels": "channels",
+    "payment-methods": "payment_methods",
+    "aggregates": "aggregates",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_orders_get": {
+    "id": "id",
+    "aggregates": "aggregates",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_orders_create": {
+    "currency": "currency",
+    "language": "language",
+    "gateway": "gateway",
+    "payment-status": "payment_status",
+    "status": "status",
+    "products": "products",
+    "customer": "customer",
+    "billing-address": "billing_address",
+    "shipping-address": "shipping_address",
+    "shipping-pickup-type": "shipping_pickup_type",
+    "shipping": "shipping",
+    "shipping-option": "shipping_option",
+    "shipping-cost-customer": "shipping_cost_customer",
+    "shipping-cost-owner": "shipping_cost_owner",
+    "send-confirmation-email": "send_confirmation_email",
+    "send-fulfillment-email": "send_fulfillment_email",
+    "inventory-behaviour": "inventory_behaviour",
+    "note": "note",
+    "owner-note": "owner_note",
+    "discount": "discount",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_orders_update": {
+    "id": "id",
+    "owner-note": "owner_note",
+    "status": "status",
+    "gateway-link": "gateway_link",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_orders_close": {
+    "id": "id"
+  },
+  "tiendanube_orders_open": {
+    "id": "id"
+  },
+  "tiendanube_orders_cancel": {
+    "id": "id",
+    "reason": "reason",
+    "email": "email",
+    "restock": "restock",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_orders_history_values_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_orders_history_editions_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_orders_subscriptions_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_orders_invoices_list": {
+    "id": "id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format",
+    "source": "source",
+    "status": "status",
+    "subtype": "subtype",
+    "fulfillment-order-id": "fulfillment_order_id"
+  },
+  "tiendanube_orders_invoices_create": {
+    "id": "id",
+    "invoice": "invoice"
+  },
+  "tiendanube_draft_orders_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_draft_orders_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_draft_orders_create": {
+    "contact-name": "contact_name",
+    "contact-lastname": "contact_lastname",
+    "contact-email": "contact_email",
+    "payment-status": "payment_status",
+    "products": "products",
+    "discount": "discount",
+    "shipping": "shipping",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_draft_orders_update": {
+    "id": "id",
+    "contact-name": "contact_name",
+    "contact-lastname": "contact_lastname",
+    "contact-email": "contact_email",
+    "payment-status": "payment_status",
+    "products": "products",
+    "discount": "discount",
+    "shipping": "shipping",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_draft_orders_confirm": {
+    "id": "id"
+  },
+  "tiendanube_draft_orders_delete": {
+    "id": "id"
+  },
+  "tiendanube_fulfillment_orders_list": {
+    "order-id": "order_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_fulfillment_orders_get": {
+    "order-id": "order_id",
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_fulfillment_orders_update": {
+    "order-id": "order_id",
+    "id": "id",
+    "status": "status",
+    "tracking-info": "tracking_info",
+    "notify-customer": "notify_customer",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_fulfillment_orders_delete": {
+    "order-id": "order_id",
+    "id": "id"
+  },
+  "tiendanube_fulfillment_tracking_events_create": {
+    "order-id": "order_id",
+    "id": "id",
+    "event": "event"
+  },
+  "tiendanube_fulfillment_tracking_events_update": {
+    "order-id": "order_id",
+    "id": "id",
+    "event-id": "event_id",
+    "event": "event"
+  },
+  "tiendanube_fulfillment_tracking_events_delete": {
+    "order-id": "order_id",
+    "id": "id",
+    "event-id": "event_id"
+  },
+  "tiendanube_carts_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_carts_delete_line_item": {
+    "id": "id",
+    "line-item-id": "line_item_id"
+  },
+  "tiendanube_carts_delete_coupon": {
+    "id": "id",
+    "coupon-id": "coupon_id"
+  },
+  "tiendanube_abandoned_checkouts_list": {
+    "since-id": "since_id",
+    "created-at-min": "created_at_min",
+    "created-at-max": "created_at_max",
+    "updated-at-min": "updated_at_min",
+    "updated-at-max": "updated_at_max",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_abandoned_checkouts_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_abandoned_checkouts_apply_coupon": {
+    "id": "id",
+    "coupon-id": "coupon_id",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_customers_list": {
+    "since-id": "since_id",
+    "created-at-min": "created_at_min",
+    "created-at-max": "created_at_max",
+    "updated-at-min": "updated_at_min",
+    "updated-at-max": "updated_at_max",
+    "q": "q",
+    "email": "email",
+    "total-spent-min": "total_spent_min",
+    "accepts-marketing": "accepts_marketing",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_customers_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_customers_create": {
+    "name": "name",
+    "email": "email",
+    "phone": "phone",
+    "identification": "identification",
+    "note": "note",
+    "addresses": "addresses",
+    "send-email-invite": "send_email_invite",
+    "password": "password",
+    "extra": "extra",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_customers_update": {
+    "id": "id",
+    "name": "name",
+    "email": "email",
+    "phone": "phone",
+    "identification": "identification",
+    "note": "note",
+    "addresses": "addresses",
+    "send-email-invite": "send_email_invite",
+    "password": "password",
+    "extra": "extra",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_customers_delete": {
+    "id": "id"
+  },
+  "tiendanube_coupons_list": {
+    "since-id": "since_id",
+    "created-at-min": "created_at_min",
+    "created-at-max": "created_at_max",
+    "updated-at-min": "updated_at_min",
+    "updated-at-max": "updated_at_max",
+    "code": "code",
+    "type": "type",
+    "valid": "valid",
+    "min-start-date": "min_start_date",
+    "max-start-date": "max_start_date",
+    "min-end-date": "min_end_date",
+    "max-end-date": "max_end_date",
+    "status": "status",
+    "sort-by": "sort_by",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_coupons_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_coupons_create": {
+    "code": "code",
+    "type": "type",
+    "value": "value",
+    "valid": "valid",
+    "start-date": "start_date",
+    "end-date": "end_date",
+    "min-price": "min_price",
+    "max-uses": "max_uses",
+    "includes-shipping": "includes_shipping",
+    "first-consumer-purchase": "first_consumer_purchase",
+    "max-uses-per-client": "max_uses_per_client",
+    "combines-with-other-discounts": "combines_with_other_discounts",
+    "categories": "categories",
+    "products": "products",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_coupons_update": {
+    "id": "id",
+    "code": "code",
+    "type": "type",
+    "value": "value",
+    "valid": "valid",
+    "start-date": "start_date",
+    "end-date": "end_date",
+    "min-price": "min_price",
+    "max-uses": "max_uses",
+    "includes-shipping": "includes_shipping",
+    "first-consumer-purchase": "first_consumer_purchase",
+    "max-uses-per-client": "max_uses_per_client",
+    "combines-with-other-discounts": "combines_with_other_discounts",
+    "categories": "categories",
+    "products": "products",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_coupons_delete": {
+    "id": "id"
+  },
+  "tiendanube_promotions_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_promotions_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_promotions_create": {
+    "promotion": "promotion"
+  },
+  "tiendanube_promotions_delete": {
+    "id": "id"
+  },
+  "tiendanube_discounts_callbacks_upsert": {
+    "callback": "callback"
+  },
+  "tiendanube_discounts_callbacks_delete": {},
+  "tiendanube_locations_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_locations_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_locations_create": {
+    "name": "name",
+    "address": "address",
+    "allows-pickup": "allows_pickup",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_locations_update": {
+    "id": "id",
+    "name": "name",
+    "address": "address",
+    "allows-pickup": "allows_pickup",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_locations_delete": {
+    "id": "id"
+  },
+  "tiendanube_locations_update_priorities": {
+    "priorities": "priorities"
+  },
+  "tiendanube_locations_set_default": {
+    "id": "id"
+  },
+  "tiendanube_locations_inventory_levels_list": {
+    "id": "id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_shipping_carriers_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_shipping_carriers_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_shipping_carriers_create": {
+    "name": "name",
+    "callback-url": "callback_url",
+    "types": "types",
+    "active": "active",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_shipping_carriers_update": {
+    "id": "id",
+    "name": "name",
+    "callback-url": "callback_url",
+    "types": "types",
+    "active": "active",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_shipping_carriers_delete": {
+    "id": "id"
+  },
+  "tiendanube_shipping_carrier_options_list": {
+    "carrier-id": "carrier_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_shipping_carrier_options_get": {
+    "carrier-id": "carrier_id",
+    "option-id": "option_id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_shipping_carrier_options_create": {
+    "carrier-id": "carrier_id",
+    "option": "option"
+  },
+  "tiendanube_shipping_carrier_options_update": {
+    "carrier-id": "carrier_id",
+    "option-id": "option_id",
+    "option": "option"
+  },
+  "tiendanube_shipping_carrier_options_delete": {
+    "carrier-id": "carrier_id",
+    "option-id": "option_id"
+  },
+  "tiendanube_order_fulfillments_list": {
+    "order-id": "order_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_order_fulfillments_get": {
+    "order-id": "order_id",
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_order_fulfillments_create": {
+    "order-id": "order_id",
+    "fulfillment": "fulfillment"
+  },
+  "tiendanube_order_fulfillments_delete": {
+    "order-id": "order_id",
+    "id": "id"
+  },
+  "tiendanube_business_rules_upsert": {
+    "domain": "domain",
+    "rules": "rules"
+  },
+  "tiendanube_payment_providers_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_payment_providers_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_payment_providers_create": {
+    "name": "name",
+    "public-name": "public_name",
+    "description": "description",
+    "logo-urls": "logo_urls",
+    "configuration-url": "configuration_url",
+    "support-url": "support_url",
+    "rates-url": "rates_url",
+    "checkout-js-url": "checkout_js_url",
+    "checkout-payment-options": "checkout_payment_options",
+    "features": "features",
+    "enabled": "enabled",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_payment_providers_update": {
+    "id": "id",
+    "name": "name",
+    "public-name": "public_name",
+    "description": "description",
+    "logo-urls": "logo_urls",
+    "configuration-url": "configuration_url",
+    "support-url": "support_url",
+    "rates-url": "rates_url",
+    "checkout-js-url": "checkout_js_url",
+    "checkout-payment-options": "checkout_payment_options",
+    "features": "features",
+    "enabled": "enabled",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_payment_providers_delete": {
+    "id": "id"
+  },
+  "tiendanube_payment_options_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_payment_provider_options_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_transactions_list": {
+    "order-id": "order_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_transactions_get": {
+    "order-id": "order_id",
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_transactions_create": {
+    "order-id": "order_id",
+    "transaction": "transaction"
+  },
+  "tiendanube_transaction_events_create": {
+    "order-id": "order_id",
+    "transaction-id": "transaction_id",
+    "event": "event"
+  },
+  "tiendanube_disputes_create": {
+    "order-id": "order_id",
+    "transaction-id": "transaction_id",
+    "dispute": "dispute",
+    "api-version": "api_version"
+  },
+  "tiendanube_disputes_update": {
+    "order-id": "order_id",
+    "transaction-id": "transaction_id",
+    "dispute-id": "dispute_id",
+    "dispute": "dispute",
+    "api-version": "api_version"
+  },
+  "tiendanube_disputes_get": {
+    "order-id": "order_id",
+    "transaction-id": "transaction_id",
+    "dispute-id": "dispute_id",
+    "arg-fields": "fields",
+    "api-version": "api_version",
+    "response-format": "response_format"
+  },
+  "tiendanube_external_invoices_list": {
+    "order-id": "order_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_external_invoices_get": {
+    "order-id": "order_id",
+    "key": "key",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_external_invoices_create": {
+    "order-id": "order_id",
+    "key": "key",
+    "number": "number",
+    "series": "series",
+    "issued-at": "issued_at",
+    "xml": "xml",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_external_invoices_update": {
+    "order-id": "order_id",
+    "key": "key",
+    "number": "number",
+    "series": "series",
+    "issued-at": "issued_at",
+    "xml": "xml",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_external_invoices_delete": {
+    "order-id": "order_id",
+    "key": "key"
+  },
+  "tiendanube_billing_plans_create": {
+    "plan": "plan"
+  },
+  "tiendanube_billing_plans_update": {
+    "plan-id": "plan_id",
+    "plan": "plan"
+  },
+  "tiendanube_billing_plans_delete": {
+    "plan-id": "plan_id"
+  },
+  "tiendanube_billing_subscriptions_get": {
+    "service-id": "service_id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_billing_subscriptions_update": {
+    "service-id": "service_id",
+    "subscription": "subscription"
+  },
+  "tiendanube_billing_charges_create": {
+    "service-id": "service_id",
+    "charge": "charge"
+  },
+  "tiendanube_pages_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_pages_get": {
+    "page-id": "pageID",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_pages_create": {
+    "publish": "publish",
+    "i18n": "i18n",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_pages_update": {
+    "page-id": "pageID",
+    "publish": "publish",
+    "i18n": "i18n",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_pages_delete": {
+    "page-id": "pageID"
+  },
+  "tiendanube_blogs_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_blog_posts_list": {
+    "blog-id": "blog_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_email_templates_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_email_templates_get": {
+    "template-id": "templateID",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_email_templates_update": {
+    "template-id": "templateID",
+    "subject": "subject",
+    "template-html": "template_html",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_scripts_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_scripts_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_scripts_create": {
+    "script-id": "script_id",
+    "query-params": "query_params",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_scripts_update": {
+    "id": "id",
+    "script-id": "script_id",
+    "query-params": "query_params",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_scripts_delete": {
+    "id": "id"
+  },
+  "tiendanube_metafields_list_by_resource": {
+    "owner-resource": "owner_resource",
+    "owner-id": "owner_id",
+    "namespace": "namespace",
+    "key": "key",
+    "value": "value",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_metafields_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_metafields_create": {
+    "namespace": "namespace",
+    "key": "key",
+    "value": "value",
+    "description": "description",
+    "owner-resource": "owner_resource",
+    "owner-id": "owner_id",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_metafields_update": {
+    "id": "id",
+    "value": "value",
+    "description": "description",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_metafields_delete": {
+    "id": "id"
+  },
+  "tiendanube_custom_fields_create": {
+    "entity": "entity",
+    "name": "name",
+    "description": "description",
+    "value-type": "value_type",
+    "read-only": "read_only",
+    "values": "values",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_custom_fields_list": {
+    "entity": "entity",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_fields_get": {
+    "entity": "entity",
+    "custom-field-id": "custom_field_id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_fields_update": {
+    "entity": "entity",
+    "custom-field-id": "custom_field_id",
+    "name": "name",
+    "description": "description",
+    "read-only": "read_only",
+    "values": "values",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_custom_fields_delete": {
+    "entity": "entity",
+    "custom-field-id": "custom_field_id"
+  },
+  "tiendanube_custom_fields_get_by_entity_id": {
+    "entity": "entity",
+    "entity-id": "entity_id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_fields_list_owners": {
+    "entity": "entity",
+    "custom-field-id": "custom_field_id",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_fields_set_values": {
+    "entity": "entity",
+    "entity-id": "entity_id",
+    "values": "values"
+  },
+  "tiendanube_custom_field_defs_create": {
+    "entity": "entity",
+    "definition": "definition"
+  },
+  "tiendanube_custom_field_defs_list": {
+    "entity": "entity",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_field_defs_get": {
+    "entity": "entity",
+    "namespace": "namespace",
+    "slug": "slug",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_field_defs_delete": {
+    "entity": "entity",
+    "namespace": "namespace",
+    "slug": "slug"
+  },
+  "tiendanube_custom_field_capabilities_list": {
+    "entity": "entity",
+    "namespace": "namespace",
+    "slug": "slug",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_field_capabilities_add": {
+    "entity": "entity",
+    "namespace": "namespace",
+    "slug": "slug",
+    "capability": "capability"
+  },
+  "tiendanube_custom_field_capabilities_remove": {
+    "entity": "entity",
+    "namespace": "namespace",
+    "slug": "slug",
+    "capability": "capability"
+  },
+  "tiendanube_custom_objects_create": {
+    "definition": "definition"
+  },
+  "tiendanube_custom_objects_list": {
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_objects_get": {
+    "namespace": "namespace",
+    "slug": "slug",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_objects_update": {
+    "namespace": "namespace",
+    "slug": "slug",
+    "definition": "definition"
+  },
+  "tiendanube_custom_objects_delete": {
+    "namespace": "namespace",
+    "slug": "slug"
+  },
+  "tiendanube_custom_object_entries_create": {
+    "namespace": "namespace",
+    "slug": "slug",
+    "entry": "entry"
+  },
+  "tiendanube_custom_object_entries_list": {
+    "namespace": "namespace",
+    "slug": "slug",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_object_entries_get": {
+    "namespace": "namespace",
+    "slug": "slug",
+    "entry-slug": "entrySlug",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_custom_object_entries_update": {
+    "namespace": "namespace",
+    "slug": "slug",
+    "entry-slug": "entrySlug",
+    "entry": "entry"
+  },
+  "tiendanube_custom_object_entries_delete": {
+    "namespace": "namespace",
+    "slug": "slug",
+    "entry-slug": "entrySlug"
+  },
+  "tiendanube_webhooks_list": {
+    "since-id": "since_id",
+    "created-at-min": "created_at_min",
+    "created-at-max": "created_at_max",
+    "updated-at-min": "updated_at_min",
+    "updated-at-max": "updated_at_max",
+    "url": "url",
+    "event": "event",
+    "page": "page",
+    "per-page": "per_page",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_webhooks_get": {
+    "id": "id",
+    "arg-fields": "fields",
+    "response-format": "response_format"
+  },
+  "tiendanube_webhooks_create": {
+    "url": "url",
+    "event": "event",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_webhooks_update": {
+    "id": "id",
+    "url": "url",
+    "event": "event",
+    "additional-fields": "additional_fields"
+  },
+  "tiendanube_webhooks_delete": {
+    "id": "id"
+  },
+  "tiendanube_oauth_exchange_code": {},
+  "tiendanube_store_media_presign": {
+    "original-filename": "original_filename",
+    "mime-type": "mime_type",
+    "file-size-bytes": "file_size_bytes"
+  },
+  "tiendanube_store_media_confirm": {
+    "id": "id",
+    "original-filename": "original_filename",
+    "mime-type": "mime_type",
+    "file-size-bytes": "file_size_bytes"
+  },
+  "tiendanube_store_media_list": {
+    "page": "page",
+    "limit": "limit",
+    "media-type": "media_type",
+    "filename": "filename"
+  },
+  "tiendanube_store_media_get": {
+    "id": "id"
+  },
+  "tiendanube_store_media_update": {
+    "id": "id",
+    "alt-text": "alt_text"
+  },
+  "tiendanube_store_media_delete": {
+    "id": "id"
+  },
+  "tiendanube_blog_posts_get": {
+    "blog-id": "blog_id",
+    "post-id": "post_id"
+  },
+  "tiendanube_blog_posts_create": {
+    "blog-id": "blog_id",
+    "metadata": "metadata",
+    "content": "content",
+    "thumbnail": "thumbnail",
+    "published": "published"
+  },
+  "tiendanube_blog_posts_update": {
+    "blog-id": "blog_id",
+    "post-id": "post_id",
+    "metadata": "metadata",
+    "content": "content",
+    "thumbnail": "thumbnail",
+    "published": "published"
+  },
+  "tiendanube_blog_posts_delete": {
+    "blog-id": "blog_id",
+    "post-id": "post_id"
+  },
+  "tiendanube_blog_posts_publish": {
+    "blog-id": "blog_id",
+    "post-id": "post_id"
+  },
+  "tiendanube_blog_posts_unpublish": {
+    "blog-id": "blog_id",
+    "post-id": "post_id"
+  },
+  "tiendanube_blog_posts_media": {
+    "blog-id": "blog_id",
+    "file": "file"
+  },
+  "tiendanube_blog_posts_thumbnail": {
+    "blog-id": "blog_id",
+    "file": "file"
+  },
+  "tiendanube_fulfillment_orders_split": {
+    "order-id": "order_id",
+    "id": "id",
+    "payload": "payload"
+  },
+  "tiendanube_fulfillment_tracking_events_list": {
+    "order-id": "order_id",
+    "id": "id"
+  },
+  "tiendanube_fulfillment_tracking_events_get": {
+    "order-id": "order_id",
+    "id": "id",
+    "event-id": "event_id"
+  },
+  "tiendanube_fulfillment_labels_create": {
+    "payload": "payload"
+  },
+  "tiendanube_fulfillment_labels_update": {
+    "id": "id",
+    "label-id": "label_id",
+    "payload": "payload"
+  },
+  "tiendanube_fulfillment_labels_status": {
+    "payload": "payload"
+  },
+  "tiendanube_fulfillment_labels_download": {
+    "id": "id",
+    "label-id": "label_id",
+    "format": "format",
+    "types": "types"
+  },
+  "tiendanube_shipping_options_list": {},
+  "tiendanube_business_rules_remove": {
+    "domain": "domain",
+    "events": "events"
+  },
+  "tiendanube_orders_edit": {
+    "id": "id",
+    "payload": "payload"
+  },
+  "tiendanube_orders_invoices_get": {
+    "order-id": "order_id",
+    "key": "key"
+  },
+  "tiendanube_coupons_eligibility_remove": {
+    "id": "id",
+    "owner": "owner",
+    "restriction-id": "restriction_id"
+  },
+  "tiendanube_promotions_update": {
+    "id": "id",
+    "payload": "payload"
+  },
+  "tiendanube_promotions_delete_all": {
+    "confirm": "confirm"
+  },
+  "tiendanube_subscriptions_by_concept_get": {
+    "concept-code": "concept_code",
+    "service-id": "service_id"
+  },
+  "tiendanube_subscriptions_by_concept_update": {
+    "concept-code": "concept_code",
+    "service-id": "service_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_category_get": {
+    "table-id": "table_id",
+    "id": "id"
+  },
+  "tiendanube_price_tables_category_delete": {
+    "table-id": "table_id",
+    "id": "id"
+  },
+  "tiendanube_price_tables_product_variants_set": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_product_variants_list": {
+    "table-id": "table_id",
+    "page": "page",
+    "per-page": "per_page"
+  },
+  "tiendanube_price_tables_product_variant_get": {
+    "table-id": "table_id",
+    "id": "id"
+  },
+  "tiendanube_price_tables_product_variant_delete": {
+    "table-id": "table_id",
+    "id": "id"
+  },
+  "tiendanube_price_tables_customer_get": {
+    "id": "id"
+  },
+  "tiendanube_price_tables_customers_append": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_customers_approve": {
+    "table-id": "table_id",
+    "payload": "payload"
+  },
+  "tiendanube_price_tables_customer_delete": {
+    "table-id": "table_id",
+    "id": "id"
+  },
+  "tiendanube_custom_field_definition_create": {
+    "entity": "entity",
+    "namespace": "namespace",
+    "payload": "payload"
+  },
+  "tiendanube_custom_field_definitions_in_namespace": {
+    "entity": "entity",
+    "namespace": "namespace"
+  },
+  "tiendanube_custom_field_capability_delete": {
+    "entity": "entity",
+    "namespace": "namespace",
+    "slug": "slug",
+    "capability": "capability"
+  },
+  "tiendanube_custom_field_values_in_namespace": {
+    "entity": "entity",
+    "entity-id": "entity_id",
+    "namespace": "namespace"
+  },
+  "tiendanube_custom_field_value_set": {
+    "entity": "entity",
+    "entity-id": "entity_id",
+    "namespace": "namespace",
+    "slug": "slug",
+    "value": "value"
+  },
+  "tiendanube_custom_field_value_delete": {
+    "entity": "entity",
+    "entity-id": "entity_id",
+    "namespace": "namespace",
+    "slug": "slug"
+  },
+  "tiendanube_custom_field_owners_by_slug": {
+    "entity": "entity",
+    "namespace": "namespace",
+    "slug": "slug",
+    "page": "page",
+    "per-page": "per_page"
+  },
+  "tiendanube_custom_object_definition_create": {
+    "namespace": "namespace",
+    "payload": "payload"
+  },
+  "tiendanube_custom_objects_in_namespace": {
+    "namespace": "namespace"
+  }
+}

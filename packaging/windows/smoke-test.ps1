@@ -13,6 +13,9 @@ $env:AGY_CONFIG_DIR = Join-Path $root 'Agy'
 $env:TIENDANUBE_MCP_HOME = Join-Path $root 'Estado'
 $package = Join-Path $root 'Archivo extraido'
 Expand-Archive -LiteralPath $Zip -DestinationPath $package
+$native = Join-Path $package 'tiendanube.exe'
+$plan = & $native products list --per-page 1 --dry-run | Out-String | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $plan.backend -ne 'native' -or $plan.method -ne 'GET') { throw 'Native CLI failed' }
 $cli = Join-Path $package 'cli-craft-tiendanube.exe'
 $tools = & $cli tools --json | Out-String | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0 -or $tools.count -ne 248) { throw 'CLI catalog failed' }

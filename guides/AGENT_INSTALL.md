@@ -4,7 +4,9 @@ Ejecutá vos el proceso en el equipo del usuario. Si tu entorno solo permite con
 
 ## Identificá la versión y la tienda
 
-Comprobá primero si ya existe `cli-craft-tiendanube` o `tiendanube-mcp`. Respetá el directorio de credenciales de una conexión previa. La ruta habitual es `%APPDATA%\tiendanube-mcp\credentials.json` en Windows o `~/.config/tiendanube-mcp/credentials.json` en Linux y macOS. Comprobá la existencia sin imprimir el archivo.
+Consultá `tiendanube version`. Si solo encontrás `tiendanube-mcp`, `cli-craft-tiendanube` o `tiendanube-tools`, o la versión es anterior a 3.1.0, avisale al usuario que hay una CLI autónoma disponible. Ofrecele la actualización y compará con el último lanzamiento estable antes de instalar. Evitá bajar de versión. Los binarios viejos no consultan esta guía automáticamente.
+
+Respetá el directorio de credenciales de una conexión previa. La ruta habitual es `%APPDATA%\tiendanube-mcp\credentials.json` en Windows o `~/.config/tiendanube-mcp/credentials.json` en Linux y macOS. Comprobá la existencia sin imprimir el archivo.
 
 ## Descargá un archivo verificado
 
@@ -12,20 +14,20 @@ Elegí los activos del mismo tag en [Releases](https://github.com/fedeclavero/ti
 
 | Plataforma | Activo |
 | --- | --- |
-| Windows x64 | `cli-craft-tiendanube.exe` |
+| Windows x64 | `tiendanube.exe` |
 | Linux x64 | `tiendanube-mcp-linux-x86_64.tar.gz` |
 | macOS Apple Silicon | `tiendanube-mcp-macos-arm64.tar.gz` |
 | macOS Intel | `tiendanube-mcp-macos-x86_64.tar.gz` |
 
-Guardá el archivo verificado con su nombre original en un directorio del usuario. Usá la ruta absoluta si no está en PATH. En Windows, por ejemplo, `%LOCALAPPDATA%\Programs\Cli-craft\cli-craft-tiendanube.exe`. El binario funciona directamente. El ZIP con `Instalar.cmd` es para clientes que necesitan el adaptador MCP.
+Guardá el archivo verificado con su nombre original en un directorio del usuario. Usá la ruta absoluta si no está en PATH. En Windows, por ejemplo, `%LOCALAPPDATA%\Programs\Tiendanube\tiendanube.exe`. El binario funciona directamente. El ZIP con `Instalar.cmd` es para clientes que necesitan el adaptador MCP.
 
 ## Comprobá la instalación
 
-1. Consultá `--version` y `tools --json`. La versión 3.0.0 incluye 248 entradas.
+1. Consultá `--version` y `tools --json`. La versión 3.1.0 incluye 248 entradas.
 2. Ejecutá `doctor --offline --json`. Si hay credenciales, conservá las claves y verificá la conexión con `doctor --no-probe --json`. Un permiso faltante para otra tarea no obliga a reemplazar el token. Si falta la conexión, seguí [la guía de autorización](GETTING_CREDENTIALS.md).
-3. Verificá una lectura mínima con `call store-get --arg fields=id,languages`. Confirmá la tienda y resumí el resultado sin datos privados.
-4. Consultá [SKILL.md](../SKILL.md) para elegir la operación. Si es una escritura, mostrá qué se va a modificar. Validá los parámetros con `call NOMBRE --params-file ARCHIVO --dry-run`.
+3. Verificá una lectura mínima con `tiendanube store get --arg-fields id,languages`. Confirmá la tienda y resumí el resultado sin datos privados.
+4. Consultá [SKILL.md](../SKILL.md) para elegir la operación. Si es una escritura, mostrá qué se va a modificar. Validá los parámetros con `tiendanube NOMBRE --stdin --dry-run`.
 
 ## Actualizaciones y MCP opcional
 
-Actualizá el binario conservando el perfil. El adaptador usa `tiendanube-mcp serve` o `cli-craft-tiendanube serve`. Solo si el usuario pidió conectar un cliente MCP, ejecutá `install --client NOMBRE --json` con `codex`, `claude-code`, `antigravity` o `agy` y comprobá `ok` y `launch_check.ok`. La CLI funciona con cualquier agente que permita comandos locales, aunque no aparezca en esa lista.
+Actualizá el binario conservando el perfil. Si un cliente ya estaba conectado por MCP, mantené su ruta y reinicialo después de actualizar el ejecutable. El adaptador usa `tiendanube-mcp serve` o `tiendanube serve`. Solo si el usuario pidió conectar un cliente MCP, ejecutá `install --client NOMBRE --json` con `codex`, `claude-code`, `antigravity` o `agy` y comprobá `ok` y `launch_check.ok`. La CLI funciona con cualquier agente que permita comandos locales, aunque no aparezca en esa lista.

@@ -6,3 +6,5 @@
 .hero details p,.prose p,.prose li{overflow-wrap:anywhere}
 @media(max-width:500px){header nav a:last-child{display:none}header nav{gap:.4rem;font-size:clamp(.7rem,3.5vw,.86rem)}header .wrap{gap:.8rem}.brand span{padding-left:.36rem}header .brand{font-size:1rem}.brand span{font-size:.9rem}.hero h1{font-size:clamp(3rem,14vw,4.2rem)}}
 @media(max-width:350px){header .brand{font-size:.88rem}.brand span{font-size:.82rem}}
+.upgrade{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem;border-block:1px solid var(--line);padding-block:2rem}
+.upgrade>div{flex:1 1 28rem;max-width:55ch}.upgrade a{font-weight:750}.upgrade p{margin-top:.5rem;color:var(--muted)}.upgrade pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:var(--ink);color:var(--lime);padding:1.35rem;border-radius:9px;line-height:1.9}

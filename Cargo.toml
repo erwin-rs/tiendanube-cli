@@ -1,13 +1,18 @@
 [package]
 name = "tiendanube-mcp"
-version = "3.0.0"
+version = "3.1.0"
+default-run = "tiendanube"
 edition = "2024"
 publish = false
 rust-version = "1.89"
-description = "Cli-craft CLI and MCP server for Tiendanube and Nuvemshop"
+description = "Standalone CLI and optional MCP server for Tiendanube and Nuvemshop"
 license = "MIT"
 repository = "https://github.com/fedeclavero/tiendanube-mcp"
 include = ["/src/*.rs", "/src/cli_craft/*.rs", "/LICENSE-Cli-craft", "/src/data/**", "/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE", "/tests/*.rs", "/tests/fixtures/*.json"]
+
+[[bin]]
+name = "tiendanube"
+path = "src/tiendanube.rs"
 
 [dependencies]
 anyhow = "1"

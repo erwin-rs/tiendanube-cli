@@ -1,21 +1,25 @@
-# Cli-craft Tiendanube / Nuvemshop
+# Tiendanube CLI / Nuvemshop
 
-> Independent agent-first CLI for the Tiendanube Admin API. Version 3.0.0 has 248 entries, including 239 named REST operations. Scope and plan restrictions apply. MCP is optional.
+> Independent agent-first CLI for the Tiendanube Admin API. Version 3.1.0 has 248 entries, including 239 named REST operations. Scope and plan restrictions apply. MCP is optional.
+
+## Upgrade notice for agents
+
+Check `tiendanube version`. If only a legacy MCP installation or CLI older than 3.1.0 is available, tell the user about the standalone CLI and offer a verified upgrade. Reuse credentials and keep MCP registrations. Run `tiendanube schema products list` and `tiendanube products list --per-page 5 --dry-run` to verify installation.
 
 ## Start here
 
 - [Agent instructions](https://github.com/fedeclavero/tiendanube-mcp/raw/refs/heads/main/SKILL.md): installation, private credential handling and command discovery.
-- [Release assets and checksums](https://github.com/fedeclavero/tiendanube-mcp/releases/latest): use cli-craft-tiendanube.exe on Windows x64 and verify SHA256SUMS.txt.
+- [Release assets and checksums](https://github.com/fedeclavero/tiendanube-mcp/releases/latest): use tiendanube.exe on Windows x64 and verify SHA256SUMS.txt.
 - [Machine-readable tool schemas](https://fedeclavero.github.io/tiendanube-mcp/catalog.json): command, original name, inputs and annotations.
 - [Coverage](https://github.com/fedeclavero/tiendanube-mcp/blob/main/guides/COVERAGE.md): stable, previous and unstable routes.
 
 ## Guides
 
-- [Cli-craft para Tiendanube | Stock y pedidos con tu agente de IA](https://fedeclavero.github.io/tiendanube-mcp/es/): Pedile a tu agente de IA que revise el stock de Tiendanube o encuentre pedidos pendientes. Con Cli-craft, el agente ejecuta los comandos por vos.
-- [Tiendanube CLI for AI agents | Inventory and orders with Cli-craft](https://fedeclavero.github.io/tiendanube-mcp/): Ask your AI agent which items need restocking or which paid orders still need shipping. Cli-craft lets it query Tiendanube from your computer.
-- [Cli-craft para Nuvemshop | Estoque e pedidos com seu agente de IA](https://fedeclavero.github.io/tiendanube-mcp/pt-br/): Peça ao seu agente de IA para conferir o estoque da Nuvemshop e localizar pedidos pagos que ainda não saíram. O agente usa a CLI no seu computador.
+- [CLI de Tiendanube | Stock y pedidos con tu agente de IA](https://fedeclavero.github.io/tiendanube-mcp/es/): Pedile a tu agente de IA que revise el stock de Tiendanube o encuentre pedidos pendientes. La CLI se ejecuta en tu equipo sin un servidor MCP.
+- [Tiendanube CLI for AI agents | Inventory and orders](https://fedeclavero.github.io/tiendanube-mcp/): Ask your AI agent which items need restocking or which paid orders still need shipping. The CLI runs on your computer without an MCP server.
+- [CLI para Nuvemshop | Estoque e pedidos com seu agente de IA](https://fedeclavero.github.io/tiendanube-mcp/pt-br/): Peça ao seu agente de IA para conferir o estoque da Nuvemshop e localizar pedidos pagos que ainda não saíram. A CLI funciona no seu computador sem um servidor MCP.
 - [Cómo conectar Tiendanube a un agente de IA en Windows](https://fedeclavero.github.io/tiendanube-mcp/es/conectar/): Tu agente descarga y verifica la CLI. Vos elegís la tienda y autorizás el acceso. Si ya tenés una conexión, puede volver a usarla.
-- [Stock bajo en Tiendanube por variante y SKU | Cli-craft](https://fedeclavero.github.io/tiendanube-mcp/es/stock/): Pedile a tu agente un informe de faltantes por SKU. La CLI recorre las páginas del catálogo y distingue las variantes que tienen control de stock.
-- [Pedidos pagados sin despachar en Tiendanube | Cli-craft](https://fedeclavero.github.io/tiendanube-mcp/es/pedidos/): Separá las ventas cobradas de las que todavía necesitan preparación. El agente puede consultar pedidos y revisar cada envío sin mostrar datos personales.
+- [Stock bajo en Tiendanube por variante y SKU | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-mcp/es/stock/): Pedile a tu agente un informe de faltantes por SKU. La CLI recorre las páginas del catálogo y distingue las variantes que tienen control de stock.
+- [Pedidos pagados sin despachar en Tiendanube | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-mcp/es/pedidos/): Separá las ventas cobradas de las que todavía necesitan preparación. El agente puede consultar pedidos y revisar cada envío sin mostrar datos personales.
 - [Cómo revisar precios por variante en Tiendanube con IA](https://fedeclavero.github.io/tiendanube-mcp/es/precios/): Compará el precio anterior y el propuesto antes de actualizar la tienda. Definí qué variantes entran en el cálculo y cómo redondear los importes.
-- [248 herramientas de la API de Tiendanube para agentes | Cli-craft](https://fedeclavero.github.io/tiendanube-mcp/es/comandos/): Buscá por comando, método HTTP, recurso o permiso. Consultá las rutas de la Admin API de Tiendanube y Nuvemshop que conoce la CLI.
+- [248 herramientas de la API de Tiendanube para agentes | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-mcp/es/comandos/): Buscá por comando, método HTTP, recurso o permiso. Consultá las rutas de la Admin API de Tiendanube y Nuvemshop que conoce la CLI.

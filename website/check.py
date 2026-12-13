@@ -62,9 +62,13 @@ if len(sys.argv)>1:
     samples = json.loads(Path('website/dry-run-inputs.json').read_text())
     assert set(samples) == commands
     with TemporaryDirectory() as tmp:
+        catalog = json.loads(subprocess.check_output([cli, 'schema'], cwd=tmp, env={**os.environ,'TIENDANUBE_MCP_HOME':tmp}))
+        assert {entry['command'] for entry in catalog} == commands
         for command, values in samples.items():
-            result = subprocess.run([cli, 'call', command, '--stdin', '--dry-run'],
+            result = subprocess.run([cli, command, '--stdin', '--dry-run'], cwd=tmp,
                 input=json.dumps(values), capture_output=True, text=True, timeout=10,
                 env={**os.environ,'TIENDANUBE_MCP_HOME':tmp})
             assert result.returncode == 0 and json.loads(result.stdout)['dry_run'], command
+            plan = json.loads(result.stdout)
+            assert plan['backend'] == 'native' and plan['command'] == command, command
     print(f'{len(samples)} CLI dry runs passed')

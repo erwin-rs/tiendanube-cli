@@ -1,10 +1,10 @@
-# Working with Tiendanube and Cli-craft
+# Working with Tiendanube CLI
 
 ## Agent setup
 
 Follow [SKILL.md](SKILL.md) and [guides/AGENT_INSTALL.md](guides/AGENT_INSTALL.md). Handle downloads, checksums and commands on the user's behalf. Never ask for access tokens or secrets in chat. Reuse an authorized profile. Request only necessary permissions and explain any missing scope first. The CLI works directly. Preserve existing MCP profiles and register a client only when requested.
 
-For store work use `cli-craft-tiendanube tools -s QUERY --json`, `describe NAME` and `call NAME`. The original tool names below also work with `call`. Keep actual writes separate from schema checks with `--dry-run`.
+When upgrading from MCP or an older CLI, let the user know that 3.1.0 adds the standalone `tiendanube` command. Preserve valid credentials and client registrations. For store work use `tiendanube tools -s QUERY --json`, `tiendanube schema NAME` and typed commands such as `tiendanube products list --per-page 5`. The original tool names below also work with `call`. Keep actual writes separate from schema checks with `--dry-run`.
 
 ## 2. If this MCP is already connected and you must work on the user's store
 
@@ -31,7 +31,7 @@ Rules: i18n text fields are language objects (`{"es": "..."}`); price, SKU, weig
   - `cargo test --locked --all-targets`
   - `cargo package --locked --no-verify`
 - Layout:
-  - `src/main.rs`, `src/cli_exec.rs`, `src/cli_craft/` — portable Cli-craft interface and CLI entry point (`serve`, `onboard`, `configure`, `login`, `install`, `uninstall`, `clients`, `doctor`, `http-token`, `tools-doc`) and default stdio/HTTP dispatch.
+  - `src/tiendanube.rs`, `src/main.rs`, `src/lib.rs`, `src/direct.rs` — binary entry points, shared dispatch and direct CLI with typed flags from `src/data/flags.json`. `src/cli_exec.rs` and `src/cli_craft/` maintain the compatibility interface (`serve`, `onboard`, `configure`, `login`, `install`, `uninstall`, `clients`, `doctor`, `http-token`, `tools-doc`) and default stdio/HTTP dispatch.
   - `src/server.rs` — MCP server (`rmcp`), JSON Schema input validation + defaults, 248 tool dispatch, 4 Markdown resources.
   - `src/http.rs` — Streamable HTTP transport (loopback-only, `Host`/`Origin` validation, Bearer + `/mcp/{token}` + `/t/{token}/mcp`, token rotation, local files disabled).
   - `src/client.rs` — Tiendanube/Nuvemshop HTTPS client (dual auth headers, leaky-bucket rate-limit pacing, safe GET-only 429 retries, secret stripping, route validation).
