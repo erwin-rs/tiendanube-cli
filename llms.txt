@@ -10,29 +10,29 @@ Check `tiendanube version`. If only a legacy MCP installation or CLI older than 
 
 ## Start here
 
-- [Agent instructions (SKILL.md)](https://github.com/fedeclavero/tiendanube-mcp/raw/refs/heads/main/SKILL.md): installation, SHA-256 verification, private credential handling, and command discovery.
-- [Release assets and checksums](https://github.com/fedeclavero/tiendanube-mcp/releases/latest): standalone `tiendanube.exe` for Windows x64, Linux/macOS archives, and `SHA256SUMS.txt`.
-- [Machine-readable tool schemas](https://fedeclavero.github.io/tiendanube-mcp/catalog.json): all 248 commands, original tool names, JSON input schemas, and destructive annotations.
-- [API coverage](https://github.com/fedeclavero/tiendanube-mcp/blob/main/guides/COVERAGE.md): stable, previous, and unstable Admin API routes (default `2026-11`).
-- [Credentials guide](https://github.com/fedeclavero/tiendanube-mcp/blob/main/guides/GETTING_CREDENTIALS.md): custom app and partner OAuth flows without pasting tokens in chat.
-- [Recipes and examples](https://github.com/fedeclavero/tiendanube-mcp/blob/main/guides/RECIPES.md): ready-to-use prompts for inventory, orders, pricing, and bundles.
-- [Troubleshooting](https://github.com/fedeclavero/tiendanube-mcp/blob/main/guides/TROUBLESHOOTING.md): HTTP 401/403 diagnosis, permissions, and regional API domains.
+- [Agent instructions (SKILL.md)](https://github.com/fedeclavero/tiendanube-cli/raw/refs/heads/main/SKILL.md): installation, SHA-256 verification, private credential handling, and command discovery.
+- [Release assets and checksums](https://github.com/fedeclavero/tiendanube-cli/releases/latest): standalone `tiendanube.exe` for Windows x64, Linux/macOS archives, and `SHA256SUMS.txt`.
+- [Machine-readable tool schemas](https://fedeclavero.github.io/tiendanube-cli/catalog.json): all 248 commands, original tool names, JSON input schemas, and destructive annotations.
+- [API coverage](https://github.com/fedeclavero/tiendanube-cli/blob/main/guides/COVERAGE.md): stable, previous, and unstable Admin API routes (default `2026-11`).
+- [Credentials guide](https://github.com/fedeclavero/tiendanube-cli/blob/main/guides/GETTING_CREDENTIALS.md): custom app and partner OAuth flows without pasting tokens in chat.
+- [Recipes and examples](https://github.com/fedeclavero/tiendanube-cli/blob/main/guides/RECIPES.md): ready-to-use prompts for inventory, orders, pricing, and bundles.
+- [Troubleshooting](https://github.com/fedeclavero/tiendanube-cli/blob/main/guides/TROUBLESHOOTING.md): HTTP 401/403 diagnosis, permissions, and regional API domains.
 
 ## Guides
 
-- [CLI de Tiendanube | Stock y pedidos con tu agente de IA](https://fedeclavero.github.io/tiendanube-mcp/es/): Pedile a tu agente de IA que revise el stock de Tiendanube o encuentre pedidos pendientes. La CLI se ejecuta en tu equipo sin un servidor MCP.
-- [Tiendanube CLI for AI agents | Inventory and orders](https://fedeclavero.github.io/tiendanube-mcp/): Ask your AI agent which items need restocking or which paid orders still need shipping. The CLI runs on your computer without an MCP server.
-- [CLI para Nuvemshop | Estoque e pedidos com seu agente de IA](https://fedeclavero.github.io/tiendanube-mcp/pt-br/): Peça ao seu agente de IA para conferir o estoque da Nuvemshop e localizar pedidos pagos que ainda não saíram. A CLI funciona no seu computador sem um servidor MCP.
-- [Cómo conectar Tiendanube a un agente de IA en Windows](https://fedeclavero.github.io/tiendanube-mcp/es/conectar/): Tu agente descarga y verifica la CLI. Vos elegís la tienda y autorizás el acceso. Si ya tenés una conexión, puede volver a usarla.
-- [Stock bajo en Tiendanube por variante y SKU | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-mcp/es/stock/): Pedile a tu agente un informe de faltantes por SKU. La CLI recorre las páginas del catálogo y distingue las variantes que tienen control de stock.
-- [Pedidos pagados sin despachar en Tiendanube | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-mcp/es/pedidos/): Separá las ventas cobradas de las que todavía necesitan preparación. El agente puede consultar pedidos y revisar cada envío sin mostrar datos personales.
-- [Cómo revisar precios por variante en Tiendanube con IA](https://fedeclavero.github.io/tiendanube-mcp/es/precios/): Compará el precio anterior y el propuesto antes de actualizar la tienda. Definí qué variantes entran en el cálculo y cómo redondear los importes.
-- [248 herramientas de la API de Tiendanube para agentes | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-mcp/es/comandos/): Buscá por comando, método HTTP, recurso o permiso. Consultá las rutas de la Admin API de Tiendanube y Nuvemshop que conoce la CLI.
+- [CLI de Tiendanube | Stock y pedidos con tu agente de IA](https://fedeclavero.github.io/tiendanube-cli/es/): Pedile a tu agente de IA que revise el stock de Tiendanube o encuentre pedidos pendientes. La CLI se ejecuta en tu equipo sin un servidor MCP.
+- [Tiendanube CLI for AI agents | Inventory and orders](https://fedeclavero.github.io/tiendanube-cli/): Ask your AI agent which items need restocking or which paid orders still need shipping. The CLI runs on your computer without an MCP server.
+- [CLI para Nuvemshop | Estoque e pedidos com seu agente de IA](https://fedeclavero.github.io/tiendanube-cli/pt-br/): Peça ao seu agente de IA para conferir o estoque da Nuvemshop e localizar pedidos pagos que ainda não saíram. A CLI funciona no seu computador sem um servidor MCP.
+- [Cómo conectar Tiendanube a un agente de IA en Windows](https://fedeclavero.github.io/tiendanube-cli/es/conectar/): Tu agente descarga y verifica la CLI. Vos elegís la tienda y autorizás el acceso. Si ya tenés una conexión, puede volver a usarla.
+- [Stock bajo en Tiendanube por variante y SKU | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-cli/es/stock/): Pedile a tu agente un informe de faltantes por SKU. La CLI recorre las páginas del catálogo y distingue las variantes que tienen control de stock.
+- [Pedidos pagados sin despachar en Tiendanube | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-cli/es/pedidos/): Separá las ventas cobradas de las que todavía necesitan preparación. El agente puede consultar pedidos y revisar cada envío sin mostrar datos personales.
+- [Cómo revisar precios por variante en Tiendanube con IA](https://fedeclavero.github.io/tiendanube-cli/es/precios/): Compará el precio anterior y el propuesto antes de actualizar la tienda. Definí qué variantes entran en el cálculo y cómo redondear los importes.
+- [248 herramientas de la API de Tiendanube para agentes | Tiendanube CLI](https://fedeclavero.github.io/tiendanube-cli/es/comandos/): Buscá por comando, método HTTP, recurso o permiso. Consultá las rutas de la Admin API de Tiendanube y Nuvemshop que conoce la CLI.
 
 ## Optional
 
-- [Source repository](https://github.com/fedeclavero/tiendanube-mcp): Rust source code, tests, CI workflows, and changelog.
+- [Source repository](https://github.com/fedeclavero/tiendanube-cli): Rust source code, tests, CI workflows, and changelog.
 - [Author](https://github.com/fedeclavero): Federico Clavero (`fedeclavero`).
-- [License](https://github.com/fedeclavero/tiendanube-mcp/blob/main/LICENSE): MIT License (independent project; Tiendanube and Nuvemshop are trademarks of their respective owners).
-- [XML Sitemap](https://fedeclavero.github.io/tiendanube-mcp/sitemap.xml): complete index of public documentation URLs (last updated 2026-12-17).
-- [Robots policy](https://fedeclavero.github.io/tiendanube-mcp/robots.txt): crawler access policy allowing search and AI retrieval bots.
+- [License](https://github.com/fedeclavero/tiendanube-cli/blob/main/LICENSE): MIT License (independent project; Tiendanube and Nuvemshop are trademarks of their respective owners).
+- [XML Sitemap](https://fedeclavero.github.io/tiendanube-cli/sitemap.xml): complete index of public documentation URLs (last updated 2026-12-17).
+- [Robots policy](https://fedeclavero.github.io/tiendanube-cli/robots.txt): crawler access policy allowing search and AI retrieval bots.

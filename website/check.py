@@ -11,7 +11,7 @@ from xml.etree.ElementTree import parse
 import os
 
 root = Path('docs')
-base = 'https://fedeclavero.github.io/tiendanube-mcp/'
+base = 'https://fedeclavero.github.io/tiendanube-cli/'
 pages = {base + path.parent.relative_to(root).as_posix().replace('.', '') + ('/' if path.parent != root else ''): path for path in root.rglob('index.html')}
 assert set(pages) == {e.text for e in parse(root/'sitemap.xml').findall('.//{*}loc')}
 titles, descriptions = set(), set()

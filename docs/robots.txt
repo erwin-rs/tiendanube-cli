@@ -43,4 +43,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://fedeclavero.github.io/tiendanube-mcp/sitemap.xml
+Sitemap: https://fedeclavero.github.io/tiendanube-cli/sitemap.xml

@@ -29,4 +29,4 @@ Shows where credentials come from (never prints secrets), verifies store connect
 
 ## Still stuck?
 
-Open an [issue](https://github.com/fedeclavero/tiendanube-mcp/issues) with the exact error text, your OS, `tiendanube-mcp --version`, and the output of `tiendanube-mcp doctor --offline --json`. **Never paste tokens or secrets.**
+Open an [issue](https://github.com/fedeclavero/tiendanube-cli/issues) with the exact error text, your OS, `tiendanube-mcp --version`, and the output of `tiendanube-mcp doctor --offline --json`. **Never paste tokens or secrets.**

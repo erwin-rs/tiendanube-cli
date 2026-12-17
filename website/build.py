@@ -5,8 +5,8 @@ import json
 import re
 from collections import defaultdict
 
-base='https://fedeclavero.github.io/tiendanube-mcp/'
-repo='https://github.com/fedeclavero/tiendanube-mcp'
+base='https://fedeclavero.github.io/tiendanube-cli/'
+repo='https://github.com/fedeclavero/tiendanube-cli'
 release=repo+'/releases/latest'
 guide=repo+'/blob/main/SKILL.md'
 ver=next(line.split('"')[1] for line in Path('Cargo.toml').read_text().splitlines() if line.startswith('version ='))

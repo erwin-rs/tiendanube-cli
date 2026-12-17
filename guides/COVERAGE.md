@@ -30,4 +30,4 @@ De las 239 operaciones REST, 151 usan la configuración general, 48 especifican 
 - La prueba de Windows consulta el catálogo y simula una lectura con el PATH reducido a componentes del sistema. También prueba el adaptador opcional con credenciales ficticias.
 - Para una ruta aún sin alias, `tiendanube api-request` acepta rutas relativas de la tienda y cuerpos JSON. No ejecuta el SDK del checkout, Storefront API, callbacks de proveedores ni navegaciones en el panel. Las URL privadas de archivos requieren tratamiento separado.
 
-Consultá el [buscador de comandos](https://fedeclavero.github.io/tiendanube-mcp/es/comandos/), la [referencia completa](TOOLS.md) y los [esquemas JSON](../docs/catalog.json). Los nombres indican lo que la CLI puede preparar. No implican acceso a todas las funciones en una tienda concreta.
+Consultá el [buscador de comandos](https://fedeclavero.github.io/tiendanube-cli/es/comandos/), la [referencia completa](TOOLS.md) y los [esquemas JSON](../docs/catalog.json). Los nombres indican lo que la CLI puede preparar. No implican acceso a todas las funciones en una tienda concreta.

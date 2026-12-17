@@ -11,7 +11,6 @@ labels: bug
 **What you expected / Qué esperabas** (link to the official API reference if relevant)
 
 **Environment / Entorno**
-- MCP client (Claude Code, Codex, OpenCode, …):
+- CLI or MCP client (Claude Code, Codex, OpenCode, …):
 - OS:
-- Node version (`node -v`):
-- Output of `npx -y github:fedeclavero/tiendanube-mcp --check` (no token):
+- Output of `tiendanube version` / Salida de `tiendanube version`:

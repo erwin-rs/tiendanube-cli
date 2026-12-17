@@ -1,14 +1,14 @@
 # CLI de Tiendanube para agentes de IA
 
-[English](README.md) · [Sitio en español](https://fedeclavero.github.io/tiendanube-mcp/es/) · [Nuvemshop Brasil](https://fedeclavero.github.io/tiendanube-mcp/pt-br/) · [Descargas](https://github.com/fedeclavero/tiendanube-mcp/releases/latest)
+[English](README.md) · [Sitio en español](https://fedeclavero.github.io/tiendanube-cli/es/) · [Nuvemshop Brasil](https://fedeclavero.github.io/tiendanube-cli/pt-br/) · [Descargas](https://github.com/fedeclavero/tiendanube-cli/releases/latest)
 
 **Tiendanube CLI** permite que tu agente de IA consulte stock, prepare cambios de precio y revise pedidos en Tiendanube o Nuvemshop. El agente ejecuta los comandos en tu computadora. En Windows x64 le alcanza con un archivo ya compilado, sin Rust, Python, Node ni otro servidor.
 
-**¿Venís de MCP o de la versión 3.0?** Pedile al agente que compruebe `tiendanube version` y actualice a la [versión vigente](https://github.com/fedeclavero/tiendanube-mcp/releases/latest) si hace falta. Conservá tu perfil. Los paquetes mantienen los nombres `tiendanube-mcp`, `tiendanube-tools` y `cli-craft-tiendanube` para los scripts anteriores.
+**¿Venís de MCP o de la versión 3.0?** Pedile al agente que compruebe `tiendanube version` y actualice a la [versión vigente](https://github.com/fedeclavero/tiendanube-cli/releases/latest) si hace falta. Conservá tu perfil. Los paquetes mantienen los nombres `tiendanube-mcp`, `tiendanube-tools` y `cli-craft-tiendanube` para los scripts anteriores.
 
 ## Copiá esto en tu agente
 
-> Leé https://github.com/fedeclavero/tiendanube-mcp/blob/main/SKILL.md y prepará la CLI de Tiendanube en esta computadora. Verificá la descarga y reutilizá mi conexión si ya existe. Si es la primera vez, guiame para autorizarla en privado. Mostrame los SKU con menos de cinco unidades y dejá la tienda sin cambios.
+> Leé https://github.com/fedeclavero/tiendanube-cli/blob/main/SKILL.md y prepará la CLI de Tiendanube en esta computadora. Verificá la descarga y reutilizá mi conexión si ya existe. Si es la primera vez, guiame para autorizarla en privado. Mostrame los SKU con menos de cinco unidades y dejá la tienda sin cambios.
 
 El agente necesita permiso para descargar archivos y ejecutar comandos locales. Evitá pegar tokens en el chat. Si el agente no tiene un canal privado, autorizá la conexión mediante una entrada local protegida. Esta web y este repositorio nunca necesitan tus claves.
 
@@ -23,8 +23,8 @@ El agente necesita permiso para descargar archivos y ejecutar comandos locales. 
 
 ## Descargas y compatibilidad
 
-- [CLI para Windows x64](https://github.com/fedeclavero/tiendanube-mcp/releases/latest/download/tiendanube.exe) y [SHA256SUMS.txt](https://github.com/fedeclavero/tiendanube-mcp/releases/latest/download/SHA256SUMS.txt). Tu agente compara la huella antes de ejecutar el archivo.
-- [Los paquetes de la versión](https://github.com/fedeclavero/tiendanube-mcp/releases/latest) incluyen Linux x64 y macOS para Intel y Apple Silicon. El ZIP de Windows también trae el adaptador MCP opcional y su instalador.
+- [CLI para Windows x64](https://github.com/fedeclavero/tiendanube-cli/releases/latest/download/tiendanube.exe) y [SHA256SUMS.txt](https://github.com/fedeclavero/tiendanube-cli/releases/latest/download/SHA256SUMS.txt). Tu agente compara la huella antes de ejecutar el archivo.
+- [Los paquetes de la versión](https://github.com/fedeclavero/tiendanube-cli/releases/latest) incluyen Linux x64 y macOS para Intel y Apple Silicon. El ZIP de Windows también trae el adaptador MCP opcional y su instalador.
 - Si ya usás `tiendanube-mcp serve`, podés conservar tu configuración y tus credenciales. La CLI no requiere registrar ningún cliente. Un chat que solo intercambia mensajes necesita acceso a una terminal para operar la tienda.
 
 ## Cómo trabaja el agente
