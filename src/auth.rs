@@ -536,6 +536,7 @@ mod tests {
         let valid = format!("{base}/callback?code=valid&state={}", attempt.state);
         let server = CallbackServer { listener, attempt };
         let task = tokio::spawn(server.receive(Duration::from_secs(5)));
+        crate::client::ensure_tls_provider();
         let client = reqwest::Client::builder().no_proxy().build()?;
         for query in ["?code=missing-state", "?code=wrong-state&state=bad"] {
             assert_eq!(
@@ -582,6 +583,7 @@ mod tests {
             )
             .await
         });
+        crate::client::ensure_tls_provider();
         let client = reqwest::Client::builder().no_proxy().build()?;
         let token = attempt
             .exchange_with(

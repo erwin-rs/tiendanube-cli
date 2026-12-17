@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-//! Derived from Cli-craft 0.2 (Apache-2.0, see LICENSE-Cli-craft).
+//! Derived from Cli-craft 0.3 (Apache-2.0, see LICENSE-Cli-craft).
 //! The reviewed flag map is generated at development time. Dispatch shares
 //! the native implementation with MCP and never starts a transport.
 use crate::server::Server;
@@ -8,14 +8,68 @@ use std::process::ExitCode;
 use std::{collections::BTreeMap, env, io::Read};
 
 const NAME: &str = "tiendanube";
-type Error = (i32, String);
-type Result<T> = std::result::Result<T, Error>;
-fn invalid(s: &str) -> Error {
-    (3, s.into())
+
+#[derive(Debug)]
+struct CliError {
+    exit: u8,
+    code: String,
+    category: &'static str,
+    message: String,
+    hint: String,
+    next_actions: Vec<String>,
+    details: Option<Value>,
 }
-fn failure(s: &str) -> Error {
-    (1, s.into())
+
+impl CliError {
+    fn new(exit: u8, code: &str, category: &'static str, message: &str) -> Self {
+        Self {
+            exit,
+            code: code.to_owned(),
+            category,
+            message: message.to_owned(),
+            hint: format!("Run '{NAME} schema' or '{NAME} --help' to inspect valid usage."),
+            next_actions: vec![format!("{NAME} schema")],
+            details: None,
+        }
+    }
+
+    fn with_hint(mut self, hint: &str) -> Box<Self> {
+        self.hint = hint.to_owned();
+        Box::new(self)
+    }
 }
+
+type Result<T> = std::result::Result<T, Box<CliError>>;
+
+fn usage(code: &str, msg: &str) -> Box<CliError> {
+    Box::new(CliError::new(2, code, "usage", msg))
+}
+fn invalid(s: &str) -> Box<CliError> {
+    Box::new(CliError::new(3, "INVALID_INPUT", "validation", s))
+}
+fn invalid_code(code: &str, msg: &str) -> Box<CliError> {
+    Box::new(CliError::new(3, code, "validation", msg))
+}
+fn not_found_err(code: &str, msg: &str) -> Box<CliError> {
+    Box::new(CliError::new(6, code, "not_found", msg))
+}
+fn failure(s: &str) -> Box<CliError> {
+    Box::new(CliError::new(1, "OPERATIONAL_ERROR", "operational", s))
+}
+fn classify_runtime_error(err: &anyhow::Error) -> Box<CliError> {
+    if let Some(api) = err.downcast_ref::<crate::client::ApiError>() {
+        return Box::new(match api.status {
+            401 | 403 => CliError::new(4, "AUTH_ERROR", "auth", &api.to_string()),
+            404 => CliError::new(6, "RESOURCE_NOT_FOUND", "not_found", &api.to_string()),
+            429 | 500..=599 => {
+                CliError::new(5, "TRANSIENT_API_ERROR", "transient", &api.to_string())
+            }
+            _ => CliError::new(1, "API_ERROR", "operational", &api.to_string()),
+        });
+    }
+    failure(&err.to_string())
+}
+
 fn string(v: &Value) -> &str {
     v.as_str().unwrap_or_default()
 }
@@ -40,9 +94,15 @@ fn catalog() -> Result<Vec<Value>> {
             let id = string(&tool["name"]);
             let mut schema = tool["inputSchema"].clone();
             schema["additionalProperties"] = json!(false);
-            json!({"command":crate::cli_exec::slugify(id),"id":id,"summary":tool["title"],
-            "input_schema":schema, "flags":flags[id].take(),
-            "destructive":tool["annotations"]["destructiveHint"]==true})
+            json!({
+                "command": crate::cli_exec::slugify(id),
+                "id": id,
+                "summary": tool["title"],
+                "input_schema": schema,
+                "flags": flags[id].take(),
+                "destructive": tool["annotations"]["destructiveHint"] == true,
+                "annotations": tool["annotations"].clone(),
+            })
         })
         .collect())
 }
@@ -77,13 +137,26 @@ fn redact(v: &mut Value) {
     }
 }
 
+#[derive(Default, Clone, Copy, PartialEq, Eq)]
+enum OutputFormat {
+    #[default]
+    Json,
+    Ndjson,
+}
+
 #[derive(Default)]
 struct Options {
     flags: BTreeMap<String, String>,
     dry: bool,
     yes: bool,
     help: bool,
+    version: bool,
     describe: bool,
+    verbose: bool,
+    quiet: bool,
+    full: bool,
+    format: OutputFormat,
+    raw_format: Option<String>,
     fields: Option<String>,
     bytes: Option<usize>,
     page: Option<usize>,
@@ -105,9 +178,9 @@ fn parse(args: Vec<String>) -> Result<(String, Options)> {
                 .map(String::from)
                 .or_else(|| iter.next().filter(|v| !v.starts_with("--")))
                 .ok_or_else(|| {
-                    (
-                        2,
-                        format!("missing value for {key} (use = for values starting with --)"),
+                    usage(
+                        "MISSING_VALUE",
+                        &format!("missing value for {key} (use = for values starting with --)"),
                     )
                 })
         };
@@ -122,49 +195,112 @@ fn parse(args: Vec<String>) -> Result<(String, Options)> {
                     | "--no-input"
                     | "--help"
                     | "--version"
+                    | "--verbose"
+                    | "--quiet"
+                    | "--full"
             )
         {
-            return Err((2, format!("unexpected value for {key}")));
+            return Err(usage(
+                "UNEXPECTED_VALUE",
+                &format!("unexpected value for {key}"),
+            ));
         }
         match key {
             "--" => return Err(invalid("unexpected trailing arguments")),
-            "--json" | "--no-input" => {}
+            "--json" => opts.format = OutputFormat::Json,
+            "--no-input" => {}
+            "--format" => {
+                if opts.raw_format.replace(value()?).is_some() {
+                    return Err(invalid_code("DUPLICATE_OPTION", "duplicate option"));
+                }
+            }
             "--dry-run" => opts.dry = true,
             "--yes" => opts.yes = true,
             "--help" | "-h" => opts.help = true,
+            "--version" | "-V" => opts.version = true,
             "--describe" => opts.describe = true,
-            "--version" | "-V" => cmd.push("version".into()),
+            "--verbose" | "-v" => opts.verbose = true,
+            "--quiet" | "-q" => opts.quiet = true,
+            "--full" => opts.full = true,
             "--fields" => opts.fields = Some(value()?),
             "--max-bytes" => {
                 opts.bytes = Some(
                     value()?
                         .parse()
-                        .map_err(|_| invalid("invalid byte limit"))?,
+                        .map_err(|_| invalid_code("INVALID_MAX_BYTES", "invalid byte limit"))?,
                 )
             }
             "--page-size" => {
-                opts.page = Some(value()?.parse().map_err(|_| invalid("invalid page size"))?)
+                opts.page = Some(
+                    value()?
+                        .parse()
+                        .map_err(|_| invalid_code("INVALID_PAGE_SIZE", "invalid page size"))?,
+                )
             }
-            "--offset" => opts.offset = value()?.parse().map_err(|_| invalid("invalid offset"))?,
+            "--offset" => {
+                opts.offset = value()?
+                    .parse()
+                    .map_err(|_| invalid_code("INVALID_OFFSET", "invalid offset"))?
+            }
             "--params" => opts.params = Some(value()?),
             "--stdin" => opts.stdin = true,
             _ if key.starts_with("--") => {
                 if opts.flags.insert(key[2..].to_string(), value()?).is_some() {
-                    return Err(invalid("duplicate option"));
+                    return Err(invalid_code("DUPLICATE_OPTION", "duplicate option"));
                 }
             }
-            _ if key.starts_with('-') => return Err((2, "unknown option".into())),
+            _ if key.starts_with('-') => {
+                return Err(usage("UNKNOWN_OPTION", &format!("unknown option {key}")));
+            }
             _ => cmd.push(arg),
         }
     }
     Ok((cmd.join(" "), opts))
 }
 
+fn resolve_format(opts: &mut Options, op: Option<&Value>) -> Result<()> {
+    let Some(raw) = opts.raw_format.take() else {
+        return Ok(());
+    };
+    let lower = raw.to_ascii_lowercase();
+    let op_has_format = op.is_some_and(|o| o["flags"].get("format").is_some());
+    if op_has_format && !matches!(lower.as_str(), "json" | "ndjson") {
+        if opts.flags.insert("format".to_owned(), raw).is_some() {
+            return Err(invalid_code("DUPLICATE_OPTION", "duplicate option"));
+        }
+        return Ok(());
+    }
+    opts.format = match lower.as_str() {
+        "json" => OutputFormat::Json,
+        "ndjson" => OutputFormat::Ndjson,
+        _ => {
+            return Err(invalid_code(
+                "UNSUPPORTED_FORMAT",
+                &format!("unsupported --format '{raw}' (expected json or ndjson)"),
+            ));
+        }
+    };
+    Ok(())
+}
+
+fn reject_extra_flags(flags: &BTreeMap<String, String>) -> Result<()> {
+    if let Some(first) = flags.keys().next() {
+        return Err(usage(
+            "UNKNOWN_OPTION",
+            &format!("unknown option --{first}"),
+        ));
+    }
+    Ok(())
+}
+
 fn input(op: &Value, opts: &Options) -> Result<Value> {
     if (opts.stdin as usize + opts.params.is_some() as usize + (!opts.flags.is_empty()) as usize)
         > 1
     {
-        return Err(invalid("choose flags, --params or --stdin"));
+        return Err(invalid_code(
+            "INPUT_CONFLICT",
+            "choose flags, --params or --stdin",
+        ));
     }
     let mut params = if opts.stdin {
         let mut data = Vec::new();
@@ -188,7 +324,7 @@ fn input(op: &Value, opts: &Options) -> Result<Value> {
         let key = op["flags"]
             .get(flag)
             .and_then(Value::as_str)
-            .ok_or_else(|| (2, format!("unknown option --{flag}")))?;
+            .ok_or_else(|| usage("UNKNOWN_OPTION", &format!("unknown option --{flag}")))?;
         let ty = &op["input_schema"]["properties"][key]["type"];
         params[key] =
             if ty == "string" || ty.as_array().is_some_and(|a| a.contains(&json!("string"))) {
@@ -202,38 +338,148 @@ fn input(op: &Value, opts: &Options) -> Result<Value> {
     let validator = jsonschema::validator_for(&op["input_schema"])
         .map_err(|_| failure("invalid embedded parameter schema"))?;
     if let Err(e) = validator.validate(&params) {
-        return Err(invalid(&format!(
-            "invalid input at '{}' ({}) — run {NAME} schema {}",
-            e.instance_path(),
-            e.schema_path(),
+        return Err(CliError::new(
+            3,
+            "INVALID_INPUT",
+            "validation",
+            &format!(
+                "invalid input at '{}' ({}) — run {NAME} schema {}",
+                e.instance_path(),
+                e.schema_path(),
+                string(&op["command"])
+            ),
+        )
+        .with_hint(&format!(
+            "Inspect the command contract with '{NAME} schema {}'.",
             string(&op["command"])
         )));
     }
     Ok(params)
 }
-async fn execute(cmd: &str, opts: &Options) -> Result<Option<Value>> {
-    let schema = cmd == "schema" || cmd.starts_with("schema ") || opts.describe;
+
+fn descriptor(op: &Value) -> Value {
+    let cmd = string(&op["command"]);
+    let destructive = op["destructive"] == true;
+    let read_only = op["annotations"]["readOnlyHint"].as_bool().unwrap_or(false);
+    let idempotent = op["annotations"]["idempotentHint"]
+        .as_bool()
+        .unwrap_or(read_only);
+    let open_world = op["annotations"]["openWorldHint"].as_bool().unwrap_or(true);
+    let example = if op["input_schema"]["required"]
+        .as_array()
+        .is_some_and(|r| !r.is_empty())
+    {
+        format!("{NAME} {cmd} --params '{{...}}' --dry-run --json")
+    } else {
+        format!("{NAME} {cmd} --dry-run --json")
+    };
+    json!({
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "command": op["command"],
+        "id": op["id"],
+        "summary": op["summary"],
+        "annotations": {
+            "read_only": read_only,
+            "destructive": destructive,
+            "idempotent": idempotent,
+            "open_world": open_world,
+            "requires_confirmation": destructive,
+        },
+        "input_schema": op["input_schema"],
+        "output_schema": {
+            "type": ["object", "array", "string", "number", "boolean", "null"],
+            "description": "JSON result returned by the Tiendanube/Nuvemshop native backend with secret keys redacted."
+        },
+        "exit_codes": {
+            "0": "Success",
+            "1": "Operational or backend error",
+            "2": "Usage error (unknown option, missing value, unknown command)",
+            "3": "Validation error (schema mismatch, invalid field mask, missing --yes)",
+            "4": "Authentication or permission error",
+            "5": "Transient transport or rate-limit error (retryable)",
+            "6": "Command or resource not found"
+        },
+        "input_examples": [example],
+        "next_actions": [
+            format!("{NAME} schema"),
+            format!("{NAME} {cmd} --help")
+        ],
+        "flags": op["flags"],
+        "destructive": destructive,
+    })
+}
+
+async fn execute(cmd: &str, opts: &mut Options) -> Result<Option<Value>> {
+    let is_schema_cmd = cmd == "schema" || cmd.starts_with("schema ");
+    let schema = is_schema_cmd || opts.describe;
     let path = cmd
         .strip_prefix("schema ")
         .unwrap_or(if cmd == "schema" { "" } else { cmd });
     let alias = path.replace([' ', '_'], "-");
     let path = alias.strip_prefix("tiendanube-").unwrap_or(&alias);
-    if path == "version" {
-        return Ok(Some(
-            json!({"name":NAME,"version":env!("CARGO_PKG_VERSION"),"schema_version":"1"}),
-        ));
+
+    if opts.version || path == "version" {
+        resolve_format(opts, None)?;
+        reject_extra_flags(&opts.flags)?;
+        return Ok(Some(json!({
+            "name": NAME,
+            "version": env!("CARGO_PKG_VERSION"),
+            "schema_version": "1",
+            "standard": "agent-first-cli-2026"
+        })));
     }
+
     let ops = catalog()?;
-    if schema && path.is_empty() {
-        let items:Vec<_>=ops.iter().map(|op|json!({"command":op["command"],"summary":op["summary"],"destructive":op["destructive"]})).collect();
+
+    if is_schema_cmd && path.is_empty() && !opts.help {
+        resolve_format(opts, None)?;
+        let mut search: Option<String> = None;
+        for (k, v) in &opts.flags {
+            match k.as_str() {
+                "limit" => {
+                    opts.page = Some(
+                        v.parse()
+                            .map_err(|_| invalid_code("INVALID_LIMIT", "invalid --limit"))?,
+                    );
+                }
+                "search" => {
+                    search = Some(v.to_ascii_lowercase());
+                }
+                _ => {
+                    return Err(usage("UNKNOWN_OPTION", &format!("unknown option --{k}")));
+                }
+            }
+        }
+        let items: Vec<_> = ops
+            .iter()
+            .filter(|op| match &search {
+                None => true,
+                Some(q) => {
+                    string(&op["command"]).to_ascii_lowercase().contains(q)
+                        || string(&op["summary"]).to_ascii_lowercase().contains(q)
+                }
+            })
+            .map(|op| {
+                json!({
+                    "command": op["command"],
+                    "summary": op["summary"],
+                    "destructive": op["destructive"] == true
+                })
+            })
+            .collect();
         return Ok(Some(json!(items)));
     }
+
     if path.is_empty() || opts.help {
+        if !opts.help {
+            resolve_format(opts, None)?;
+            reject_extra_flags(&opts.flags)?;
+        }
         let prefix = format!("{path}-");
         let mut found = false;
         if path.is_empty() {
             println!(
-                "Tiendanube / Nuvemshop\n  tiendanube products list --per-page 5 --dry-run\n  tiendanube schema [COMMAND]\n  tiendanube tools -s stock --json\n  tiendanube login | configure | doctor --offline --json\n  tiendanube serve             Optional MCP transport\n  tiendanube help              Administration and compatibility\n"
+                "Tiendanube / Nuvemshop\n  tiendanube products list --per-page 5 --dry-run\n  tiendanube schema [COMMAND] [--search Q --limit N --fields a,b]\n  tiendanube tools -s stock --json\n  tiendanube login | configure | doctor --offline --json\n  tiendanube serve             Optional MCP transport\n  tiendanube help              Administration and compatibility\n"
             );
         }
         for op in &ops {
@@ -270,23 +516,47 @@ async fn execute(cmd: &str, opts: &Options) -> Result<Option<Value>> {
             }
         }
         if !found {
-            return Err((2, format!("unknown command, run {NAME} schema")));
+            return Err(usage(
+                "UNKNOWN_COMMAND",
+                &format!("unknown command '{path}', run {NAME} schema"),
+            ));
         }
         println!(
-            "Options: --json --describe --params JSON --stdin --dry-run --yes --fields a,b --page-size N --offset N --max-bytes N"
+            "Options: --json --format json|ndjson --describe --params JSON --stdin --dry-run --yes --fields a,b --page-size N --offset N --max-bytes N --full --verbose --quiet"
         );
+        println!("Exit codes: 0=ok 1=error 2=usage 3=validation 4=auth 5=transient 6=not-found");
         return Ok(None);
     }
-    let op = ops
-        .iter()
-        .find(|o| o["command"] == path)
-        .ok_or_else(|| (2, format!("unknown command, run {NAME} schema")))?;
+
+    let op = ops.iter().find(|o| o["command"] == path).ok_or_else(|| {
+        if schema {
+            not_found_err(
+                "COMMAND_NOT_FOUND",
+                &format!("unknown command '{path}', run {NAME} schema"),
+            )
+        } else {
+            usage(
+                "UNKNOWN_COMMAND",
+                &format!("unknown command '{path}', run {NAME} schema"),
+            )
+        }
+    })?;
+
     if schema {
-        return Ok(Some(op.clone()));
+        resolve_format(opts, None)?;
+        if is_schema_cmd {
+            reject_extra_flags(&opts.flags)?;
+        }
+        return Ok(Some(descriptor(op)));
     }
+
+    resolve_format(opts, Some(op))?;
     let params = input(op, opts)?;
     if op["destructive"] == true && !opts.dry && !opts.yes {
-        return Err(invalid("destructive command requires --yes"));
+        return Err(invalid_code(
+            "CONFIRMATION_REQUIRED",
+            "destructive command requires --yes",
+        ));
     }
     let server = Server::new(true).map_err(|_| failure("cannot initialize native backend"))?;
     let id = string(&op["id"]);
@@ -298,12 +568,27 @@ async fn execute(cmd: &str, opts: &Options) -> Result<Option<Value>> {
         plan["command"] = json!(path);
         plan["backend"] = json!("native");
         plan["destructive"] = op["destructive"].clone();
+        let mut action = json!({
+            "op": "native",
+            "command": path,
+        });
+        if let Some(method) = plan.get("method").filter(|v| !v.is_null()) {
+            action["method"] = method.clone();
+        }
+        if let Some(tpl) = plan.get("path_template").filter(|v| !v.is_null()) {
+            action["path"] = tpl.clone();
+        }
+        plan["planned_actions"] = json!([action]);
+        redact(&mut plan);
         return Ok(Some(plan));
+    }
+    if opts.verbose && !opts.quiet {
+        eprintln!("[{NAME}] executing '{path}'");
     }
     let result = server
         .invoke_tool(id, Some(args))
         .await
-        .map_err(|e| failure(&e.to_string()))?;
+        .map_err(|e| classify_runtime_error(&e))?;
     if result.is_error == Some(true) {
         return Err(failure(
             "operation failed. Check the command schema and permissions.",
@@ -315,6 +600,38 @@ async fn execute(cmd: &str, opts: &Options) -> Result<Option<Value>> {
     redact(&mut value);
     Ok(Some(value))
 }
+
+fn format_truncated_array(items: &[Value], max_bytes: usize, full_bytes: usize) -> String {
+    let total = items.len();
+    let hint = "Narrow --fields, reduce --page-size, or raise --max-bytes.";
+    let mut kept = Vec::new();
+    for item in items {
+        kept.push(item.clone());
+        let candidate = json!({
+            "items": kept,
+            "shown_items": kept.len(),
+            "total": total,
+            "truncated": true,
+            "size_hint": { "max_bytes": max_bytes, "full_bytes": full_bytes },
+            "recovery_hint": hint
+        })
+        .to_string();
+        if candidate.len() > max_bytes {
+            kept.pop();
+            break;
+        }
+    }
+    json!({
+        "items": kept,
+        "shown_items": kept.len(),
+        "total": total,
+        "truncated": true,
+        "size_hint": { "max_bytes": max_bytes, "full_bytes": full_bytes },
+        "recovery_hint": hint
+    })
+    .to_string()
+}
+
 fn output(mut v: Value, opts: &Options) -> Result<String> {
     if let Some(a) = v.as_array_mut() {
         let size = opts.page.unwrap_or(a.len());
@@ -327,45 +644,144 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
     if !opts.dry
         && let Some(fields) = &opts.fields
     {
-        let project = |item: &mut Value| -> Result<()> {
-            let obj = item
-                .as_object_mut()
-                .ok_or_else(|| invalid("field selection needs an object"))?;
-            if fields.split(',').any(|f| !obj.contains_key(f)) {
-                return Err(invalid("unknown field"));
-            }
-            obj.retain(|k, _| fields.split(',').any(|f| f == k));
-            Ok(())
-        };
+        let wanted: Vec<&str> = fields
+            .split(',')
+            .map(str::trim)
+            .filter(|f| !f.is_empty())
+            .collect();
+        if wanted.is_empty() {
+            return Err(invalid_code(
+                "INVALID_FIELD_MASK",
+                "empty --fields selector",
+            ));
+        }
         if let Some(a) = v.as_array_mut() {
-            for x in a {
-                project(x)?
+            if !a.is_empty() {
+                for item in a.iter() {
+                    if !item.is_object() {
+                        return Err(invalid_code(
+                            "INVALID_FIELD_MASK",
+                            "field selection needs an object",
+                        ));
+                    }
+                }
+                for f in &wanted {
+                    if !a
+                        .iter()
+                        .any(|item| item.as_object().is_some_and(|m| m.contains_key(*f)))
+                    {
+                        return Err(invalid_code(
+                            "INVALID_FIELD_MASK",
+                            &format!("unknown field '{f}'"),
+                        ));
+                    }
+                }
+                for item in a.iter_mut() {
+                    if let Some(obj) = item.as_object_mut() {
+                        obj.retain(|k, _| wanted.iter().any(|f| f == k));
+                    }
+                }
             }
         } else {
-            project(&mut v)?
+            let obj = v.as_object_mut().ok_or_else(|| {
+                invalid_code("INVALID_FIELD_MASK", "field selection needs an object")
+            })?;
+            for f in &wanted {
+                if !obj.contains_key(*f) {
+                    return Err(invalid_code(
+                        "INVALID_FIELD_MASK",
+                        &format!("unknown field '{f}'"),
+                    ));
+                }
+            }
+            obj.retain(|k, _| wanted.iter().any(|f| f == k));
         }
     }
+
+    if opts.format == OutputFormat::Ndjson
+        && let Some(items) = v.as_array()
+    {
+        if items.is_empty() {
+            return Ok(json!({"items": [], "total": 0}).to_string());
+        }
+        let all_lines: Vec<String> = items.iter().map(Value::to_string).collect();
+        let full = all_lines.join("\n");
+        if let Some(max_bytes) = opts.bytes
+            && !opts.full
+            && full.len() > max_bytes
+        {
+            let mut lines = Vec::new();
+            let mut used = 0usize;
+            for line in &all_lines {
+                let next_len = if lines.is_empty() {
+                    line.len()
+                } else {
+                    used + 1 + line.len()
+                };
+                if next_len > max_bytes {
+                    break;
+                }
+                used = next_len;
+                lines.push(line.clone());
+            }
+            let meta = json!({
+                "truncated": true,
+                "shown_items": lines.len(),
+                "total": items.len(),
+                "size_hint": { "max_bytes": max_bytes, "full_bytes": full.len() },
+                "recovery_hint": "Narrow --fields, reduce --page-size, or raise --max-bytes."
+            })
+            .to_string();
+            lines.push(meta);
+            return Ok(lines.join("\n"));
+        }
+        return Ok(full);
+    }
+
     let out = v.to_string();
-    if opts.bytes.is_some_and(|n| out.len() > n) {
-        return Ok(json!({"truncated":true,"bytes":out.len(),"hint":"narrow --fields or increase --max-bytes"}).to_string());
+    if let Some(max_bytes) = opts.bytes
+        && !opts.full
+        && out.len() > max_bytes
+    {
+        if let Some(items) = v.as_array() {
+            return Ok(format_truncated_array(items, max_bytes, out.len()));
+        }
+        return Ok(json!({
+            "truncated": true,
+            "size_hint": { "max_bytes": max_bytes, "full_bytes": out.len() },
+            "recovery_hint": "Narrow --fields or raise --max-bytes."
+        })
+        .to_string());
     }
     Ok(out)
 }
+
 async fn start() -> Result<()> {
-    let (cmd, opts) = parse(env::args().skip(1).collect())?;
-    if let Some(v) = execute(&cmd, &opts).await? {
+    let (cmd, mut opts) = parse(env::args().skip(1).collect())?;
+    if let Some(v) = execute(&cmd, &mut opts).await? {
         use std::io::Write;
         let _ = writeln!(std::io::stdout().lock(), "{}", output(v, &opts)?);
     }
     Ok(())
 }
+
 pub async fn run() -> ExitCode {
-    if let Err((code, message)) = start().await {
-        eprintln!(
-            "{}",
-            json!({"ok":false,"error":{"code":code,"message":message,"retryable":code==5,"recovery_hint":format!("{NAME} schema")}})
-        );
-        return ExitCode::from(code as u8);
+    if let Err(e) = start().await {
+        let mut err = json!({
+            "type": format!("urn:{NAME}:error:{}", e.category),
+            "code": e.code,
+            "category": e.category,
+            "message": e.message,
+            "retryable": e.exit == 5,
+            "retry_after_ms": if e.exit == 5 { Value::from(1000) } else { Value::Null },
+            "recovery_hint": e.hint,
+            "next_actions": e.next_actions,
+        });
+        if let Some(details) = e.details {
+            err["details"] = details;
+        }
+        eprintln!("{}", json!({ "ok": false, "error": err }));
+        return ExitCode::from(e.exit);
     }
     ExitCode::SUCCESS
 }
@@ -373,12 +789,18 @@ pub async fn run() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn every_command_has_a_valid_contract() {
         let ops = catalog().unwrap();
         assert_eq!(ops.len(), 248);
         for op in &ops {
             jsonschema::validator_for(&op["input_schema"]).unwrap();
+            let desc = descriptor(op);
+            assert_eq!(desc["command"], op["command"]);
+            assert!(desc["annotations"].is_object());
+            assert!(desc["exit_codes"].is_object());
+            assert!(desc["output_schema"].is_object());
             let mut keys: Vec<_> = op["flags"]
                 .as_object()
                 .unwrap()
@@ -399,21 +821,46 @@ mod tests {
             assert!(input(op, &opts).is_err());
         }
     }
+
     #[test]
-    fn fields_and_secrets() {
-        let mut v = json!([{"token":"secret","id":1}]);
+    fn fields_ndjson_truncation_and_secrets() {
+        let mut v = json!([{"token":"secret","id":1},{"token":"secret2","id":2}]);
         redact(&mut v);
         assert_eq!(v[0]["token"], "[REDACTED]");
         assert_eq!(
             output(
-                v,
+                v.clone(),
                 &Options {
                     fields: Some("id".into()),
                     ..Default::default()
                 }
             )
             .unwrap(),
-            r#"[{"id":1}]"#
+            r#"[{"id":1},{"id":2}]"#
         );
+        let nd = output(
+            v.clone(),
+            &Options {
+                format: OutputFormat::Ndjson,
+                fields: Some("id".into()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert_eq!(nd, "{\"id\":1}\n{\"id\":2}");
+        let trunc: Value = serde_json::from_str(
+            &output(
+                v,
+                &Options {
+                    bytes: Some(20),
+                    ..Default::default()
+                },
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(trunc["truncated"], true);
+        assert!(trunc["size_hint"]["full_bytes"].is_u64());
+        assert!(trunc["recovery_hint"].is_string());
     }
 }

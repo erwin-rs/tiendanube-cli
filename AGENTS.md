@@ -24,7 +24,7 @@ Rules: i18n text fields are language objects (`{"es": "..."}`); price, SKU, weig
 
 ## 3. If you are working on this repository
 
-- Stack: Rust (edition 2024, MSRV 1.89), `rmcp` 3.11, `axum` 0.8, `reqwest` 0.13 (`rustls`), `jsonschema` 0.46, `rust_decimal`, `image`, `clap` 4.
+- Stack: Rust (edition 2024, MSRV 1.89), `rmcp` 3.11, `axum` 0.8, `reqwest` 0.13 (`rustls-no-provider` + `ring`, zero `aws-lc-sys`/CMake), `jsonschema` 0.46, `rust_decimal`, `image`, `clap` 4.
 - Quality checks:
   - `cargo fmt --all -- --check`
   - `cargo clippy --locked --all-targets -- -D warnings`

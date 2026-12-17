@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.1
+
+- Upgraded the standalone `tiendanube` CLI parser (`src/direct.rs`) to **Cli-craft 0.3** (`agent-first-cli-2026`, passing `cli-craft audit run` at **Gold 8/8 gates**):
+  - RFC 9457 JSON error envelopes on `stderr` with semantic exit codes (`0` ok, `1` operational, `2` usage, `3` validation/confirmation, `4` auth, `5` transient, `6` not found).
+  - Full command descriptors (`$schema`, `output_schema`, `exit_codes`, `annotations`, `input_examples`, `next_actions`), `schema --search` / `--limit`, `--format json|ndjson` (preserving `--format pdf|zpl` for `fulfillment-labels-download`), progressive `--max-bytes` truncation with `size_hint`/`recovery_hint`, and `planned_actions` in `--dry-run`.
+  - Switched `reqwest` TLS backend from `aws-lc-sys` to `ring` (`rustls-no-provider` + `rustls` `ring`), eliminating CMake/NASM build dependencies across Linux, macOS, and Windows.
+  - Updated `LICENSE-Cli-craft` to the canonical verbatim SPDX Apache-2.0 text.
+
 ## 3.1.0
 
 - Run `tiendanube products list --per-page 5 --dry-run` with a single executable. The Cli-craft 0.2 command parser and typed options connect to the native Rust backend. No generator, MCP process or profile is needed for command discovery.

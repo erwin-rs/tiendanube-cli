@@ -1,6 +1,6 @@
 # Cobertura de la Admin API de Tiendanube y Nuvemshop
 
-Revisión del 13 de diciembre de 2026 para la versión 3.1.0. La CLI y el adaptador MCP comparten 248 entradas. El [catálogo de operaciones](../src/data/endpoints.json) define 239 operaciones REST con nombre. Las otras nueve entradas agrupan flujos, ayuda, diagnóstico, una solicitud genérica y el aviso que deriva OAuth a la autorización privada local.
+Revisión del 17 de diciembre de 2026 para la versión 3.1.1. La CLI y el adaptador MCP comparten 248 entradas. El [catálogo de operaciones](../src/data/endpoints.json) define 239 operaciones REST con nombre. Las otras nueve entradas agrupan flujos, ayuda, diagnóstico, una solicitud genérica y el aviso que deriva OAuth a la autorización privada local.
 
 ## Qué se relevó
 

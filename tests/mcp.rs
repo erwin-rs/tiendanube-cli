@@ -39,6 +39,8 @@ async fn rpc(response: reqwest::Response) -> anyhow::Result<Value> {
 #[tokio::test]
 async fn streamable_http_enforces_auth_blocks_local_files_and_revokes_rotated_tokens()
 -> anyhow::Result<()> {
+    #[allow(deprecated)]
+    let _ = rustls::crypto::ring::default_provider().install_default();
     let state = tempfile::tempdir()?;
     std::fs::write(state.path().join("http-token"), TOKEN)?;
     let port = std::net::TcpListener::bind("127.0.0.1:0")?

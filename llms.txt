@@ -1,6 +1,6 @@
 # Tiendanube CLI / Nuvemshop (tiendanube-mcp)
 
-> Tiendanube CLI (`tiendanube-mcp` v3.1.0, MIT license) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes 248 tools (239 named REST operations and 9 local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
+> Tiendanube CLI (`tiendanube-mcp` v3.1.1, MIT license) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes 248 tools (239 named REST operations and 9 local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
 
 Built and maintained by Federico Clavero (`fedeclavero`). Designed for local shell-capable AI agents (Claude Code, Codex, Antigravity CLI) as well as existing MCP clients (`tiendanube-mcp serve` over stdio or loopback Streamable HTTP). Credentials remain in a private local profile on the user's machine; direct destructive commands require `--yes` and `--dry-run` validates schemas and routes locally without touching the store.
 
@@ -34,5 +34,5 @@ Check `tiendanube version`. If only a legacy MCP installation or CLI older than 
 - [Source repository](https://github.com/fedeclavero/tiendanube-mcp): Rust source code, tests, CI workflows, and changelog.
 - [Author](https://github.com/fedeclavero): Federico Clavero (`fedeclavero`).
 - [License](https://github.com/fedeclavero/tiendanube-mcp/blob/main/LICENSE): MIT License (independent project; Tiendanube and Nuvemshop are trademarks of their respective owners).
-- [XML Sitemap](https://fedeclavero.github.io/tiendanube-mcp/sitemap.xml): complete index of public documentation URLs (last updated 2026-12-16).
+- [XML Sitemap](https://fedeclavero.github.io/tiendanube-mcp/sitemap.xml): complete index of public documentation URLs (last updated 2026-12-17).
 - [Robots policy](https://fedeclavero.github.io/tiendanube-mcp/robots.txt): crawler access policy allowing search and AI retrieval bots.

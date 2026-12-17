@@ -178,6 +178,8 @@ async fn run_default_server() -> Result<ExitCode> {
 
 #[tokio::main]
 pub async fn run() -> ExitCode {
+    #[allow(deprecated)]
+    let _ = rustls::crypto::ring::default_provider().install_default();
     let mut argv: Vec<_> = std::env::args_os().collect();
     let executable = argv
         .first()

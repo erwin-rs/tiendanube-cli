@@ -19,7 +19,7 @@ Check `tiendanube version` first. If only `tiendanube-mcp`, `tiendanube-tools` o
 
 ## Work with the store
 
-- Use `tiendanube schema` for the index, `tiendanube schema products list` for flags and types or `tiendanube tools -s stock --json` for a search. Commands accept spaces or hyphens. The CLI calls the store directly and needs neither Cli-craft nor a running MCP server.
+- Use `tiendanube schema` for the index (supports `--search`, `--limit`, `--fields`, `--format json|ndjson`, `--max-bytes`), `tiendanube schema products list` for flags and types or `tiendanube tools -s stock --json` for a search. Commands accept spaces or hyphens. The CLI calls the store directly and needs neither Cli-craft nor a running MCP server. Errors are emitted as RFC 9457 JSON on `stderr` with semantic exit codes (`0`/`1`/`2`/`3`/`4`/`5`/`6`).
 - Run `tiendanube products list --per-page 5 --arg-fields id,name --dry-run` to validate a request locally. Remove the last flag to read. Use flags, `--stdin` with a JSON object, or `--params`, one at a time. Use `--arg-fields` for API fields and `--fields` for local top-level keys. `--page-size` and `--offset` slice local arrays. Inspect stderr, exit status and truncation markers. Never assume a failed output filter means a write failed.
 - Fetch only the fields needed. Stock and price belong to variants. Inspect languages with `tiendanube store get --arg-fields languages`. For an unfamiliar task use `tiendanube find-tool --query stock` and `tiendanube get-recipe --id stock`.
 - A direct command with `destructive: true` requires `--yes` for execution. Do not use legacy commands to bypass confirmation.
