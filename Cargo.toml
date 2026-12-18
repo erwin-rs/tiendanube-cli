@@ -7,7 +7,7 @@ publish = false
 rust-version = "1.89"
 description = "Standalone CLI and optional MCP server for Tiendanube and Nuvemshop"
 license = "MIT"
-repository = "https://github.com/fedeclavero/tiendanube-cli"
+repository = "https://github.com/erwin-rs/tiendanube-cli"
 include = ["/src/*.rs", "/src/cli_craft/*.rs", "/LICENSE-Cli-craft", "/src/data/**", "/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE", "/tests/*.rs", "/tests/fixtures/*.json"]
 
 [[bin]]

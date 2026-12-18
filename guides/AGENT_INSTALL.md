@@ -10,7 +10,7 @@ Respetá el directorio de credenciales de una conexión previa. La ruta habitual
 
 ## Descargá un archivo verificado
 
-Elegí los activos del mismo tag en [Releases](https://github.com/fedeclavero/tiendanube-cli/releases/latest). Descargá también `SHA256SUMS.txt`. Compará el resumen SHA-256 exacto antes de ejecutar o descomprimir. Si falta un valor o no coincide, detené la instalación.
+Elegí los activos del mismo tag en [Releases](https://github.com/erwin-rs/tiendanube-cli/releases/latest). Descargá también `SHA256SUMS.txt`. Compará el resumen SHA-256 exacto antes de ejecutar o descomprimir. Si falta un valor o no coincide, detené la instalación.
 
 | Plataforma | Activo |
 | --- | --- |

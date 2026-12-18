@@ -43,4 +43,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://fedeclavero.github.io/tiendanube-cli/sitemap.xml
+Sitemap: https://erwin-rs.github.io/tiendanube-cli/sitemap.xml

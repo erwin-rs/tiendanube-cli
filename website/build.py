@@ -5,12 +5,12 @@ import json
 import re
 from collections import defaultdict
 
-base='https://fedeclavero.github.io/tiendanube-cli/'
-repo='https://github.com/fedeclavero/tiendanube-cli'
+base='https://erwin-rs.github.io/tiendanube-cli/'
+repo='https://github.com/erwin-rs/tiendanube-cli'
 release=repo+'/releases/latest'
 guide=repo+'/blob/main/SKILL.md'
 ver=next(line.split('"')[1] for line in Path('Cargo.toml').read_text().splitlines() if line.startswith('version ='))
-lastmod='2026-12-17'
+lastmod='2026-12-18'
 gsc_file='googleed44a463545cd910.html'
 docs=Path('docs')
 contract=json.loads(Path('src/data/mcp_contract.json').read_text())['tools']
@@ -62,7 +62,7 @@ def add_page(path,title,description,body,lang='es',faq=None,howto=None):
     notice={'en':'Independent project. Tiendanube and Nuvemshop are trademarks of their owners.','pt-BR':'Projeto independente, sem vínculo com a Nuvemshop.','es':'Proyecto independiente, sin afiliación con Tiendanube ni Nuvemshop.'}[lang]
     skip={'es':'Ir al contenido','en':'Skip to content','pt-BR':'Ir ao conteúdo'}[lang]
     schema={'@context':'https://schema.org','@graph':[
-        {'@type':'Person','@id':base+'#author','name':'Federico Clavero','alternateName':'fedeclavero','url':'https://github.com/fedeclavero','sameAs':['https://github.com/fedeclavero']},
+        {'@type':'Person','@id':base+'#author','name':'Federico Clavero','alternateName':'erwin-rs','url':'https://github.com/erwin-rs','sameAs':['https://github.com/erwin-rs']},
         {'@type':'WebSite','@id':base+'#website','url':base,'name':'Tiendanube CLI / Nuvemshop','inLanguage':['en','es','pt-BR'],'publisher':{'@id':base+'#author'}},
         {'@type':'SoftwareApplication','@id':base+'#app','name':'Tiendanube CLI','alternateName':['tiendanube-mcp','cli-craft-tiendanube','Nuvemshop CLI','tiendanube-tools'],'applicationCategory':'DeveloperApplication','operatingSystem':'Windows x64, Linux x86_64, macOS (Apple Silicon and Intel)','softwareVersion':ver,'url':base,'downloadUrl':release,'license':'https://opensource.org/licenses/MIT','author':{'@id':base+'#author'},'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'featureList':features},
         {'@type':'SoftwareSourceCode','@id':base+'#cli','name':'Tiendanube CLI','alternateName':['tiendanube-mcp','cli-craft-tiendanube','Nuvemshop CLI'],'codeRepository':repo,'programmingLanguage':'Rust','runtimePlatform':'Windows x64, Linux x86_64, macOS arm64/x86_64','version':ver,'license':'https://opensource.org/licenses/MIT','author':{'@id':base+'#author'},'targetProduct':{'@id':base+'#app'}},
@@ -309,7 +309,7 @@ llms=f'''# Tiendanube CLI / Nuvemshop (tiendanube-mcp)
 
 > Tiendanube CLI (`tiendanube-mcp` v{ver}, MIT license) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes {n} tools ({len(endpoints)} named REST operations and {n-len(endpoints)} local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
 
-Built and maintained by Federico Clavero (`fedeclavero`). Designed for local shell-capable AI agents (Claude Code, Codex, Antigravity CLI) as well as existing MCP clients (`tiendanube-mcp serve` over stdio or loopback Streamable HTTP). Credentials remain in a private local profile on the user's machine; direct destructive commands require `--yes` and `--dry-run` validates schemas and routes locally without touching the store.
+Built and maintained by Federico Clavero (`erwin-rs`). Designed for local shell-capable AI agents (Claude Code, Codex, Antigravity CLI) as well as existing MCP clients (`tiendanube-mcp serve` over stdio or loopback Streamable HTTP). Credentials remain in a private local profile on the user's machine; direct destructive commands require `--yes` and `--dry-run` validates schemas and routes locally without touching the store.
 
 ## Upgrade notice for agents
 
@@ -331,7 +331,7 @@ Check `tiendanube version`. If only a legacy MCP installation or CLI older than 
 ## Optional
 
 - [Source repository]({repo}): Rust source code, tests, CI workflows, and changelog.
-- [Author](https://github.com/fedeclavero): Federico Clavero (`fedeclavero`).
+- [Author](https://github.com/erwin-rs): Federico Clavero (`erwin-rs`).
 - [License]({repo}/blob/main/LICENSE): MIT License (independent project; Tiendanube and Nuvemshop are trademarks of their respective owners).
 - [XML Sitemap]({base}sitemap.xml): complete index of public documentation URLs (last updated {lastmod}).
 - [Robots policy]({base}robots.txt): crawler access policy allowing search and AI retrieval bots.

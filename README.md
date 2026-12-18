@@ -1,14 +1,14 @@
 # Tiendanube CLI for AI agents
 
-[Español](README.es.md) · [Website](https://fedeclavero.github.io/tiendanube-cli/) · [Nuvemshop Brasil](https://fedeclavero.github.io/tiendanube-cli/pt-br/) · [Releases](https://github.com/fedeclavero/tiendanube-cli/releases/latest)
+[Español](README.es.md) · [Website](https://erwin-rs.github.io/tiendanube-cli/) · [Nuvemshop Brasil](https://erwin-rs.github.io/tiendanube-cli/pt-br/) · [Releases](https://github.com/erwin-rs/tiendanube-cli/releases/latest)
 
 **Tiendanube CLI** lets an AI agent with shell access check inventory, prepare price changes and follow orders in Tiendanube or Nuvemshop. The agent runs the commands on your computer. Windows x64 needs one prebuilt file. No Rust, Python, Node or separate server is required.
 
-**Upgrading from MCP or 3.0?** Ask your agent to check `tiendanube version` and install the [current release](https://github.com/fedeclavero/tiendanube-cli/releases/latest) if needed. Keep the existing profile. The archives retain `tiendanube-mcp`, `tiendanube-tools` and `cli-craft-tiendanube` for existing scripts.
+**Upgrading from MCP or 3.0?** Ask your agent to check `tiendanube version` and install the [current release](https://github.com/erwin-rs/tiendanube-cli/releases/latest) if needed. Keep the existing profile. The archives retain `tiendanube-mcp`, `tiendanube-tools` and `cli-craft-tiendanube` for existing scripts.
 
 ## Tell your agent
 
-> Read https://github.com/fedeclavero/tiendanube-cli/blob/main/SKILL.md and set up the Tiendanube CLI on this computer. Verify the download and reuse any existing connection. If this is my first connection, walk me through private authorization. List the SKUs with fewer than five units. Leave the store unchanged.
+> Read https://github.com/erwin-rs/tiendanube-cli/blob/main/SKILL.md and set up the Tiendanube CLI on this computer. Verify the download and reuse any existing connection. If this is my first connection, walk me through private authorization. List the SKUs with fewer than five units. Leave the store unchanged.
 
 Your agent needs permission to download files and run local commands. Keep access tokens out of chat. If the agent has no private way to receive credentials, authorize through a local prompt. This repository and the website never need your keys.
 
@@ -23,8 +23,8 @@ Your agent needs permission to download files and run local commands. Keep acces
 
 ## Downloads and compatibility
 
-- [Windows x64 CLI](https://github.com/fedeclavero/tiendanube-cli/releases/latest/download/tiendanube.exe) and [SHA256SUMS.txt](https://github.com/fedeclavero/tiendanube-cli/releases/latest/download/SHA256SUMS.txt). The agent verifies the checksum before launch.
-- [Release archives](https://github.com/fedeclavero/tiendanube-cli/releases/latest) include binaries for Linux x64 and macOS on Intel and Apple Silicon. The Windows ZIP also includes the optional MCP adapter and installer.
+- [Windows x64 CLI](https://github.com/erwin-rs/tiendanube-cli/releases/latest/download/tiendanube.exe) and [SHA256SUMS.txt](https://github.com/erwin-rs/tiendanube-cli/releases/latest/download/SHA256SUMS.txt). The agent verifies the checksum before launch.
+- [Release archives](https://github.com/erwin-rs/tiendanube-cli/releases/latest) include binaries for Linux x64 and macOS on Intel and Apple Silicon. The Windows ZIP also includes the optional MCP adapter and installer.
 - Existing integrations can keep `tiendanube-mcp serve`, their client registrations and credentials. The portable CLI needs no client-specific registration. A text-only chat cannot directly run local tools.
 
 ## Agent interface
