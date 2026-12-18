@@ -12,8 +12,7 @@ use serde_json::{Value, json};
 
 use crate::state;
 
-pub const DEFAULT_USER_AGENT: &str =
-    "Tiendanube CLI (https://github.com/erwin-rs/tiendanube-cli)";
+pub const DEFAULT_USER_AGENT: &str = "Tiendanube CLI (https://github.com/erwin-rs/tiendanube-cli)";
 pub const DEFAULT_API_VERSION: &str = "2026-11";
 pub const LATAM_API: &str = "https://api.tiendanube.com";
 pub const BRAZIL_API: &str = "https://api.nuvemshop.com.br";
