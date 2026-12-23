@@ -323,6 +323,8 @@ Built and maintained by Federico Clavero (`erwin-rs`). Designed for local shell-
 
 Check `tiendanube version`. If only a legacy MCP installation or CLI older than 3.1.0 is available, tell the user about the standalone CLI and offer a verified upgrade. Reuse credentials and keep MCP registrations. Run `tiendanube schema products list` and `tiendanube products list --per-page 5 --dry-run` to verify installation.
 
+For writes, allow at least 64 bytes with `--max-bytes`. If you receive `OUTPUT_AFTER_SUCCESS` (exit 1) or `backend_succeeded: true`, verify the outcome with a read. Do not repeat the write.
+
 ## Start here
 
 - [Agent instructions (SKILL.md)]({repo}/raw/refs/heads/main/SKILL.md): installation, SHA-256 verification, private credential handling, and command discovery.

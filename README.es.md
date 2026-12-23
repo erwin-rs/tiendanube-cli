@@ -29,7 +29,11 @@ El agente necesita permiso para descargar archivos y ejecutar comandos locales. 
 
 ## Cómo trabaja el agente
 
-El catálogo 3.1.2 incluye **248 herramientas**. Hay 239 operaciones REST con nombre y nueve herramientas auxiliares, incluida una entrada de OAuth que deriva al proceso privado de autorización. La [CLI autónoma](src/direct.rs) usa el límite de salida de Cli-craft 0.4. Para JSON y NDJSON, `--max-bytes` incluye los metadatos y el salto de línea final. Si no entran el indicador de truncado y los datos necesarios para continuar, la CLI termina con código 3 e informa `OUTPUT_BUDGET_TOO_SMALL` por `stderr`. Verificá cualquier escritura antes de repetirla. Funciona sin instalar Cli-craft. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API.
+La [versión 3.1.3](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.3) incluye **248 herramientas** con 239 operaciones REST con nombre y nueve auxiliares. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API. La [CLI autónoma](src/direct.rs) usa las reglas de salida de Cli-craft 0.4.1 sin necesidad de instalarlo.
+
+Para JSON y NDJSON, `--max-bytes` incluye los metadatos y el salto de línea final. Si el límite es menor a 64 bytes, la CLI rechaza la escritura antes de ejecutarla con `OUTPUT_BUDGET_TOO_SMALL` (código 3). Si la respuesta de una escritura se trunca, incluye `backend_succeeded: true` y `retryable: false`.
+
+**No repitas una escritura completada.** Si falla el filtrado o la impresión después de la escritura, la CLI informa `OUTPUT_AFTER_SUCCESS` por `stderr` (código 1). Verificá el resultado con una lectura y usá `error.details.id` si está disponible.
 
 ```sh
 tiendanube tools -s stock --json

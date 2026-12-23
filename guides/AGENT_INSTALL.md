@@ -23,10 +23,12 @@ Guardá el archivo verificado con su nombre original en un directorio del usuari
 
 ## Comprobá la instalación
 
-1. Consultá `--version` y `tools --json`. La versión 3.1.2 incluye 248 entradas.
+1. Consultá `--version` y `tools --json`. La versión 3.1.3 incluye 248 entradas.
 2. Ejecutá `doctor --offline --json`. Si hay credenciales, conservá las claves y verificá la conexión con `doctor --no-probe --json`. Un permiso faltante para otra tarea no obliga a reemplazar el token. Si falta la conexión, seguí [la guía de autorización](GETTING_CREDENTIALS.md).
 3. Verificá una lectura mínima con `tiendanube store get --arg-fields id,languages`. Confirmá la tienda y resumí el resultado sin datos privados.
 4. Consultá [SKILL.md](../SKILL.md) para elegir la operación. Si es una escritura, mostrá qué se va a modificar. Validá los parámetros con `tiendanube NOMBRE --stdin --dry-run`.
+
+Si recibís `OUTPUT_AFTER_SUCCESS` (código 1) o `backend_succeeded: true`, la escritura se completó. No la repitas. Consultá el resultado con una lectura y usá el ID devuelto si está disponible.
 
 ## Actualizaciones y MCP opcional
 

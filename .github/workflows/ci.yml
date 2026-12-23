@@ -17,8 +17,6 @@ jobs:
         include:
           - os: ubuntu-22.04
             platform: linux-x86_64
-          - os: macos-15
-            platform: macos-arm64
           - os: macos-15-intel
             platform: macos-x86_64
           - os: windows-2022
@@ -42,6 +40,15 @@ jobs:
       - name: Build executable
         if: runner.os != 'Windows'
         run: cargo +stable build --locked --release --bin tiendanube
+      - name: Cross-compile and verify macOS ARM64
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          rustup target add --toolchain stable aarch64-apple-darwin
+          cargo +stable clippy --locked --target aarch64-apple-darwin --all-targets -- -D warnings
+          cargo +stable test --locked --target aarch64-apple-darwin --all-targets --no-run
+          cargo +stable build --locked --release --bin tiendanube --target aarch64-apple-darwin
+          file target/aarch64-apple-darwin/release/tiendanube | grep -q 'arm64'
       - name: Build standalone Windows executable
         if: runner.os == 'Windows'
         env:
@@ -53,11 +60,19 @@ jobs:
         env:
           PLATFORM: ${{ matrix.platform }}
         run: |
-          mkdir -p package
-          cp target/release/tiendanube LICENSE LICENSE-Cli-craft SKILL.md package/
-          for alias in tiendanube-mcp cli-craft-tiendanube tiendanube-tools; do ln package/tiendanube "package/$alias"; done
-          if [[ "$RUNNER_OS" == "Linux" ]]; then python3 website/check.py package/tiendanube; fi
-          tar -czf "tiendanube-mcp-${PLATFORM}.tar.gz" -C package tiendanube tiendanube-mcp tiendanube-tools cli-craft-tiendanube LICENSE LICENSE-Cli-craft SKILL.md
+          package_cli() {
+            local dir="package-$1"
+            mkdir "$dir"
+            cp "$2" LICENSE LICENSE-Cli-craft SKILL.md "$dir/"
+            for alias in tiendanube-mcp cli-craft-tiendanube tiendanube-tools; do ln "$dir/tiendanube" "$dir/$alias"; done
+            tar -czf "tiendanube-mcp-$1.tar.gz" -C "$dir" tiendanube tiendanube-mcp tiendanube-tools cli-craft-tiendanube LICENSE LICENSE-Cli-craft SKILL.md
+          }
+          package_cli "$PLATFORM" target/release/tiendanube
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            python3 website/check.py "package-$PLATFORM/tiendanube"
+          else
+            package_cli macos-arm64 target/aarch64-apple-darwin/release/tiendanube
+          fi
       - name: Package executable (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -81,10 +96,16 @@ jobs:
         with:
           name: tiendanube-mcp-${{ matrix.platform }}
           path: |
-            tiendanube-mcp-*.tar.gz
-            tiendanube-mcp-*.zip
+            tiendanube-mcp-${{ matrix.platform }}.tar.gz
+            tiendanube-mcp-${{ matrix.platform }}.zip
             cli-craft-tiendanube.exe
             tiendanube.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: runner.os == 'macOS'
+        with:
+          name: tiendanube-mcp-macos-arm64
+          path: tiendanube-mcp-macos-arm64.tar.gz
           if-no-files-found: error
 
   windows-11:

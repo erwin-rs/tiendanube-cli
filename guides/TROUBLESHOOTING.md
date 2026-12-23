@@ -17,6 +17,8 @@
 | Local image upload rejected (`only available through stdio`) | Server is running over Streamable HTTP | Run via local `stdio` (`tiendanube-mcp serve`), omit `image_files` to reuse component photos, or pass a public URL to `tiendanube_product_images_create` |
 | Brazil store returns 401/404 | Wrong API origin | Pass `--region nuvemshop` to `configure`/`login`, or set `TIENDANUBE_API_DOMAIN=https://api.nuvemshop.com.br` |
 | Order list stops at page N | Hard cap `page * per_page <= 10000` | Filter by `created_at_min`/`created_at_max` or use `since_id` |
+| `OUTPUT_AFTER_SUCCESS` (exit 1) | The write succeeded but the CLI could not filter or print its result | Do not repeat the write. Read the resource using `error.details.id` when available |
+| `OUTPUT_BUDGET_TOO_SMALL` (exit 3) | The output limit cannot fit required metadata | Increase `--max-bytes` or use `--full`. Limits below 64 bytes block writes before execution |
 | Output ends with `[Output truncated...]` | 25,000-character guard | Use `fields`, smaller `per_page`, or narrower filters |
 
 ## Diagnose in seconds

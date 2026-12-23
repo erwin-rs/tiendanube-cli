@@ -29,7 +29,11 @@ Your agent needs permission to download files and run local commands. Keep acces
 
 ## Agent interface
 
-The 3.1.2 catalog exposes **248 tools**. It has 239 named REST operations and nine helpers, including an OAuth entry that directs the user to the private login flow. The [standalone command parser](src/direct.rs) uses the Cli-craft 0.4 output budget. For JSON and NDJSON, `--max-bytes` counts metadata and the final newline. If even the truncation marker and required continuation details cannot fit, the CLI exits with code 3 and reports `OUTPUT_BUDGET_TOO_SMALL` on stderr. Check any write before retrying. Cli-craft is not required at runtime. Permissions, store plans and API versions determine availability.
+The [3.1.3 release](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.3) includes **248 tools** with 239 named REST operations and nine helpers. Availability depends on permissions, store plans and API versions. The [standalone CLI](src/direct.rs) implements Cli-craft 0.4.1 output handling without requiring Cli-craft at runtime.
+
+For JSON and NDJSON, `--max-bytes` counts metadata and the final newline. A write with a limit below 64 bytes fails before execution with `OUTPUT_BUDGET_TOO_SMALL` (exit 3). A truncated write response includes `backend_succeeded: true` and `retryable: false`.
+
+**Do not repeat a completed write.** If filtering or printing fails after success, the CLI reports `OUTPUT_AFTER_SUCCESS` on stderr (exit 1). Check the result with a read, using `error.details.id` when available.
 
 ```sh
 tiendanube tools -s stock --json

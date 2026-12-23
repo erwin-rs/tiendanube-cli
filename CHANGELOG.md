@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.3
+
+- The standalone CLI now reports `OUTPUT_AFTER_SUCCESS` (exit 1) if it cannot filter or print a completed write. Check the result with a read using the returned ID when available. Do not repeat the write.
+- With Cli-craft 0.4.1 output handling, a truncated write response keeps `backend_succeeded: true` and `retryable: false`. The CLI rejects write budgets below 64 bytes before execution.
+- CI runs macOS tests on Intel, cross-compiles the Apple Silicon executable and tests, and checks the ARM64 binary architecture. Both Mac archives keep their existing names.
+
 ## 3.1.2
 
 - Upgraded output budget handling in the standalone `tiendanube` CLI (`src/direct.rs`) to **Cli-craft 0.4**:

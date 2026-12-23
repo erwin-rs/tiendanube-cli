@@ -15,7 +15,8 @@ base = 'https://erwin-rs.github.io/tiendanube-cli/'
 pages = {base + path.parent.relative_to(root).as_posix().replace('.', '') + ('/' if path.parent != root else ''): path for path in root.rglob('index.html')}
 assert set(pages) == {e.text for e in parse(root/'sitemap.xml').findall('.//{*}loc')}
 titles, descriptions = set(), set()
-schemas = json.loads((root/'catalog.json').read_text())['tools']
+catalog = json.loads((root/'catalog.json').read_text())
+schemas = catalog['tools']
 commands = {t['command'] for t in schemas}
 assert len(commands) == len(schemas)
 assert {t['name'] for t in schemas} == {t['name'] for t in json.loads(Path('src/data/mcp_contract.json').read_text())['tools']}
@@ -38,6 +39,7 @@ for url, path in pages.items():
     descriptions.update(a['content'] for tag,a in tags if tag=='meta' and a.get('name')=='description')
     data = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', text)[1])
     assert any(item.get('url')==url for item in data['@graph'])
+    assert any(item.get('softwareVersion') == catalog['version'] for item in data['@graph']), url
     ids = [a['id'] for tag,a in tags if 'id' in a]
     assert len(ids)==len(set(ids))
     if 'comandos/' in url:
@@ -62,8 +64,9 @@ if len(sys.argv)>1:
     samples = json.loads(Path('website/dry-run-inputs.json').read_text())
     assert set(samples) == commands
     with TemporaryDirectory() as tmp:
-        catalog = json.loads(subprocess.check_output([cli, 'schema'], cwd=tmp, env={**os.environ,'TIENDANUBE_MCP_HOME':tmp}))
-        assert {entry['command'] for entry in catalog} == commands
+        assert json.loads(subprocess.check_output([cli, '--version', '--json'], cwd=tmp))['version'] == catalog['version']
+        operations = json.loads(subprocess.check_output([cli, 'schema'], cwd=tmp, env={**os.environ,'TIENDANUBE_MCP_HOME':tmp}))
+        assert {entry['command'] for entry in operations} == commands
         for command, values in samples.items():
             result = subprocess.run([cli, command, '--stdin', '--dry-run'], cwd=tmp,
                 input=json.dumps(values), capture_output=True, text=True, timeout=10,

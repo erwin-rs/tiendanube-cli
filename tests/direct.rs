@@ -143,6 +143,7 @@ fn validate_output_before_writes_and_keep_read_errors_distinct() {
 fn introspection_ndjson_truncation_and_format_disambiguation() {
     let ver = success(&["--version", "--json"]);
     assert_eq!(ver["name"], "tiendanube");
+    assert_eq!(ver["version"], env!("CARGO_PKG_VERSION"));
     assert_eq!(ver["standard"], "agent-first-cli-2026");
 
     let one = success(&["schema", "--fields", "command", "--limit", "1", "--json"]);
