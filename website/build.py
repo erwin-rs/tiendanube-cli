@@ -89,11 +89,6 @@ def add_page(path,title,description,body,lang='es',faq=None,howto=None):
 <link rel="stylesheet" href="{root}assets/vendor/animate.min.css">
 <link rel="stylesheet" href="{root}assets/vendor/hover-min.css">
 <link rel="stylesheet" href="{root}assets/vendor/aos.css">
-<link rel="stylesheet" href="{root}assets/vendor/magic.min.css">
-<link rel="stylesheet" href="{root}assets/vendor/csshake.min.css">
-<link rel="stylesheet" href="{root}assets/vendor/loading.min.css">
-<link rel="stylesheet" href="{root}assets/vendor/transition.min.css">
-<link rel="stylesheet" href="{root}assets/vendor/splitting.css">
 <link rel="stylesheet" href="{root}assets/site.css">
 <link rel="stylesheet" href="{root}assets/vendor/hyper-motion.css">
 <meta property="og:type" content="{'website' if home else 'article'}"><meta property="og:locale" content="{locale}">{og_alt_locales}
@@ -103,11 +98,8 @@ def add_page(path,title,description,body,lang='es',faq=None,howto=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{base}og.png"><meta name="twitter:image:alt" content="{esc(og_alts[lang])}">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 <script defer src="{root}assets/vendor/aos.js"></script>
-<script defer src="{root}assets/vendor/splitting.min.js"></script>
-<script defer src="{root}assets/vendor/vanilla-tilt.min.js"></script>
-<script defer src="{root}assets/vendor/confetti.browser.js"></script>
-<script defer src="{root}assets/vendor/particles.js"></script>
 <script defer src="{root}assets/vendor/rough-notation.iife.js"></script>
+<script defer src="{root}assets/vendor/confetti.browser.js"></script>
 <script defer src="{root}assets/site.js"></script>
 <script defer src="{root}assets/vendor/hyper-motion.js" data-theme="tiendanube"></script></head>
 <body><a class="skip" href="#main">{skip}</a>
