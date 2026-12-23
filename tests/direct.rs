@@ -99,6 +99,47 @@ fn direct_validation_fails_before_accessing_store() {
 }
 
 #[test]
+fn validate_output_before_writes_and_keep_read_errors_distinct() {
+    for (args, code) in [
+        (
+            vec![
+                "products-create",
+                "--name",
+                r#"{"es":"test"}"#,
+                "--max-bytes",
+                "63",
+            ],
+            "OUTPUT_BUDGET_TOO_SMALL",
+        ),
+        (
+            vec!["products-delete", "--id", "42", "--yes", "--fields", ", "],
+            "INVALID_FIELD_MASK",
+        ),
+        (
+            vec!["get-recipe", "--id", "stock", "--fields", "missing"],
+            "INVALID_FIELD_MASK",
+        ),
+    ] {
+        let result = run(&args);
+        assert_eq!(result.status.code(), Some(3));
+        let err: Value = serde_json::from_slice(&result.stderr).unwrap();
+        assert_eq!(err["error"]["code"], code);
+        assert_eq!(err["error"]["retryable"], false);
+    }
+    assert_eq!(
+        success(&[
+            "products-delete",
+            "--id",
+            "42",
+            "--dry-run",
+            "--max-bytes",
+            "19"
+        ]),
+        serde_json::json!({"truncated":true})
+    );
+}
+
+#[test]
 fn introspection_ndjson_truncation_and_format_disambiguation() {
     let ver = success(&["--version", "--json"]);
     assert_eq!(ver["name"], "tiendanube");

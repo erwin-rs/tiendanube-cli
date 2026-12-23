@@ -34,5 +34,5 @@ Check `tiendanube version`. If only a legacy MCP installation or CLI older than 
 - [Source repository](https://github.com/erwin-rs/tiendanube-cli): Rust source code, tests, CI workflows, and changelog.
 - [Author](https://github.com/erwin-rs): Federico Clavero (`erwin-rs`).
 - [License](https://github.com/erwin-rs/tiendanube-cli/blob/main/LICENSE): MIT License (independent project; Tiendanube and Nuvemshop are trademarks of their respective owners).
-- [XML Sitemap](https://erwin-rs.github.io/tiendanube-cli/sitemap.xml): complete index of public documentation URLs (last updated 2026-12-22).
+- [XML Sitemap](https://erwin-rs.github.io/tiendanube-cli/sitemap.xml): complete index of public documentation URLs (last updated 2026-12-23).
 - [Robots policy](https://erwin-rs.github.io/tiendanube-cli/robots.txt): crawler access policy allowing search and AI retrieval bots.

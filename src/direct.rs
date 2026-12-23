@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-//! Derived from Cli-craft 0.3 with 0.4 output budgeting (Apache-2.0, see LICENSE-Cli-craft).
+//! Derived from Cli-craft 0.3 with 0.4.1 output handling (Apache-2.0, see LICENSE-Cli-craft).
 //! The reviewed flag map is generated at development time. Dispatch shares
 //! the native implementation with MCP and never starts a transport.
 use crate::server::Server;
@@ -163,6 +163,7 @@ struct Options {
     offset: usize,
     params: Option<String>,
     stdin: bool,
+    completion: Option<Value>,
 }
 
 fn parse(args: Vec<String>) -> Result<(String, Options)> {
@@ -254,6 +255,19 @@ fn parse(args: Vec<String>) -> Result<(String, Options)> {
             }
             _ => cmd.push(arg),
         }
+    }
+    if !opts.full && opts.bytes.is_some_and(|n| n < 19) {
+        return Err(budget_error());
+    }
+    if opts
+        .fields
+        .as_deref()
+        .is_some_and(|s| s.split(',').all(|f| f.trim().is_empty()))
+    {
+        return Err(invalid_code(
+            "INVALID_FIELD_MASK",
+            "empty --fields selector",
+        ));
     }
     Ok((cmd.join(" "), opts))
 }
@@ -558,6 +572,13 @@ async fn execute(cmd: &str, opts: &mut Options) -> Result<Option<Value>> {
             "destructive command requires --yes",
         ));
     }
+    let may_write = op["destructive"] == true || op["annotations"]["readOnlyHint"] != true;
+    if may_write && !opts.dry && !opts.full && opts.bytes.is_some_and(|n| n < 64) {
+        return Err(invalid_code(
+            "OUTPUT_BUDGET_TOO_SMALL",
+            "Allow at least 64 bytes for the operation receipt.",
+        ));
+    }
     let server = Server::new(true).map_err(|_| failure("cannot initialize native backend"))?;
     let id = string(&op["id"]);
     let Value::Object(args) = params else {
@@ -598,7 +619,31 @@ async fn execute(cmd: &str, opts: &mut Options) -> Result<Option<Value>> {
         .structured_content
         .unwrap_or_else(|| json!(result.content));
     redact(&mut value);
+    if may_write {
+        opts.completion = Some(receipt(&value));
+    }
     Ok(Some(value))
+}
+
+fn receipt(value: &Value) -> Value {
+    let mut receipt = json!({"backend_succeeded":true,"retryable":false});
+    if let Some(id) = value
+        .get("id")
+        .filter(|v| v.is_number() || v.as_str().is_some_and(|s| s.len() <= 128))
+    {
+        receipt["id"] = id.clone();
+    }
+    receipt
+}
+
+fn budget_error() -> Box<CliError> {
+    CliError::new(
+        3,
+        "OUTPUT_BUDGET_TOO_SMALL",
+        "validation",
+        "cannot fit continuation metadata within --max-bytes",
+    )
+    .with_hint("Raise --max-bytes or use --full.")
 }
 
 fn output(mut v: Value, opts: &Options) -> Result<String> {
@@ -618,12 +663,6 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
             .map(str::trim)
             .filter(|f| !f.is_empty())
             .collect();
-        if wanted.is_empty() {
-            return Err(invalid_code(
-                "INVALID_FIELD_MASK",
-                "empty --fields selector",
-            ));
-        }
         if let Some(a) = v.as_array_mut() {
             if !a.is_empty() {
                 for item in a.iter() {
@@ -688,20 +727,38 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
     if out.len() < limit {
         return Ok(out);
     }
+    const CURSORS: [&str; 6] = [
+        "cursor",
+        "nextCursor",
+        "next_cursor",
+        "next",
+        "nextPageToken",
+        "pagination",
+    ];
+    if let Some(receipt) = &opts.completion {
+        let mut short = receipt.clone();
+        short["truncated"] = json!(true);
+        if short.to_string().len() >= limit {
+            short.as_object_mut().unwrap().remove("id");
+        }
+        for key in CURSORS {
+            if let Some(cursor) = v.get(key) {
+                let mut candidate = short.clone();
+                candidate[key] = cursor.clone();
+                if candidate.to_string().len() < limit {
+                    short = candidate;
+                }
+            }
+        }
+        return Ok(short.to_string());
+    }
     let total = v.as_array().map(Vec::len);
     let mut meta = json!({"truncated":true,"size_hint":{"max_bytes":limit,"full_bytes":out.len()+1},"recovery_hint":"Raise --max-bytes."});
     if let Some(n) = total {
         meta["total"] = json!(n);
     }
     if let Some(obj) = v.as_object() {
-        for k in [
-            "cursor",
-            "nextCursor",
-            "next_cursor",
-            "next",
-            "nextPageToken",
-            "pagination",
-        ] {
+        for k in CURSORS {
             if let Some(value) = obj.get(k) {
                 meta[k] = value.clone();
             }
@@ -759,21 +816,41 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
     if meta.to_string().len() < limit {
         Ok(meta.to_string())
     } else {
-        Err(CliError::new(
-            3,
-            "OUTPUT_BUDGET_TOO_SMALL",
-            "validation",
-            "cannot fit continuation metadata within --max-bytes",
-        )
-        .with_hint("Raise --max-bytes. Verify any write before retrying."))
+        Err(budget_error())
     }
+}
+
+fn write_output(v: Value, opts: Options, mut writer: impl std::io::Write) -> Result<()> {
+    output(v, &opts)
+        .and_then(|rendered| {
+            writeln!(writer, "{rendered}")
+                .and_then(|_| writer.flush())
+                .map_err(|_| failure("stdout write failed"))
+        })
+        .map_err(|error| {
+            let Some(mut receipt) = opts.completion else {
+                return error;
+            };
+            receipt["cause"] = json!(error.code);
+            let mut report = CliError::new(
+                1,
+                "OUTPUT_AFTER_SUCCESS",
+                "operational",
+                "Backend succeeded but output processing failed.",
+            )
+            .with_hint(
+                "Do not repeat the operation. Reconcile its result using a read-only lookup.",
+            );
+            report.details = Some(receipt);
+            report.next_actions.clear();
+            report
+        })
 }
 
 async fn start() -> Result<()> {
     let (cmd, mut opts) = parse(env::args().skip(1).collect())?;
     if let Some(v) = execute(&cmd, &mut opts).await? {
-        use std::io::Write;
-        let _ = writeln!(std::io::stdout().lock(), "{}", output(v, &opts)?);
+        write_output(v, opts, std::io::stdout().lock())?;
     }
     Ok(())
 }
@@ -832,6 +909,51 @@ mod tests {
             let mut opts = Options::default();
             opts.flags.insert("unknown!flag".into(), "x".into());
             assert!(input(op, &opts).is_err());
+        }
+    }
+
+    #[test]
+    fn completed_writes_survive_bad_fields_and_broken_stdout() {
+        let response = json!({"id":42, "name":"private"});
+        for (fields, cause) in [
+            (Some("missing".into()), "INVALID_FIELD_MASK"),
+            (None, "OPERATIONAL_ERROR"),
+        ] {
+            let opts = Options {
+                completion: Some(receipt(&response)),
+                fields,
+                ..Default::default()
+            };
+            let err = write_output(response.clone(), opts, &mut [][..]).unwrap_err();
+            assert_eq!(err.code, "OUTPUT_AFTER_SUCCESS");
+            assert_eq!(err.exit, 1);
+            assert!(err.next_actions.is_empty());
+            assert!(err.hint.contains("Do not repeat"));
+            assert_eq!(
+                err.details.unwrap(),
+                json!({"backend_succeeded":true,"retryable":false,"id":42,"cause":cause})
+            );
+        }
+    }
+
+    #[test]
+    fn truncated_writes_keep_a_receipt_within_budget() {
+        let response = json!({"id":42, "name":"x".repeat(200), "cursor":"next"});
+        for limit in [64, 96] {
+            let mut out = Vec::new();
+            let opts = Options {
+                completion: Some(receipt(&response)),
+                bytes: Some(limit),
+                ..Default::default()
+            };
+            write_output(response.clone(), opts, &mut out).unwrap();
+            assert!(out.len() <= limit);
+            let mut expected = json!({"truncated":true,"backend_succeeded":true,"retryable":false});
+            if limit == 96 {
+                expected["id"] = json!(42);
+                expected["cursor"] = json!("next");
+            }
+            assert_eq!(serde_json::from_slice::<Value>(&out).unwrap(), expected);
         }
     }
 
