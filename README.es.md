@@ -29,7 +29,7 @@ El agente necesita permiso para descargar archivos y ejecutar comandos locales. 
 
 ## Cómo trabaja el agente
 
-El catálogo 3.1.1 incluye **248 herramientas**. Hay 239 operaciones REST con nombre y nueve herramientas auxiliares, incluida una entrada de OAuth que deriva al proceso privado de autorización. La [CLI autónoma](src/direct.rs) sigue el estándar Cli-craft 0.3 (`agent-first-cli-2026`, Gold 8/8 gates: errores JSON RFC 9457 por `stderr` con códigos de salida semánticos `0`–`6`, `--format json|ndjson`, `schema --search`/`--limit`, truncado progresivo `--max-bytes` y TLS con `ring` sin CMake) y usa la implementación nativa de Rust. Funciona sin instalar Cli-craft. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API.
+El catálogo 3.1.2 incluye **248 herramientas**. Hay 239 operaciones REST con nombre y nueve herramientas auxiliares, incluida una entrada de OAuth que deriva al proceso privado de autorización. La [CLI autónoma](src/direct.rs) usa el límite de salida de Cli-craft 0.4. Para JSON y NDJSON, `--max-bytes` incluye los metadatos y el salto de línea final. Si no entran el indicador de truncado y los datos necesarios para continuar, la CLI termina con código 3 e informa `OUTPUT_BUDGET_TOO_SMALL` por `stderr`. Verificá cualquier escritura antes de repetirla. Funciona sin instalar Cli-craft. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API.
 
 ```sh
 tiendanube tools -s stock --json

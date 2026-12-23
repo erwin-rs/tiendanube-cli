@@ -2410,7 +2410,7 @@ dependencies = [
 
 [[package]]
 name = "tiendanube-mcp"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "anyhow",
  "axum",

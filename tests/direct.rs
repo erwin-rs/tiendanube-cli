@@ -99,7 +99,7 @@ fn direct_validation_fails_before_accessing_store() {
 }
 
 #[test]
-fn v03_introspection_ndjson_truncation_and_format_disambiguation() {
+fn introspection_ndjson_truncation_and_format_disambiguation() {
     let ver = success(&["--version", "--json"]);
     assert_eq!(ver["name"], "tiendanube");
     assert_eq!(ver["standard"], "agent-first-cli-2026");
@@ -159,4 +159,53 @@ fn v03_introspection_ndjson_truncation_and_format_disambiguation() {
     let err: Value = serde_json::from_slice(&bad.stderr).unwrap();
     assert_eq!(err["error"]["code"], "INVALID_INPUT");
     assert_eq!(err["error"]["type"], "urn:tiendanube:error:validation");
+}
+
+#[test]
+fn output_budget_includes_metadata_and_final_newline() {
+    for format in ["json", "ndjson"] {
+        let schema = |budget: &str| {
+            run(&[
+                "schema",
+                "--fields",
+                "command",
+                "--offset",
+                "7",
+                "--format",
+                format,
+                "--max-bytes",
+                budget,
+            ])
+        };
+        let full = schema("1000000");
+        assert!(full.status.success());
+        let len = full.stdout.len();
+        assert_eq!(schema(&len.to_string()).stdout, full.stdout);
+        for limit in [512, len - 1] {
+            let result = schema(&limit.to_string());
+            assert!(result.status.success());
+            assert!(result.stdout.len() <= limit && result.stdout.ends_with(b"\n"));
+            let mut lines: Vec<Value> = std::str::from_utf8(&result.stdout)
+                .unwrap()
+                .lines()
+                .map(|line| serde_json::from_str(line).unwrap())
+                .collect();
+            let meta = lines.pop().unwrap();
+            let shown = if format == "json" {
+                meta["items"].as_array().unwrap().len()
+            } else {
+                lines.len()
+            };
+            assert!(shown > 0);
+            assert_eq!(meta["shown_items"], shown);
+            assert_eq!(meta["next_offset"], 7 + shown);
+            assert_eq!(meta["size_hint"]["full_bytes"], len);
+            assert_eq!(meta["truncated"], true);
+        }
+        let tiny = schema("1");
+        assert_eq!(tiny.status.code(), Some(3));
+        assert!(tiny.stdout.is_empty());
+        let err: Value = serde_json::from_slice(&tiny.stderr).unwrap();
+        assert_eq!(err["error"]["code"], "OUTPUT_BUDGET_TOO_SMALL");
+    }
 }

@@ -29,7 +29,7 @@ Your agent needs permission to download files and run local commands. Keep acces
 
 ## Agent interface
 
-The 3.1.1 catalog exposes **248 tools**. It has 239 named REST operations and nine helpers, including an OAuth entry that directs the user to the private login flow. The [standalone command parser](src/direct.rs) follows Cli-craft 0.3 (`agent-first-cli-2026`, Gold 8/8 gates: RFC 9457 JSON errors on stderr with semantic exit codes `0`–`6`, `--format json|ndjson`, `schema --search`/`--limit`, progressive `--max-bytes` truncation, and `ring` TLS without CMake) and connects to the native Rust implementation. Cli-craft is not required at runtime. Permissions, store plans and API versions determine availability.
+The 3.1.2 catalog exposes **248 tools**. It has 239 named REST operations and nine helpers, including an OAuth entry that directs the user to the private login flow. The [standalone command parser](src/direct.rs) uses the Cli-craft 0.4 output budget. For JSON and NDJSON, `--max-bytes` counts metadata and the final newline. If even the truncation marker and required continuation details cannot fit, the CLI exits with code 3 and reports `OUTPUT_BUDGET_TOO_SMALL` on stderr. Check any write before retrying. Cli-craft is not required at runtime. Permissions, store plans and API versions determine availability.
 
 ```sh
 tiendanube tools -s stock --json

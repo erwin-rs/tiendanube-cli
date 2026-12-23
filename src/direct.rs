@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-//! Derived from Cli-craft 0.3 (Apache-2.0, see LICENSE-Cli-craft).
+//! Derived from Cli-craft 0.3 with 0.4 output budgeting (Apache-2.0, see LICENSE-Cli-craft).
 //! The reviewed flag map is generated at development time. Dispatch shares
 //! the native implementation with MCP and never starts a transport.
 use crate::server::Server;
@@ -601,37 +601,6 @@ async fn execute(cmd: &str, opts: &mut Options) -> Result<Option<Value>> {
     Ok(Some(value))
 }
 
-fn format_truncated_array(items: &[Value], max_bytes: usize, full_bytes: usize) -> String {
-    let total = items.len();
-    let hint = "Narrow --fields, reduce --page-size, or raise --max-bytes.";
-    let mut kept = Vec::new();
-    for item in items {
-        kept.push(item.clone());
-        let candidate = json!({
-            "items": kept,
-            "shown_items": kept.len(),
-            "total": total,
-            "truncated": true,
-            "size_hint": { "max_bytes": max_bytes, "full_bytes": full_bytes },
-            "recovery_hint": hint
-        })
-        .to_string();
-        if candidate.len() > max_bytes {
-            kept.pop();
-            break;
-        }
-    }
-    json!({
-        "items": kept,
-        "shown_items": kept.len(),
-        "total": total,
-        "truncated": true,
-        "size_hint": { "max_bytes": max_bytes, "full_bytes": full_bytes },
-        "recovery_hint": hint
-    })
-    .to_string()
-}
-
 fn output(mut v: Value, opts: &Options) -> Result<String> {
     if let Some(a) = v.as_array_mut() {
         let size = opts.page.unwrap_or(a.len());
@@ -698,62 +667,106 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
         }
     }
 
-    if opts.format == OutputFormat::Ndjson
-        && let Some(items) = v.as_array()
-    {
-        if items.is_empty() {
-            return Ok(json!({"items": [], "total": 0}).to_string());
-        }
-        let all_lines: Vec<String> = items.iter().map(Value::to_string).collect();
-        let full = all_lines.join("\n");
-        if let Some(max_bytes) = opts.bytes
-            && !opts.full
-            && full.len() > max_bytes
-        {
-            let mut lines = Vec::new();
-            let mut used = 0usize;
-            for line in &all_lines {
-                let next_len = if lines.is_empty() {
-                    line.len()
-                } else {
-                    used + 1 + line.len()
-                };
-                if next_len > max_bytes {
-                    break;
-                }
-                used = next_len;
-                lines.push(line.clone());
+    let nd = opts.format == OutputFormat::Ndjson && v.is_array();
+    let render = |value: &Value| {
+        if nd && let Some(a) = value.as_array() {
+            if a.is_empty() {
+                return json!({"items":[],"total":0}).to_string();
             }
-            let meta = json!({
-                "truncated": true,
-                "shown_items": lines.len(),
-                "total": items.len(),
-                "size_hint": { "max_bytes": max_bytes, "full_bytes": full.len() },
-                "recovery_hint": "Narrow --fields, reduce --page-size, or raise --max-bytes."
-            })
-            .to_string();
-            lines.push(meta);
-            return Ok(lines.join("\n"));
+            return a
+                .iter()
+                .map(Value::to_string)
+                .collect::<Vec<_>>()
+                .join("\n");
         }
-        return Ok(full);
+        value.to_string()
+    };
+    let out = render(&v);
+    let Some(limit) = opts.bytes.filter(|_| !opts.full) else {
+        return Ok(out);
+    };
+    if out.len() < limit {
+        return Ok(out);
     }
-
-    let out = v.to_string();
-    if let Some(max_bytes) = opts.bytes
-        && !opts.full
-        && out.len() > max_bytes
-    {
-        if let Some(items) = v.as_array() {
-            return Ok(format_truncated_array(items, max_bytes, out.len()));
+    let total = v.as_array().map(Vec::len);
+    let mut meta = json!({"truncated":true,"size_hint":{"max_bytes":limit,"full_bytes":out.len()+1},"recovery_hint":"Raise --max-bytes."});
+    if let Some(n) = total {
+        meta["total"] = json!(n);
+    }
+    if let Some(obj) = v.as_object() {
+        for k in [
+            "cursor",
+            "nextCursor",
+            "next_cursor",
+            "next",
+            "nextPageToken",
+            "pagination",
+        ] {
+            if let Some(value) = obj.get(k) {
+                meta[k] = value.clone();
+            }
         }
-        return Ok(json!({
-            "truncated": true,
-            "size_hint": { "max_bytes": max_bytes, "full_bytes": out.len() },
-            "recovery_hint": "Narrow --fields or raise --max-bytes."
-        })
-        .to_string());
     }
-    Ok(out)
+    if let Some(items) = v.as_array() {
+        let mut lo = 0;
+        let mut hi = items.len();
+        let mut best = None;
+        while lo <= hi {
+            let mid = lo + (hi - lo) / 2;
+            meta["shown_items"] = json!(mid);
+            meta["next_offset"] = json!(opts.offset.saturating_add(mid));
+            let candidate = if nd {
+                let mut lines = items[..mid]
+                    .iter()
+                    .map(Value::to_string)
+                    .collect::<Vec<_>>();
+                lines.push(meta.to_string());
+                lines.join("\n")
+            } else {
+                meta["items"] = json!(items[..mid]);
+                meta.to_string()
+            };
+            if candidate.len() < limit {
+                best = Some(candidate);
+                lo = mid + 1;
+            } else if mid == 0 {
+                break;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        if let Some(text) = best {
+            return Ok(text);
+        }
+    }
+    let map = meta.as_object_mut().unwrap();
+    for k in ["items", "next_offset", "shown_items", "total"] {
+        map.remove(k);
+    }
+    let text = meta.to_string();
+    if text.len() < limit {
+        return Ok(text);
+    }
+    meta["recovery_hint"] = json!("Raise limit");
+    meta["size_hint"] = json!({"max_bytes":limit});
+    for key in ["recovery_hint", "size_hint"] {
+        let text = meta.to_string();
+        if text.len() < limit {
+            return Ok(text);
+        }
+        meta.as_object_mut().unwrap().remove(key);
+    }
+    if meta.to_string().len() < limit {
+        Ok(meta.to_string())
+    } else {
+        Err(CliError::new(
+            3,
+            "OUTPUT_BUDGET_TOO_SMALL",
+            "validation",
+            "cannot fit continuation metadata within --max-bytes",
+        )
+        .with_hint("Raise --max-bytes. Verify any write before retrying."))
+    }
 }
 
 async fn start() -> Result<()> {
@@ -860,7 +873,6 @@ mod tests {
         )
         .unwrap();
         assert_eq!(trunc["truncated"], true);
-        assert!(trunc["size_hint"]["full_bytes"].is_u64());
-        assert!(trunc["recovery_hint"].is_string());
+        assert_eq!(trunc, json!({"truncated": true}));
     }
 }

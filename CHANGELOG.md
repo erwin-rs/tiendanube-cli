@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.2
+
+- Upgraded output budget handling in the standalone `tiendanube` CLI (`src/direct.rs`) to **Cli-craft 0.4**:
+  - For JSON and NDJSON, `--max-bytes` strictly counts truncation metadata and the trailing newline.
+  - Budgets too small for the truncation marker and required continuation details fail loudly with exit code `3` and `OUTPUT_BUDGET_TOO_SMALL` on `stderr`.
+  - Regenerated and verified the multilingual static website (`docs/`), `llms.txt`, and `sitemap.xml`.
+
 ## 3.1.1
 
 - Upgraded the standalone `tiendanube` CLI parser (`src/direct.rs`) to **Cli-craft 0.3** (`agent-first-cli-2026`, passing `cli-craft audit run` at **Gold 8/8 gates**):

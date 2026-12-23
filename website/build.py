@@ -10,7 +10,7 @@ repo='https://github.com/erwin-rs/tiendanube-cli'
 release=repo+'/releases/latest'
 guide=repo+'/blob/main/SKILL.md'
 ver=next(line.split('"')[1] for line in Path('Cargo.toml').read_text().splitlines() if line.startswith('version ='))
-lastmod='2026-12-18'
+lastmod='2026-12-22'
 gsc_file='googleed44a463545cd910.html'
 docs=Path('docs')
 contract=json.loads(Path('src/data/mcp_contract.json').read_text())['tools']
@@ -42,7 +42,7 @@ features=[
     'Paid and unshipped order tracking, batch variant stock/price updates, and --dry-run validation',
     'Supports Tiendanube (api.tiendanube.com) and Nuvemshop Brazil (api.nuvemshop.com.br) Admin API 2026-11',
     'Confirmation safeguard (--yes) for destructive operations and private local credential storage',
-    'Cli-craft 0.3 Gold (8/8 gates): RFC 9457 JSON errors on stderr with semantic exit codes (0–6), NDJSON, progressive --max-bytes truncation, and ring TLS',
+    'Cli-craft 0.4 Gold (8/8 gates): RFC 9457 JSON errors on stderr with semantic exit codes (0–6), NDJSON, strict --max-bytes budgets (counting metadata and final newline, OUTPUT_BUDGET_TOO_SMALL), and ring TLS',
 ]
 def add_page(path,title,description,body,lang='es',faq=None,howto=None):
     home=path in homes.values()
