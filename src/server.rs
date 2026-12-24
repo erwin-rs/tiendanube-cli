@@ -151,9 +151,7 @@ impl Server {
                     .api
                     .request(method, path, version, query, body)
                     .await
-                    .map_err(|error| {
-                        anyhow!(client::format_error(&error, "the scope of that resource"))
-                    })?;
+                    .map_err(|error| client::explain(error, "the scope of that resource"))?;
                 Ok(format::render(&response.data, "json").into_result())
             }
             "tiendanube_create_combo" | "tiendanube_product_image_add_from_file" => {

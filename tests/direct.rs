@@ -106,6 +106,7 @@ fn validate_output_before_writes_and_keep_read_errors_distinct() {
                 "products-create",
                 "--name",
                 r#"{"es":"test"}"#,
+                "--yes",
                 "--max-bytes",
                 "63",
             ],
@@ -144,7 +145,7 @@ fn introspection_ndjson_truncation_and_format_disambiguation() {
     let ver = success(&["--version", "--json"]);
     assert_eq!(ver["name"], "tiendanube");
     assert_eq!(ver["version"], env!("CARGO_PKG_VERSION"));
-    assert_eq!(ver["generator_version"], "0.5.0");
+    assert_eq!(ver["generator_version"], "0.6.0");
     assert_eq!(ver["standard"], "agent-first-cli-2026");
 
     let one = success(&["schema", "--fields", "command", "--limit", "1", "--json"]);
@@ -189,6 +190,19 @@ fn introspection_ndjson_truncation_and_format_disambiguation() {
     ]);
     assert_eq!(plan["dry_run"], true);
     assert!(plan["planned_actions"].is_array());
+    let new_plan = success(&[
+        "fulfillment-labels-download",
+        "--id",
+        "1",
+        "--label-id",
+        "2",
+        "--arg-format",
+        "pdf",
+        "--format",
+        "json",
+        "--dry-run",
+    ]);
+    assert_eq!(new_plan, plan);
 
     let bad = run(&[
         "products-list",
@@ -254,7 +268,7 @@ fn output_budget_includes_metadata_and_final_newline() {
 }
 
 #[test]
-fn result_file_and_items_path_follow_cli_craft_0_5_contract() {
+fn result_file_and_items_path_follow_cli_craft_contract() {
     let dir = tempfile::tempdir().unwrap();
     let out_path = dir.path().join("schema.json");
     let out_str = out_path.to_str().unwrap();
@@ -303,4 +317,104 @@ fn result_file_and_items_path_follow_cli_craft_0_5_contract() {
     assert_eq!(paged["recipes"].as_array().unwrap().len(), 2);
     assert!(paged["recipes"][0].as_object().unwrap().len() == 1);
     assert!(paged["recipes"][0].get("id").is_some());
+}
+
+#[test]
+fn every_write_needs_yes_and_reads_do_not() {
+    for args in [
+        vec!["products-create", "--name", r#"{"es":"x"}"#],
+        vec!["orders-close", "--id", "1"],
+        vec!["api-request", "--method", "POST", "--path", "/pages"],
+    ] {
+        let result = run(&args);
+        assert_eq!(result.status.code(), Some(3), "{args:?}");
+        let err: Value = serde_json::from_slice(&result.stderr).unwrap();
+        assert_eq!(err["error"]["code"], "CONFIRMATION_REQUIRED");
+    }
+    for (args, confirm) in [
+        (
+            vec!["products-create", "--name", r#"{"es":"x"}"#, "--dry-run"],
+            true,
+        ),
+        (vec!["api-request", "--path", "/store", "--dry-run"], false),
+        (vec!["products-list", "--dry-run"], false),
+    ] {
+        assert_eq!(success(&args)["requires_confirmation"], confirm, "{args:?}");
+    }
+    // A read gets past the confirmation and stops at the missing credentials.
+    let read = run(&["store", "get"]);
+    assert_eq!(read.status.code(), Some(4));
+    let err: Value = serde_json::from_slice(&read.stderr).unwrap();
+    assert_eq!(err["error"]["code"], "AUTH_ERROR");
+}
+
+#[test]
+fn large_catalog_is_paged_and_unknown_names_suggest_commands() {
+    let page = success(&["schema"]);
+    assert_eq!(page["total"], 248);
+    assert_eq!(page["truncated"], true);
+    assert_eq!(page["next_offset"], 50);
+    assert_eq!(page["items"].as_array().unwrap().len(), 50);
+    let last = success(&["schema", "--offset", "200"]);
+    assert_eq!(last["next_offset"], Value::Null);
+    assert_eq!(last["items"].as_array().unwrap().len(), 48);
+    assert_eq!(
+        success(&["schema", "--full"]).as_array().unwrap().len(),
+        248
+    );
+    assert!(
+        !success(&["schema", "--search", "stock variants"])
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+    let bad = run(&["list-products"]);
+    assert_eq!(bad.status.code(), Some(2));
+    let err: Value = serde_json::from_slice(&bad.stderr).unwrap();
+    assert!(
+        err["error"]["details"]["similar"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|c| c == "products-list")
+    );
+    let secrets = run(&["store", "get", "--show-secrets"]);
+    assert_eq!(secrets.status.code(), Some(3));
+}
+
+#[test]
+fn legacy_exec_confirms_writes_and_keeps_existing_files() {
+    for args in [
+        vec!["call", "products-delete", "--arg", "id=1"],
+        vec![
+            "exec",
+            "tiendanube_products_create",
+            "--params",
+            r#"{"name":{"es":"x"}}"#,
+        ],
+    ] {
+        let result = run(&args);
+        assert_eq!(result.status.code(), Some(3), "{args:?}");
+        let body: Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert!(body["error"].as_str().unwrap().contains("--yes"));
+    }
+    let plan = success(&["call", "products-delete", "--arg", "id=1", "--dry-run"]);
+    assert_eq!(plan["requires_confirmation"], true);
+
+    let dir = tempfile::tempdir().unwrap();
+    let out = dir.path().join("mine.json");
+    let out_str = out.to_str().unwrap();
+    std::fs::write(&out, "keep").unwrap();
+    let result = run(&["call", "start-here", "--out", out_str]);
+    assert!(!result.status.success());
+    assert_eq!(std::fs::read_to_string(&out).unwrap(), "keep");
+    success(&["call", "start-here", "--out", out_str, "--overwrite"]);
+    assert_ne!(std::fs::read_to_string(&out).unwrap(), "keep");
+
+    // A call that fails leaves no empty reservation behind.
+    let unused = dir.path().join("unused.json");
+    let result = run(&["call", "store-get", "--out", unused.to_str().unwrap()]);
+    assert_eq!(result.status.code(), Some(4));
+    assert!(!unused.exists());
+    assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
 }

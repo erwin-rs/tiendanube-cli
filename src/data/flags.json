@@ -1395,7 +1395,7 @@
   "tiendanube_fulfillment_labels_download": {
     "id": "id",
     "label-id": "label_id",
-    "format": "format",
+    "arg-format": "format",
     "types": "types"
   },
   "tiendanube_shipping_options_list": {},

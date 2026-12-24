@@ -1,8 +1,10 @@
 use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use crate::client::Cause;
 use crate::core::{
     output::{self, OutputFormat, OutputOptions},
     storage::atomic_write_bytes,
@@ -50,6 +52,9 @@ pub struct ExecArgs {
     /// Valida esquema y ruta sin usar la red ni escribir archivos.
     #[arg(long)]
     pub dry_run: bool,
+    /// Confirma una operación que puede cambiar o borrar datos de la tienda.
+    #[arg(long)]
+    pub yes: bool,
     /// Formato de Cli-craft para la salida estándar.
     #[arg(long, value_enum, conflicts_with = "pretty")]
     pub format: Option<OutputFormat>,
@@ -71,6 +76,9 @@ pub struct ExecArgs {
     /// Guarda la salida completa en un archivo y devuelve solo un resumen compacto.
     #[arg(long)]
     pub out: Option<PathBuf>,
+    /// Permite que --out reemplace un archivo que ya existe.
+    #[arg(long)]
+    pub overwrite: bool,
     /// Si la salida supera N caracteres, la guarda en disco y devuelve un resumen acotado (0 = sin límite).
     #[arg(long = "max-chars", default_value_t = 0)]
     pub max_chars: usize,
@@ -91,6 +99,42 @@ pub fn slugify(tool_name: &str) -> String {
         .replace(['_', '.'], "-")
         .trim_matches('-')
         .to_ascii_lowercase()
+}
+
+/// Anything that can change the store asks for --yes. Previews and raw GETs only read.
+pub fn needs_confirmation(read_only: bool, tool: &str, params: &Value) -> bool {
+    !(read_only
+        || tool == "tiendanube_create_combo" && params["dry_run"] == true
+        || tool == "tiendanube_api_request" && params["method"].as_str().unwrap_or("GET") == "GET")
+}
+
+fn emit(text: &str) -> Result<()> {
+    let mut out = std::io::stdout().lock();
+    writeln!(out, "{text}")
+        .and_then(|_| out.flush())
+        .context("stdout write failed")
+}
+
+/// Create the `--out` file before the call, so a taken path fails before any write.
+fn reserve(path: &Path) -> Result<()> {
+    if let Some(parent) = path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent)?;
+    }
+    let mut open = fs::OpenOptions::new();
+    open.create_new(true).write(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        open.mode(0o600);
+    }
+    open.open(path).map(drop).with_context(|| {
+        format!(
+            "No se creó {}. Next step: choose a new path or add --overwrite.",
+            path.display()
+        )
+    })
 }
 
 fn resolve_tool<'a>(tools: &'a [Tool], reference: &str) -> Result<&'a Tool> {
@@ -449,39 +493,89 @@ impl ExecArgs {
             )
         }
 
+        let read_only = tool.annotations.as_ref().and_then(|a| a.read_only_hint) == Some(true);
+        let writes = needs_confirmation(read_only, &tool_name, &Value::Object(params.clone()));
         if self.dry_run {
-            let plan = server.plan(&tool_name, params)?;
-            println!("{}", dump_json(&plan, self.pretty)?);
+            let mut plan = server.plan(&tool_name, params)?;
+            plan["requires_confirmation"] = json!(writes);
+            emit(&dump_json(&plan, self.pretty)?)?;
             return Ok(ExitCode::SUCCESS);
         }
-        let call_result = match server.invoke_tool(&tool_name, Some(params)).await {
+        if writes && !self.yes {
+            // Report invalid input first: it needs no confirmation to be fixed.
+            server.plan(&tool_name, params)?;
+            return Err(Cause::Confirmation(format!(
+                "{tool_name} may change or delete data and requires --yes. Next step: preview it with --dry-run and add --yes only when the user authorized this exact action."
+            ))
+            .into());
+        }
+        let reserved = match &self.out {
+            Some(path) if !self.overwrite => {
+                reserve(path)?;
+                Some(path.clone())
+            }
+            _ => None,
+        };
+        let result = self.call(&server, &tool_name, params, writes).await;
+        // A result is never empty, so an empty reservation means that nothing was saved.
+        if let Some(path) = reserved
+            && fs::metadata(&path).is_ok_and(|m| m.len() == 0)
+        {
+            let _ = fs::remove_file(path);
+        }
+        result
+    }
+
+    async fn call(
+        &self,
+        server: &Server,
+        tool_name: &str,
+        params: JsonObject,
+        writes: bool,
+    ) -> Result<ExitCode> {
+        let call_result = match server.invoke_tool(tool_name, Some(params)).await {
             Ok(res) => res,
             Err(err) => {
                 if self.envelope {
-                    println!(
-                        "{}",
-                        dump_json(
-                            &json!({"ok": false, "result": {"isError": true, "data": err.to_string()}}),
-                            self.pretty
-                        )?
-                    );
-                    return Ok(ExitCode::FAILURE);
+                    emit(&dump_json(
+                        &json!({"ok": false, "result": {"isError": true, "data": err.to_string()}}),
+                        self.pretty,
+                    )?)?;
+                    return Ok(ExitCode::from(crate::direct::exit_code(&err)));
                 }
                 return Err(err);
             }
         };
+        let receipt = (writes && call_result.is_error != Some(true)).then(|| {
+            crate::direct::receipt(
+                call_result
+                    .structured_content
+                    .as_ref()
+                    .unwrap_or(&Value::Null),
+            )
+        });
+        self.deliver(&call_result, tool_name)
+            .map_err(|error| match receipt {
+                Some(receipt) => anyhow!(
+                    "OUTPUT_AFTER_SUCCESS: the operation succeeded but its output failed ({error}). Receipt: {receipt}. Next step: do not repeat it; check the result with a read."
+                ),
+                None => error,
+            })
+    }
 
-        let unpacked = unpack_call_result(&call_result, self.include_base64)?;
+    fn deliver(&self, call_result: &CallToolResult, tool_name: &str) -> Result<ExitCode> {
+        let mut unpacked = unpack_call_result(call_result, self.include_base64)?;
+        crate::direct::redact(&mut unpacked);
 
         let is_error = unpacked
             .get("isError")
             .and_then(Value::as_bool)
             .unwrap_or(false);
         if self.envelope {
-            println!(
-                "{}",
-                dump_json(&json!({"ok": !is_error,"result":unpacked}), self.pretty)?
-            );
+            emit(&dump_json(
+                &json!({"ok": !is_error,"result":unpacked}),
+                self.pretty,
+            )?)?;
             return Ok(if is_error {
                 ExitCode::FAILURE
             } else {
@@ -489,7 +583,7 @@ impl ExecArgs {
             });
         }
         if is_error {
-            println!("{}", dump_json(&unpacked, self.pretty)?);
+            emit(&dump_json(&unpacked, self.pretty)?)?;
             return Ok(ExitCode::FAILURE);
         }
 
@@ -507,6 +601,7 @@ impl ExecArgs {
         if let Some(ref out_path) = self.out {
             if let Some(parent) = out_path.parent()
                 && !parent.as_os_str().is_empty()
+                && self.overwrite
             {
                 fs::create_dir_all(parent)?;
             }
@@ -514,7 +609,7 @@ impl ExecArgs {
             atomic_write_bytes(out_path, format!("{rendered}\n").as_bytes(), true)
                 .map_err(craft_error)?;
             let summary = summarize_saved(out_path, &rendered, &data);
-            println!("{}", dump_json(&summary, self.pretty)?);
+            emit(&dump_json(&summary, self.pretty)?)?;
             return Ok(ExitCode::SUCCESS);
         }
 
@@ -535,7 +630,7 @@ impl ExecArgs {
                 "hint": "Use --fields or --out to filter before printing, or read saved_to.",
                 "preview": preview,
             });
-            println!("{}", dump_json(&envelope, self.pretty)?);
+            emit(&dump_json(&envelope, self.pretty)?)?;
             return Ok(ExitCode::SUCCESS);
         }
 
@@ -550,12 +645,9 @@ impl ExecArgs {
                 quiet: true,
                 verbose: false,
             };
-            println!(
-                "{}",
-                output::render_value(&data, None, &tool_name, &opts).map_err(craft_error)?
-            );
+            emit(&output::render_value(&data, None, tool_name, &opts).map_err(craft_error)?)?;
         } else {
-            println!("{rendered}");
+            emit(&rendered)?;
         }
         Ok(ExitCode::SUCCESS)
     }

@@ -1,7 +1,9 @@
-// Adapted from Cli-craft 0.5.0 for Tiendanube cross-platform use without adding rustix/sha2 dependencies.
+// Adapted from Cli-craft 0.6.0 for Tiendanube cross-platform use without adding rustix/sha2 dependencies.
+// Lock files live in the runtime directory, named with the standard hasher.
 // mode_0600 applies to Unix only.
 use std::env;
 use std::fs::{self, File, OpenOptions};
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
@@ -161,7 +163,7 @@ impl XdgPaths {
     }
 }
 
-/// Crash-safe atomic file write: acquire sibling lockfile (`File::lock`),
+/// Crash-safe atomic file write: lock (`File::lock`),
 /// write to `NamedTempFile` in same directory, call `sync_all()`, and atomically `persist()` (rename).
 pub fn atomic_write_bytes(target: &Path, bytes: &[u8], mode_0600: bool) -> Result<(), AppError> {
     #[cfg(not(unix))]
@@ -178,102 +180,84 @@ pub fn atomic_write_bytes(target: &Path, bytes: &[u8], mode_0600: bool) -> Resul
         )
     })?;
 
-    let lock_path = lock_path_for(target);
-    let lock_file = OpenOptions::new()
+    // Serializes writers, as Windows refuses concurrent renames. Released on drop.
+    let _lock = lock_file_for(target);
+
+    let mut tmp = NamedTempFile::new_in(parent).map_err(|e| {
+        AppError::operational(
+            "TEMP_FILE_FAILED",
+            format!(
+                "Failed to create temporary file in '{}': {e}",
+                parent.display()
+            ),
+            "Verify free disk space and directory permissions.",
+        )
+    })?;
+
+    #[cfg(unix)]
+    if mode_0600 {
+        use std::os::unix::fs::PermissionsExt;
+        let perms = fs::Permissions::from_mode(0o600);
+        fs::set_permissions(tmp.path(), perms).map_err(|e| {
+            AppError::operational(
+                "CHMOD_FAILED",
+                format!("Failed to set 0600 permissions: {e}"),
+                "Verify filesystem supports POSIX permissions.",
+            )
+        })?;
+    }
+
+    tmp.write_all(bytes).map_err(|e| {
+        AppError::operational(
+            "FILE_WRITE_FAILED",
+            format!("Failed to write file '{}': {e}", target.display()),
+            "Verify disk space and retry.",
+        )
+    })?;
+
+    tmp.as_file().sync_all().map_err(|e| {
+        AppError::operational(
+            "FILE_SYNC_FAILED",
+            format!("Failed to fsync temporary file: {e}"),
+            "Verify disk health and retry.",
+        )
+    })?;
+
+    tmp.persist(target).map_err(|e| {
+        AppError::operational(
+            "ATOMIC_RENAME_FAILED",
+            format!(
+                "Failed to atomically replace '{}': {}",
+                target.display(),
+                e.error
+            ),
+            "Verify target path is writable and not a directory.",
+        )
+    })?;
+
+    // Best-effort parent dir sync for rename durability.
+    if let Ok(dir_handle) = File::open(parent) {
+        let _ = dir_handle.sync_all();
+    }
+    Ok(())
+}
+
+/// Best effort: the rename is atomic without it. It stays out of the target folder,
+/// so a saved result never leaves a `.lock` file next to it.
+fn lock_file_for(target: &Path) -> Option<File> {
+    let dir = XdgPaths::resolve().runtime_dir.join("locks");
+    fs::create_dir_all(&dir).ok()?;
+    let mut key = DefaultHasher::new();
+    std::path::absolute(target).ok()?.hash(&mut key);
+    let file = OpenOptions::new()
         .create(true)
         .read(true)
         .write(true)
         .truncate(false)
-        .open(&lock_path)
-        .map_err(|e| {
-            AppError::operational(
-                "LOCK_OPEN_FAILED",
-                format!("Failed to open lockfile '{}': {e}", lock_path.display()),
-                "Verify directory write permissions.",
-            )
-        })?;
-
-    lock_file.lock().map_err(|e| {
-        AppError::transient(
-            "LOCK_ACQUIRE_FAILED",
-            format!(
-                "Failed to acquire exclusive lock on '{}': {e}",
-                lock_path.display()
-            ),
-            "Another process holds the lock; retry shortly.",
-        )
-    })?;
-
-    let write_res = (|| -> Result<(), AppError> {
-        let mut tmp = NamedTempFile::new_in(parent).map_err(|e| {
-            AppError::operational(
-                "TEMP_FILE_FAILED",
-                format!(
-                    "Failed to create temporary file in '{}': {e}",
-                    parent.display()
-                ),
-                "Verify free disk space and directory permissions.",
-            )
-        })?;
-
-        #[cfg(unix)]
-        if mode_0600 {
-            use std::os::unix::fs::PermissionsExt;
-            let perms = fs::Permissions::from_mode(0o600);
-            fs::set_permissions(tmp.path(), perms).map_err(|e| {
-                AppError::operational(
-                    "CHMOD_FAILED",
-                    format!("Failed to set 0600 permissions: {e}"),
-                    "Verify filesystem supports POSIX permissions.",
-                )
-            })?;
-        }
-
-        tmp.write_all(bytes).map_err(|e| {
-            AppError::operational(
-                "FILE_WRITE_FAILED",
-                format!("Failed to write file '{}': {e}", target.display()),
-                "Verify disk space and retry.",
-            )
-        })?;
-
-        tmp.as_file().sync_all().map_err(|e| {
-            AppError::operational(
-                "FILE_SYNC_FAILED",
-                format!("Failed to fsync temporary file: {e}"),
-                "Verify disk health and retry.",
-            )
-        })?;
-
-        tmp.persist(target).map_err(|e| {
-            AppError::operational(
-                "ATOMIC_RENAME_FAILED",
-                format!(
-                    "Failed to atomically replace '{}': {}",
-                    target.display(),
-                    e.error
-                ),
-                "Verify target path is writable and not a directory.",
-            )
-        })?;
-
-        // Best-effort parent dir sync for rename durability.
-        if let Ok(dir_handle) = File::open(parent) {
-            let _ = dir_handle.sync_all();
-        }
-        Ok(())
-    })();
-
-    let _ = lock_file.unlock();
-    write_res
-}
-
-fn lock_path_for(target: &Path) -> PathBuf {
-    let fname = target
-        .file_name()
-        .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_else(|| "state".to_string());
-    target.with_file_name(format!(".{fname}.lock"))
+        .open(dir.join(format!("l-{:x}.lock", key.finish())))
+        .ok()?;
+    file.lock().ok()?;
+    Some(file)
 }
 
 /// Read a JSON object file if it exists, otherwise return an empty JSON map.
@@ -350,5 +334,7 @@ mod tests {
         }
         let map = read_json_map(&target).expect("valid json after concurrent writes");
         assert!(map.contains_key("worker"));
+        let left: Vec<_> = std::fs::read_dir(tmp.path()).expect("list").collect();
+        assert_eq!(left.len(), 1, "no lock or temporary file stays behind");
     }
 }

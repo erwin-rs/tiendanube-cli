@@ -39,7 +39,27 @@ pub struct ApiError {
     pub method: String,
     pub path: String,
     pub payload: Value,
+    pub retry_after_ms: Option<u64>,
 }
+
+/// Causes without an HTTP status that still have their own exit code.
+#[derive(Debug)]
+pub enum Cause {
+    Auth(String),
+    Transient(String),
+    Confirmation(String),
+}
+
+impl fmt::Display for Cause {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Auth(text) | Self::Transient(text) | Self::Confirmation(text) => {
+                f.write_str(text)
+            }
+        }
+    }
+}
+impl std::error::Error for Cause {}
 
 impl fmt::Display for ApiError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -112,22 +132,23 @@ impl Api {
             ));
         }
         let credentials = state::resolve()?;
+        let auth = |text: &str| anyhow::Error::new(Cause::Auth(text.to_owned()));
         let missing = || {
-            anyhow!(
-                "Store ID and access token are required. Next step: run tiendanube-mcp onboard or follow guides/AGENT_INSTALL.md."
+            auth(
+                "Store ID and access token are required. Next step: run tiendanube-mcp onboard or follow guides/AGENT_INSTALL.md.",
             )
         };
         let store = credentials.store_id.ok_or_else(missing)?;
         if store.is_empty() || !store.bytes().all(|c| c.is_ascii_digit()) {
-            bail!(
-                "Store ID must be numeric. Next step: use the store ID shown by Tiendanube in configure."
-            );
+            return Err(auth(
+                "Store ID must be numeric. Next step: use the store ID shown by Tiendanube in configure.",
+            ));
         }
         let token = credentials.access_token.ok_or_else(missing)?;
         if token.is_empty() || token.chars().any(char::is_whitespace) {
-            bail!(
-                "The access token is invalid. Next step: run tiendanube-mcp configure with the token from your store."
-            );
+            return Err(auth(
+                "The access token is invalid. Next step: run tiendanube-mcp configure with the token from your store.",
+            ));
         }
         let origin = credentials
             .api_domain
@@ -227,12 +248,17 @@ impl Api {
                 request = request.json(body);
             }
             let mut response = request.send().await.map_err(|error| {
-                let detail = if error.is_timeout() { "request timed out" } else { "connection failed" };
-                if method == Method::GET {
-                    anyhow!("Tiendanube {detail}. Next step: retry or narrow the query.")
+                let detail = if error.is_timeout() {
+                    "request timed out"
                 } else {
-                    anyhow!("Tiendanube {detail}. Next step: check whether the change took effect before retrying.")
-                }
+                    "connection failed"
+                };
+                let next = if method == Method::GET {
+                    "retry or narrow the query"
+                } else {
+                    "check whether the change took effect before retrying"
+                };
+                Cause::Transient(format!("Tiendanube {detail}. Next step: {next}."))
             })?;
             let status = response.status().as_u16();
             let headers = response.headers().clone();
@@ -253,7 +279,9 @@ impl Api {
                 continue;
             }
             let mut bytes = Vec::new();
-            while let Some(chunk) = response.chunk().await.map_err(|_| anyhow!("Tiendanube response interrupted. Next step: check the operation status before retrying."))? {
+            while let Some(chunk) = response.chunk().await.map_err(|_| {
+                Cause::Transient("Tiendanube response interrupted. Next step: check the operation status before retrying.".into())
+            })? {
                 if bytes.len() + chunk.len() > MAX_RESPONSE {
                     bail!("The Tiendanube response exceeds 16 MiB. Next step: narrow the fields or lower per_page.");
                 }
@@ -266,11 +294,20 @@ impl Api {
                     .unwrap_or_else(|_| json!({"raw":String::from_utf8_lossy(&bytes)}))
             };
             if !(200..300).contains(&status) {
+                // The bucket reset header is present on every answer, so it only counts on 429.
+                let retry_after_ms = numeric_header(&headers, "retry-after")
+                    .map(|seconds| seconds.saturating_mul(1000))
+                    .or_else(|| {
+                        (status == 429)
+                            .then(|| numeric_header(&headers, "x-rate-limit-reset"))
+                            .flatten()
+                    });
                 return Err(ApiError {
                     status,
                     method: method.to_string(),
                     path: url.path().into(),
-                    payload: remove_token_fields(data),
+                    payload: remove_token_fields(data, &token),
+                    retry_after_ms,
                 }
                 .into());
             }
@@ -278,16 +315,23 @@ impl Api {
                 data = json!({"success":true});
             }
             return Ok(ApiResponse {
-                data: remove_token_fields(data),
+                data: remove_token_fields(data, &token),
                 headers,
             });
         }
-        bail!("Tiendanube rate limit reached. Next step: wait a few seconds and try again.")
+        Err(Cause::Transient(
+            "Tiendanube rate limit reached. Next step: wait a few seconds and try again.".into(),
+        )
+        .into())
     }
 }
 
-fn remove_token_fields(mut value: Value) -> Value {
+/// Drop credential fields, and hide the token of this call wherever the backend echoes it.
+fn remove_token_fields(mut value: Value, token: &str) -> Value {
     match &mut value {
+        Value::String(text) if token.len() >= 6 && text.contains(token) => {
+            *text = text.replace(token, "[REDACTED]");
+        }
         Value::Object(object) => {
             object.retain(|key, _| {
                 !["access_token", "client_secret", "refresh_token"]
@@ -295,12 +339,12 @@ fn remove_token_fields(mut value: Value) -> Value {
                     .any(|secret| key.eq_ignore_ascii_case(secret))
             });
             for value in object.values_mut() {
-                *value = remove_token_fields(std::mem::take(value));
+                *value = remove_token_fields(std::mem::take(value), token);
             }
         }
         Value::Array(values) => {
             for value in values {
-                *value = remove_token_fields(std::mem::take(value));
+                *value = remove_token_fields(std::mem::take(value), token);
             }
         }
         _ => {}
@@ -375,6 +419,12 @@ pub fn validate_path(path: &str) -> Result<()> {
     Ok(())
 }
 
+/// Readable text for the caller, keeping the typed cause behind it.
+pub fn explain(error: anyhow::Error, scope: &str) -> anyhow::Error {
+    let text = format_error(&error, scope);
+    error.context(text)
+}
+
 pub fn format_error(error: &anyhow::Error, scope: &str) -> String {
     let Some(api) = error.downcast_ref::<ApiError>() else {
         return error.to_string();
@@ -410,4 +460,54 @@ pub fn format_error(error: &anyhow::Error, scope: &str) -> String {
         "Error {} on {} {}.{detail}\nNext step: {next}",
         api.status, api.method, api.path
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use axum::{Json, Router, http::StatusCode, routing::get};
+
+    use super::*;
+
+    #[tokio::test]
+    async fn failures_keep_their_cause_and_never_echo_the_token() -> Result<()> {
+        let app = Router::new()
+            .route(
+                "/2026-11/42/missing",
+                get(|| async {
+                    (
+                        StatusCode::TOO_MANY_REQUESTS,
+                        [("retry-after", "0")],
+                        Json(json!({"message":"slow down fixture-secret"})),
+                    )
+                }),
+            )
+            .route(
+                "/2026-11/42/echo",
+                get(|| async { Json(json!({"note":"sent fixture-secret", "access_token":"a"})) }),
+            );
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
+        let api = Api::mock(
+            &format!("http://{}", listener.local_addr()?),
+            "fixture-secret",
+        );
+        let worker = tokio::spawn(async move { axum::serve(listener, app).await });
+        let echo = api
+            .request("GET", "/echo", None, &Value::Null, None)
+            .await?;
+        assert_eq!(echo.data, json!({"note":"sent [REDACTED]"}));
+        let Err(error) = api
+            .request("GET", "/missing", None, &Value::Null, None)
+            .await
+        else {
+            panic!("expected a rate limit");
+        };
+        worker.abort();
+        let text = format_error(&error, "read_products");
+        let explained = explain(error, "read_products");
+        assert_eq!(explained.to_string(), text);
+        let cause = explained.downcast_ref::<ApiError>().expect("typed cause");
+        assert_eq!((cause.status, cause.retry_after_ms), (429, Some(0)));
+        assert!(!cause.payload.to_string().contains("fixture-secret"));
+        Ok(())
+    }
 }

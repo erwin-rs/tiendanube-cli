@@ -10,7 +10,7 @@ use tempfile::NamedTempFile;
 
 use crate::{
     catalog,
-    client::{Api, format_error},
+    client::{Api, explain},
     state,
     workflows::text_of,
 };
@@ -183,7 +183,7 @@ pub(crate) async fn audit(api: &Api, options: AuditOptions, local_files: bool) -
         let response = match api.request("GET", "/products", None, &query, None).await {
             Ok(response) => response,
             Err(error) if catalog::last_page_error(&error) => break,
-            Err(error) => bail!("{}", format_error(&error, "read_products")),
+            Err(error) => return Err(explain(error, "read_products")),
         };
         total = total.or_else(|| catalog::page_total(&response.headers));
         let items = response.data.as_array().context(

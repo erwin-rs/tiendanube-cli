@@ -7,7 +7,7 @@ use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
 use crate::{
-    client::{Api, ApiError, format_error, id_segment},
+    client::{Api, ApiError, explain, id_segment},
     format,
 };
 
@@ -171,7 +171,7 @@ impl Endpoint {
                 page,
                 per_page,
             ),
-            Err(error) => bail!("{}", format_error(&error, &self.scope)),
+            Err(error) => return Err(explain(error, &self.scope)),
         };
         Ok(format::render(
             &payload,

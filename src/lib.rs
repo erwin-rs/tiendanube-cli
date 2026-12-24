@@ -246,7 +246,7 @@ pub async fn run() -> ExitCode {
             } else {
                 eprintln!("{error}");
             }
-            ExitCode::FAILURE
+            ExitCode::from(direct::exit_code(&error))
         }
     }
 }

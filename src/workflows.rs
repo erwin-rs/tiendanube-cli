@@ -11,7 +11,7 @@ use rmcp::model::CallToolResult;
 use rust_decimal::{Decimal, RoundingStrategy, prelude::ToPrimitive};
 use serde_json::{Value, json};
 
-use crate::client::{Api, format_error, id_segment};
+use crate::client::{Api, explain, id_segment};
 use crate::format::{pretty, workflow_result};
 
 const MAX_IMAGE_BYTES: usize = 10 * 1024 * 1024;
@@ -294,7 +294,7 @@ async fn upload_image(
     api.request("POST", &path, None, &NULL, Some(&body))
         .await
         .map(|response| response.data)
-        .map_err(|error| anyhow!(format_error(&error, "write_products")))
+        .map_err(|error| explain(error, "write_products"))
 }
 
 async fn add_image(api: &Api, input: &Value, local_files: bool) -> Result<CallToolResult> {
@@ -444,7 +444,7 @@ async fn create_combo(api: &Api, input: &Value, local_files: bool) -> Result<Cal
             None,
         )
         .await
-        .map_err(|error| anyhow!(format_error(&error, "read_products")))?
+        .map_err(|error| explain(error, "read_products"))?
         .data;
     let lang = store["main_language"]
         .as_str()
@@ -473,7 +473,7 @@ async fn create_combo(api: &Api, input: &Value, local_files: bool) -> Result<Cal
                         None,
                     )
                     .await
-                    .map_err(|error| anyhow!(format_error(&error, "read_products")))?
+                    .map_err(|error| explain(error, "read_products"))?
                     .data;
                 entry.insert(product)
             }
@@ -668,7 +668,7 @@ async fn create_combo(api: &Api, input: &Value, local_files: bool) -> Result<Cal
     let created = api
         .request("POST", "/products", None, &NULL, Some(&body))
         .await
-        .map_err(|error| anyhow!(format_error(&error, "write_products")))?
+        .map_err(|error| explain(error, "write_products"))?
         .data;
     let created_id = &created["id"];
     if let Err(error) = id(created_id) {
