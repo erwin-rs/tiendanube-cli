@@ -104,13 +104,13 @@ impl XdgPaths {
                 .map(PathBuf::from)
                 .unwrap_or_else(|| env::temp_dir().join("cli-craft-runtime"));
 
-            return Self {
+            Self {
                 config_dir,
                 data_dir,
                 state_dir,
                 cache_dir,
                 runtime_dir: runtime_base.join(APP_DIR),
-            };
+            }
         }
 
         #[cfg(not(windows))]
