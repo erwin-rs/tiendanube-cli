@@ -23,10 +23,10 @@ Guardá el archivo verificado con su nombre original en un directorio del usuari
 
 ## Comprobá la instalación
 
-1. Consultá `tiendanube version` y `tiendanube tools --json`. La versión 3.1.4 (`generator_version: "0.5.0"`, Cli-craft 0.5.0) incluye 248 entradas.
+1. Consultá `tiendanube version` y `tiendanube tools --json`. La versión en desarrollo (`generator_version: "0.6.0"`, Cli-craft 0.6.0) incluye 248 entradas.
 2. Ejecutá `doctor --offline --json`. Si hay credenciales, conservá las claves y verificá la conexión con `doctor --no-probe --json`. Un permiso faltante para otra tarea no obliga a reemplazar el token. Si falta la conexión, seguí [la guía de autorización](GETTING_CREDENTIALS.md).
 3. Verificá una lectura mínima con `tiendanube store get --arg-fields id,languages`. Confirmá la tienda y resumí el resultado sin datos privados.
-4. Consultá [SKILL.md](../SKILL.md) para elegir la operación. Si es una escritura, mostrá qué se va a modificar. Validá los parámetros con `tiendanube NOMBRE --stdin --dry-run`. Usá `--items-path /ruta` para paginar listas anidadas y `--result-file RUTA_NUEVA` para guardar respuestas completas en privado (`0600`).
+4. Consultá [SKILL.md](../SKILL.md) para elegir la operación. Si es una escritura, mostrá qué se va a modificar. Validá los parámetros con `tiendanube NOMBRE --stdin --dry-run`. Agregá `--yes` solo al ejecutar una escritura autorizada. Usá `tiendanube schema --full` para obtener todo el índice. Usá `--items-path /ruta` para paginar listas anidadas y `--result-file RUTA_NUEVA` para guardar respuestas completas en privado (`0600`).
 
 Si recibís `OUTPUT_AFTER_SUCCESS` (código 1), `backend_succeeded: true`, o un error transitorio en escritura (`retryable: false`, código 5), no repitas la escritura. Consultá el resultado con una lectura y usá el ID devuelto si está disponible.
 

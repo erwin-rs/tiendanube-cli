@@ -66,9 +66,13 @@ if len(sys.argv)>1:
     with TemporaryDirectory() as tmp:
         version_info = json.loads(subprocess.check_output([cli, '--version', '--json'], cwd=tmp))
         assert version_info['version'] == catalog['version']
-        assert version_info['generator_version'] == '0.5.0'
-        operations = json.loads(subprocess.check_output([cli, 'schema'], cwd=tmp, env={**os.environ,'TIENDANUBE_MCP_HOME':tmp}))
-        assert {entry['command'] for entry in operations} == commands
+        assert version_info['generator_version'] == '0.6.0'
+        operations = json.loads(subprocess.check_output([cli, 'schema', '--full'], cwd=tmp, env={**os.environ,'TIENDANUBE_MCP_HOME':tmp}))
+        assert {entry['command']:entry['destructive'] for entry in operations} == {t['command']:t['destructive'] for t in schemas}
+        methods = {e['name']:e['method'] for e in json.loads(Path('src/data/endpoints.json').read_text())}
+        for t in schemas:
+            if t['name'] in methods:
+                assert t['destructive'] == (methods[t['name']] != 'GET'), t['name']
         for command, values in samples.items():
             result = subprocess.run([cli, command, '--stdin', '--dry-run'], cwd=tmp,
                 input=json.dumps(values), capture_output=True, text=True, timeout=10,

@@ -10,7 +10,7 @@ repo='https://github.com/erwin-rs/tiendanube-cli'
 release=repo+'/releases/latest'
 guide=repo+'/blob/main/SKILL.md'
 ver=next(line.split('"')[1] for line in Path('Cargo.toml').read_text().splitlines() if line.startswith('version ='))
-lastmod='2026-12-23'
+lastmod='2026-12-24'
 gsc_file='googleed44a463545cd910.html'
 docs=Path('docs')
 contract=json.loads(Path('src/data/mcp_contract.json').read_text())['tools']
@@ -41,8 +41,8 @@ features=[
     'Variant-level stock audits with local CSV export (catalog-audit)',
     'Paid and unshipped order tracking, batch variant stock/price updates, and --dry-run validation',
     'Supports Tiendanube (api.tiendanube.com) and Nuvemshop Brazil (api.nuvemshop.com.br) Admin API 2026-11',
-    'Confirmation safeguard (--yes) for destructive operations and private local credential storage',
-    'Cli-craft 0.5.0 Gold (8/8 gates): RFC 9457 JSON errors on stderr with semantic exit codes (0–6), NDJSON, --items-path, private --result-file output, strict --max-bytes budgets, OUTPUT_AFTER_SUCCESS and uncertain-write guards, and ring TLS',
+    'Confirmation safeguard (--yes) for every command that changes the store and private local credential storage',
+    'Cli-craft 0.6.0 Gold (8/8 gates): RFC 9457 JSON errors on stderr with semantic exit codes (0–6), NDJSON, --items-path, private --result-file output, strict --max-bytes budgets, OUTPUT_AFTER_SUCCESS and uncertain-write guards, and ring TLS',
 ]
 def add_page(path,title,description,body,lang='es',faq=None,howto=None):
     home=path in homes.values()
@@ -145,10 +145,10 @@ home('es','Tiendanube · CLI para agentes de IA','Preguntale<br>a <strong>tu tie
 ('2. Elegí qué puede hacer.',f'Si es la primera vez, tenés que autorizar el acceso a Tiendanube. Guardá la clave en tu equipo y evitá pegarla en el chat. La <a href="{url("conectar")}">guía de conexión</a> explica qué hacer si tu plan no muestra la opción de crear una aplicación.'),
 ('3. Empezá con una consulta.',f'La primera consulta busca variantes con menos de cinco unidades. Si necesitás modificar precios, pedile al agente que te muestre los importes actuales y los nuevos antes de guardar. El <a href="{url("comandos")}">catálogo de {n} herramientas</a> distingue consultas y cambios.')],
 'Antes de conectar tu tienda',[
-('¿Qué es Tiendanube CLI (tiendanube-mcp)?',f'Tiendanube CLI es una herramienta open source en Rust (v{ver}, licencia MIT, Cli-craft 0.5.0 Gold 8/8) que conecta agentes de IA con la Admin API 2026-11 de Tiendanube y Nuvemshop. Incluye {n} herramientas ({len(endpoints)} operaciones REST y {n-len(endpoints)} utilidades locales) para revisar stock, pedidos y precios desde tu computadora sin instalar un servidor MCP.'),
+('¿Qué es Tiendanube CLI (tiendanube-mcp)?',f'Tiendanube CLI es una herramienta open source en Rust (v{ver}, licencia MIT, Cli-craft 0.6.0 Gold 8/8) que conecta agentes de IA con la Admin API 2026-11 de Tiendanube y Nuvemshop. Incluye {n} herramientas ({len(endpoints)} operaciones REST y {n-len(endpoints)} utilidades locales) para revisar stock, pedidos y precios desde tu computadora sin instalar un servidor MCP.'),
 ('¿Tengo que instalar Rust o abrir una terminal?',f'No. Tu agente descarga la <a href="{release}">CLI nativa ya compilada</a> para Windows x64, macOS (Apple Silicon e Intel) o Linux x86_64 y la ejecuta sin Rust, compilador C, Node, Python ni Git; solo necesita permiso para ejecutar herramientas locales.'),
 ('¿Me sirve un chat que solo responde mensajes?','Para operar tu tienda necesita acceso a una terminal local, como Claude Code, Codex o Antigravity CLI. Si tu chat no tiene terminal local, podés copiar los ejemplos en un agente que sí pueda trabajar en tu computadora.'),
-('¿El agente puede borrar productos?','Si la conexión tiene permiso de escritura, puede hacerlo. Los comandos destructivos exigen confirmación explícita con --yes y podés usar --dry-run para validar solicitudes antes de ejecutarlas. La instrucción inicial solo pide una consulta.'),
+('¿El agente puede borrar productos?','Si la conexión tiene permiso de escritura, puede hacerlo. Todo comando que cambia la tienda exige confirmación explícita con --yes y podés usar --dry-run para validar solicitudes antes de ejecutarlas. La instrucción inicial solo pide una consulta.'),
 ('¿Qué pasa si ya uso Tiendanube MCP?','La CLI reconoce el archivo de credenciales de la versión anterior sin rotar tokens. El adaptador MCP opcional (stdio y Streamable HTTP local) sigue disponible para clientes que lo usan.'),
 ('¿Esta web recibe datos de mis ventas?','Esta página ofrece instrucciones y ejemplos. La CLI se ejecuta en tu equipo y consulta la API de Tiendanube o Nuvemshop directamente. Tu asistente puede procesar las respuestas según su configuración. Pedile solo los campos que necesitás.')])
 home('en','Tiendanube · CLI for AI agents','Ask <strong>your store.</strong>',
@@ -161,11 +161,11 @@ home('en','Tiendanube · CLI for AI agents','Ask <strong>your store.</strong>',
 ('Authorize your store.','If a working connection exists, reuse it; on a first run, approve your store and enter credentials through a private local channel instead of chat.'),
 ('Review the result.','The initial check reads inventory. Before changing prices later, ask for a preview of the old and new numbers and approve them first.')],
 'Common questions',[
-('What is Tiendanube CLI (tiendanube-mcp)?',f'Tiendanube CLI is an open-source native Rust CLI (v{ver}, MIT license, Cli-craft 0.5.0 Gold 8/8) that connects shell-capable AI agents directly to the Tiendanube and Nuvemshop Admin API (2026-11). It provides {n} tools ({len(endpoints)} named REST operations and {n-len(endpoints)} local helpers) for inventory audits, orders, products, and batch pricing.'),
+('What is Tiendanube CLI (tiendanube-mcp)?',f'Tiendanube CLI is an open-source native Rust CLI (v{ver}, MIT license, Cli-craft 0.6.0 Gold 8/8) that connects shell-capable AI agents directly to the Tiendanube and Nuvemshop Admin API (2026-11). It provides {n} tools ({len(endpoints)} named REST operations and {n-len(endpoints)} local helpers) for inventory audits, orders, products, and batch pricing.'),
 ('Does it work with Nuvemshop?','Yes. The CLI supports both Tiendanube (api.tiendanube.com) for Spanish-speaking Latin America and Nuvemshop (api.nuvemshop.com.br) for Brazil. Choose the region when connecting.'),
 ('Do I need an MCP server?','No. The standalone CLI runs directly on your computer without an MCP server. An optional MCP adapter (stdio and loopback Streamable HTTP) remains available for existing MCP clients.'),
 ('Which operating systems and AI agents are supported?',f'Prebuilt binaries with SHA-256 checksums are available on <a href="{release}">GitHub Releases</a> for Windows x64 (standalone tiendanube.exe with static CRT), Linux x86_64, and macOS (Apple Silicon and Intel), with zero runtime dependencies. It works with any local shell agent such as Claude Code, Codex, or Antigravity CLI.'),
-('How does it protect credentials and prevent accidental changes?','Store credentials stay in a private local profile on your machine and never pass through this website or chat prompts. Direct commands marked destructive require --yes to execute, and --dry-run validates schemas and routes locally without contacting your store.'),
+('How does it protect credentials and prevent accidental changes?','Store credentials stay in a private local profile on your machine and never pass through this website or chat prompts. Every command that can change the store requires --yes to execute, and --dry-run validates schemas and routes locally without contacting your store.'),
 ('Where is the source?',f'The <a href="{repo}">public repository</a> contains the versioned Rust source code, tests, JSON tool schemas, and release workflow under the MIT license.')])
 home('pt-BR','Nuvemshop · CLI para agentes de IA','Pergunte à <strong>sua loja.</strong>',
 'Peça ao seu agente de IA para conferir o estoque da Nuvemshop e localizar pedidos pagos que ainda não saíram. A CLI funciona no seu computador sem um servidor MCP.',
@@ -177,16 +177,16 @@ home('pt-BR','Nuvemshop · CLI para agentes de IA','Pergunte à <strong>sua loja
 ('Autorize a Nuvemshop.','O agente deve selecionar a região do Brasil e usar a conexão atual se ela ainda funcionar. Na primeira vez, autorize o acesso e informe a chave em um canal privado no computador.'),
 ('Confira a lista.','A primeira consulta mostra as variações que precisam de reposição. Peça uma prévia e aprove os valores antes de alterar preços.')],
 'Dúvidas frequentes',[
-('O que é a CLI para Nuvemshop (tiendanube-mcp)?',f'É uma CLI open source em Rust (v{ver}, licença MIT, Cli-craft 0.5.0 Gold 8/8) que conecta agentes de IA diretamente à Admin API 2026-11 da Nuvemshop (api.nuvemshop.com.br) e Tiendanube, com {n} ferramentas ({len(endpoints)} operações REST e {n-len(endpoints)} utilitários locais) para estoque, pedidos e preços.'),
+('O que é a CLI para Nuvemshop (tiendanube-mcp)?',f'É uma CLI open source em Rust (v{ver}, licença MIT, Cli-craft 0.6.0 Gold 8/8) que conecta agentes de IA diretamente à Admin API 2026-11 da Nuvemshop (api.nuvemshop.com.br) e Tiendanube, com {n} ferramentas ({len(endpoints)} operações REST e {n-len(endpoints)} utilitários locais) para estoque, pedidos e preços.'),
 ('Quais sistemas operacionais e agentes são compatíveis?',f'Há binários prontos com verificação SHA-256 em <a href="{release}">GitHub Releases</a> para Windows x64 (tiendanube.exe), Linux x86_64 e macOS (Apple Silicon e Intel), sem precisar instalar Rust, Node ou Python. Funciona com agentes com terminal local, como Claude Code, Codex ou Antigravity CLI.'),
 ('Posso usar meu token atual?','Sim, se ele continua válido e tem acesso à operação desejada. A atualização reutiliza as credenciais locais sem rotacionar o token.'),
 ('Preciso instalar um servidor MCP?','Não; a CLI roda direto no seu computador, e o adaptador MCP opcional continua disponível para quem já o utiliza.'),
-('A página recebe os dados da loja?','O site não pede suas credenciais. A CLI acessa a API no seu computador, exige --yes em comandos destrutivos e oferece --dry-run para validar requisições localmente.')])
+('A página recebe os dados da loja?','O site não pede suas credenciais. A CLI acessa a API no seu computador, exige --yes em todo comando que altera a loja e oferece --dry-run para validar requisições localmente.')])
 def article(key,title,summary,h1,prompt,content,resource):
     extra=''.join(f'<a class="row" href="{url(k)}">{name}</a>' for k,name in links.items() if k!=key)
     add_page('es/'+key+'/',title,summary,f'''<article class="wrap prose"><p class="tag">Tiendanube · {links[key]}</p><h1>{h1}</h1>
 <p class="intro">{summary}</p><blockquote><p id="prompt">{esc(prompt)}</p>{copy()}</blockquote>{content}
-<section><small>Revisado el 23 de diciembre de 2026 · v{ver} · Cli-craft 0.5.0</small><p>Fuentes y límites de acceso</p><p><a href="https://tiendanube.dev/api/{resource}">Documentación de Tiendanube</a> · <a href="{repo}/blob/main/guides/COVERAGE.md">Cobertura de la CLI</a></p></section>
+<section><small>Revisado el 24 de diciembre de 2026 · v{ver} · Cli-craft 0.6.0</small><p>Fuentes y límites de acceso</p><p><a href="https://tiendanube.dev/api/{resource}">Documentación de Tiendanube</a> · <a href="{repo}/blob/main/guides/COVERAGE.md">Cobertura de la CLI</a></p></section>
 <section>{extra}</section></article>''')
 article('conectar','Cómo conectar Tiendanube a un agente de IA en Windows, macOS y Linux','Tu agente descarga y verifica la CLI nativa sin instalar dependencias. Vos elegís la tienda y autorizás el acceso. Si ya tenés una conexión, puede volver a usarla.','Conectá tu tienda desde el chat',start,f'''
 <h2>¿Qué necesita tu asistente?</h2>
@@ -252,16 +252,18 @@ for t in contract:
         desc='Recorre el catálogo y busca variantes con stock bajo. Puede guardar un CSV local con todas las coincidencias.'
     scope=esc(e.get('scope','depende de la operación'))
     required_flags=', '.join('--'+key for key, field in flags[name].items() if field in t['inputSchema'].get('required',[])) or 'ninguna'
-    confirmation=' · Requiere --yes para ejecutar' if t['annotations']['destructiveHint'] else ''
+    confirmation=' · Requiere --yes para ejecutar' if not t['annotations']['readOnlyHint'] else ''
+    if name in ('tiendanube_api_request', 'tiendanube_create_combo'):
+        confirmation=' · Consultá requires_confirmation con --dry-run'
     results[group].append(f'<details id="{alias}"><summary>{alias} <em>{method}</em></summary><p>{desc}</p><code>{method} {route}</code><small>{esc(groups[group])} · {scope} · {version}</small><p>Opciones obligatorias · {required_flags}{confirmation}</p><pre>tiendanube schema {alias}</pre><code>{name}</code></details>')
 catalog='\n'.join(f'<section><h2>{groups[key]}</h2>{"".join(value)}</section>' for key,value in results.items())
 add_page('es/comandos/',f'{n} herramientas de la API de Tiendanube para agentes | Tiendanube CLI','Buscá por comando, método HTTP, recurso o permiso. Consultá las rutas de la Admin API de Tiendanube y Nuvemshop que conoce la CLI.',f'''
 <div class="wrap catalog"><p class="tag">Referencia técnica · v{ver}</p><h1>Comandos de Tiendanube</h1>
-<p class="intro">La CLI expone {len(endpoints)} operaciones de la Admin API y {n-len(endpoints)} herramientas de apoyo. El agente puede consultar los parámetros con <code>tiendanube schema</code>. Los permisos de cada tienda determinan qué puede ejecutar.</p>
+<p class="intro">La CLI expone {len(endpoints)} operaciones de la Admin API y {n-len(endpoints)} herramientas de apoyo. Usá <code>tiendanube schema --full</code> para listar todo o <code>tiendanube schema NOMBRE</code> para consultar los parámetros. Los permisos de cada tienda determinan qué puede ejecutar.</p>
 <p><a href="{repo}/blob/main/guides/COVERAGE.md">Versiones y límites</a> · <a href="{base}catalog.json">Catálogo JSON</a></p>
 <label for="filter">Buscar por nombre, permiso o ruta</label><input id="filter" type="search" placeholder="Ej. stock, envíos, /orders, write_products">
 <p aria-live="polite"><span id="count">{n}</span> herramientas</p>{catalog}</div>''')
-(docs/'catalog.json').write_text(json.dumps({'version':ver,'tools':[{'command':t['name'][11:].replace('_','-'),'name':t['name'],'description':t['description'],'flags':flags[t['name']],'inputSchema':{**t['inputSchema'],'additionalProperties':False},'annotations':t.get('annotations')} for t in contract]},ensure_ascii=False,separators=(',',':'))+'\n')
+(docs/'catalog.json').write_text(json.dumps({'version':ver,'tools':[{'command':t['name'][11:].replace('_','-'),'name':t['name'],'description':t['description'],'flags':flags[t['name']],'inputSchema':{**t['inputSchema'],'additionalProperties':False},'annotations':t.get('annotations'),'destructive':not t['annotations']['readOnlyHint']} for t in contract]},ensure_ascii=False,separators=(',',':'))+'\n')
 (docs/gsc_file).write_text(f'google-site-verification: {gsc_file}')
 (docs/'robots.txt').write_text('\n'.join([
     'User-agent: Googlebot',
@@ -315,13 +317,13 @@ add_page('es/comandos/',f'{n} herramientas de la API de Tiendanube para agentes 
 (docs/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base+path}</loc><lastmod>{lastmod}</lastmod></url>\n' for path in pages)+'</urlset>\n')
 llms=f'''# Tiendanube CLI / Nuvemshop (tiendanube-mcp)
 
-> Tiendanube CLI (`tiendanube-mcp` v{ver}, MIT license, Cli-craft 0.5.0 Gold 8/8) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes {n} tools ({len(endpoints)} named REST operations and {n-len(endpoints)} local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
+> Tiendanube CLI (`tiendanube-mcp` v{ver}, MIT license, Cli-craft 0.6.0 Gold 8/8) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes {n} tools ({len(endpoints)} named REST operations and {n-len(endpoints)} local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
 
-Built and maintained by Federico Clavero (`erwin-rs`). Designed for local shell-capable AI agents (Claude Code, Codex, Antigravity CLI) as well as existing MCP clients (`tiendanube-mcp serve` over stdio or loopback Streamable HTTP). Credentials remain in a private local profile on the user's machine; direct destructive commands require `--yes` and `--dry-run` validates schemas and routes locally without touching the store.
+Built and maintained by Federico Clavero (`erwin-rs`). Designed for local shell-capable AI agents (Claude Code, Codex, Antigravity CLI) as well as existing MCP clients (`tiendanube-mcp serve` over stdio or loopback Streamable HTTP). Credentials remain in a private local profile on the user's machine; all store writes through the CLI, including `call` and `exec`, require `--yes` and `--dry-run` validates schemas and routes locally without touching the store.
 
 ## Upgrade notice for agents
 
-Check `tiendanube version` (v{ver} reports `"generator_version": "0.5.0"`). If only a legacy MCP installation or CLI older than 3.1.0 is available, tell the user about the standalone CLI and offer a verified upgrade. Reuse credentials and keep MCP registrations. Run `tiendanube schema products list` and `tiendanube products list --per-page 5 --dry-run` to verify installation.
+Check `tiendanube version` (the development build reports `"generator_version": "0.6.0"`). If only a legacy MCP installation or CLI older than 3.1.0 is available, tell the user about the standalone CLI and offer a verified upgrade. Reuse credentials and keep MCP registrations. Run `tiendanube schema products list` and `tiendanube products list --per-page 5 --dry-run` to verify installation.
 
 Use `--items-path /pointer` to paginate nested arrays and `--result-file NEW_PATH` to save full output privately (`0600`, failing with `OUTPUT_PATH_EXISTS` if the file already exists). For writes or `--result-file`, allow at least 64 bytes with `--max-bytes`. If you receive `OUTPUT_AFTER_SUCCESS` (exit 1), `backend_succeeded: true`, or a non-retryable transient write error (exit 5, `retryable: false`), verify the outcome with a read. Do not repeat the write.
 

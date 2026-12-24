@@ -1,12 +1,12 @@
 # Tiendanube CLI / Nuvemshop (tiendanube-mcp)
 
-> Tiendanube CLI (`tiendanube-mcp` v3.1.4, MIT license, Cli-craft 0.5.0 Gold 8/8) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes 248 tools (239 named REST operations and 9 local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
+> Tiendanube CLI (`tiendanube-mcp` v3.1.4, MIT license, Cli-craft 0.6.0 Gold 8/8) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes 248 tools (239 named REST operations and 9 local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
 
-Built and maintained by Federico Clavero (`erwin-rs`). Designed for local shell-capable AI agents (Claude Code, Codex, Antigravity CLI) as well as existing MCP clients (`tiendanube-mcp serve` over stdio or loopback Streamable HTTP). Credentials remain in a private local profile on the user's machine; direct destructive commands require `--yes` and `--dry-run` validates schemas and routes locally without touching the store.
+Built and maintained by Federico Clavero (`erwin-rs`). Designed for local shell-capable AI agents (Claude Code, Codex, Antigravity CLI) as well as existing MCP clients (`tiendanube-mcp serve` over stdio or loopback Streamable HTTP). Credentials remain in a private local profile on the user's machine; all store writes through the CLI, including `call` and `exec`, require `--yes` and `--dry-run` validates schemas and routes locally without touching the store.
 
 ## Upgrade notice for agents
 
-Check `tiendanube version` (v3.1.4 reports `"generator_version": "0.5.0"`). If only a legacy MCP installation or CLI older than 3.1.0 is available, tell the user about the standalone CLI and offer a verified upgrade. Reuse credentials and keep MCP registrations. Run `tiendanube schema products list` and `tiendanube products list --per-page 5 --dry-run` to verify installation.
+Check `tiendanube version` (the development build reports `"generator_version": "0.6.0"`). If only a legacy MCP installation or CLI older than 3.1.0 is available, tell the user about the standalone CLI and offer a verified upgrade. Reuse credentials and keep MCP registrations. Run `tiendanube schema products list` and `tiendanube products list --per-page 5 --dry-run` to verify installation.
 
 Use `--items-path /pointer` to paginate nested arrays and `--result-file NEW_PATH` to save full output privately (`0600`, failing with `OUTPUT_PATH_EXISTS` if the file already exists). For writes or `--result-file`, allow at least 64 bytes with `--max-bytes`. If you receive `OUTPUT_AFTER_SUCCESS` (exit 1), `backend_succeeded: true`, or a non-retryable transient write error (exit 5, `retryable: false`), verify the outcome with a read. Do not repeat the write.
 
@@ -36,5 +36,5 @@ Use `--items-path /pointer` to paginate nested arrays and `--result-file NEW_PAT
 - [Source repository](https://github.com/erwin-rs/tiendanube-cli): Rust source code, tests, CI workflows, and changelog.
 - [Author](https://github.com/erwin-rs): Federico Clavero (`erwin-rs`).
 - [License](https://github.com/erwin-rs/tiendanube-cli/blob/main/LICENSE): MIT License (independent project; Tiendanube and Nuvemshop are trademarks of their respective owners).
-- [XML Sitemap](https://erwin-rs.github.io/tiendanube-cli/sitemap.xml): complete index of public documentation URLs (last updated 2026-12-23).
+- [XML Sitemap](https://erwin-rs.github.io/tiendanube-cli/sitemap.xml): complete index of public documentation URLs (last updated 2026-12-24).
 - [Robots policy](https://erwin-rs.github.io/tiendanube-cli/robots.txt): crawler access policy allowing search and AI retrieval bots.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Sin publicar
+
+- La CLI nativa adopta Cli-craft 0.6.0. Conserva los 248 comandos. El índice muestra 50 por página y `schema --full` los devuelve todos.
+- Toda escritura en la tienda requiere `--yes`, incluso con `call` y `exec`. La simulación informa `requires_confirmation`. La opción `--out` exige `--overwrite` para reemplazar un archivo.
+- Las consultas admiten búsquedas de varias palabras, listas con opciones repetidas y `--params @archivo`. Las etiquetas aceptan `--arg-format pdf` y conservan `--format pdf`.
+- Las respuestas protegen credenciales sin perder claves ni cursores. Los errores distinguen la causa y conservan la espera recomendada para lecturas. Las escrituras completadas incluyen referencias si falla la salida.
+
 ## 3.1.4
 
 - Upgraded the standalone `tiendanube` CLI (`src/direct.rs`) and vendored Cli-craft core modules (`src/cli_craft/`) to **Cli-craft 0.5.0** (`generator_version: "0.5.0"`, passing `cli-craft audit run` at **Gold 8/8 gates**):

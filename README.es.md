@@ -29,7 +29,7 @@ El agente necesita permiso para descargar archivos y ejecutar comandos locales. 
 
 ## Cómo trabaja el agente
 
-La [versión 3.1.4](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.4) incluye **248 herramientas** con 239 operaciones REST con nombre y nueve auxiliares. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API. La [CLI autónoma](src/direct.rs) implementa **Cli-craft 0.5.0** (`generator_version: "0.5.0"`, Gold 8/8) sin necesidad de instalar Cli-craft en ejecución.
+La [versión 3.1.4](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.4) incluye **248 herramientas** con 239 operaciones REST con nombre y nueve auxiliares. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API. La versión en desarrollo de la [CLI autónoma](src/direct.rs) implementa **Cli-craft 0.6.0** (`generator_version: "0.6.0"`, Gold 8/8) sin necesidad de instalar Cli-craft en ejecución.
 
 Para JSON y NDJSON, `--max-bytes` incluye los metadatos y el salto de línea final. Usá `--items-path /ruta` para paginar listas anidadas y `--result-file ARCHIVO` para guardar la salida completa en privado (`0600`; falla con `OUTPUT_PATH_EXISTS` si el archivo ya existe). Si el límite es menor a 64 bytes, la CLI rechaza la escritura antes de ejecutarla con `OUTPUT_BUDGET_TOO_SMALL` (código 3). Si la respuesta de una escritura se trunca, incluye `backend_succeeded: true` y `retryable: false`.
 
@@ -41,7 +41,7 @@ tiendanube schema products list
 tiendanube products list --per-page 5 --arg-fields id,name --dry-run
 ```
 
-`--arg-fields` selecciona campos de la API. `--fields` filtra las claves de primer nivel del resultado local. Los comandos directos marcados como destructivos requieren `--yes` para ejecutarse. Usá `--stdin` para enviar JSON privado. `--dry-run` comprueba el esquema y la ruta sin enviar solicitudes. No verifica permisos ni existencias reales. Si sacás esa opción, una operación de escritura puede cambiar la tienda. Revisá el alcance de los cambios masivos antes de autorizarlos.
+`--arg-fields` selecciona campos de la API. `--fields` filtra las claves de primer nivel del resultado local. Usá `tiendanube schema --full` para ver los 248 comandos o seguí `next_offset` para recorrer el índice por páginas. Toda escritura en la tienda requiere `--yes`, incluso con `call` y `exec`. Usá `--stdin` para enviar JSON privado. `--dry-run` comprueba el esquema y la ruta sin enviar solicitudes. No verifica permisos ni existencias reales. Si sacás esa opción, una operación de escritura puede cambiar la tienda. Revisá el alcance de los cambios masivos antes de autorizarlos.
 
 [Instrucciones para agentes](SKILL.md) · [Instalación](guides/AGENT_INSTALL.md) · [Autorización](guides/GETTING_CREDENTIALS.md) · [Cobertura](guides/COVERAGE.md) · [Comandos](guides/TOOLS.md) · [Esquemas JSON](docs/catalog.json) · [Ejemplos](guides/RECIPES.md) · [Diagnóstico](guides/TROUBLESHOOTING.md)
 
