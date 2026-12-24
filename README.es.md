@@ -29,7 +29,7 @@ El agente necesita permiso para descargar archivos y ejecutar comandos locales. 
 
 ## Cómo trabaja el agente
 
-La [versión 3.1.4](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.4) incluye **248 herramientas** con 239 operaciones REST con nombre y nueve auxiliares. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API. La versión en desarrollo de la [CLI autónoma](src/direct.rs) implementa **Cli-craft 0.6.0** (`generator_version: "0.6.0"`, Gold 8/8) sin necesidad de instalar Cli-craft en ejecución.
+La [versión 4.0.0](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v4.0.0) incluye **248 herramientas** con 239 operaciones REST con nombre y nueve auxiliares. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API. La versión en desarrollo de la [CLI autónoma](src/direct.rs) implementa **Cli-craft 0.6.0** (`generator_version: "0.6.0"`, Gold 8/8) sin necesidad de instalar Cli-craft en ejecución.
 
 Para JSON y NDJSON, `--max-bytes` incluye los metadatos y el salto de línea final. Usá `--items-path /ruta` para paginar listas anidadas y `--result-file ARCHIVO` para guardar la salida completa en privado (`0600`; falla con `OUTPUT_PATH_EXISTS` si el archivo ya existe). Si el límite es menor a 64 bytes, la CLI rechaza la escritura antes de ejecutarla con `OUTPUT_BUDGET_TOO_SMALL` (código 3). Si la respuesta de una escritura se trunca, incluye `backend_succeeded: true` y `retryable: false`.
 

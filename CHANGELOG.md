@@ -1,6 +1,6 @@
 # Changelog
 
-## Sin publicar
+## 4.0.0
 
 - La CLI nativa adopta Cli-craft 0.6.0. Conserva los 248 comandos. El índice muestra 50 por página y `schema --full` los devuelve todos.
 - Toda escritura en la tienda requiere `--yes`, incluso con `call` y `exec`. La simulación informa `requires_confirmation`. La opción `--out` exige `--overwrite` para reemplazar un archivo.

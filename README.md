@@ -29,7 +29,7 @@ Your agent needs permission to download files and run local commands. Keep acces
 
 ## Agent interface
 
-The [3.1.4 release](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.4) includes **248 tools** with 239 named REST operations and nine helpers. Availability depends on permissions, store plans and API versions. The development build of the [standalone CLI](src/direct.rs) implements **Cli-craft 0.6.0** (`generator_version: "0.6.0"`, Gold 8/8 gates) without requiring Cli-craft at runtime.
+The [4.0.0 release](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v4.0.0) includes **248 tools** with 239 named REST operations and nine helpers. Availability depends on permissions, store plans and API versions. The development build of the [standalone CLI](src/direct.rs) implements **Cli-craft 0.6.0** (`generator_version: "0.6.0"`, Gold 8/8 gates) without requiring Cli-craft at runtime.
 
 For JSON and NDJSON, `--max-bytes` counts metadata and the final newline. Use `--items-path /pointer` to paginate nested arrays and `--result-file FILE` to write full results privately (`0600`, failing with `OUTPUT_PATH_EXISTS` if the file exists). A write with a limit below 64 bytes fails before execution with `OUTPUT_BUDGET_TOO_SMALL` (exit 3). A truncated write response includes `backend_succeeded: true` and `retryable: false`.
 
