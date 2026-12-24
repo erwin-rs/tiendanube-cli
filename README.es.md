@@ -2,7 +2,7 @@
 
 [English](README.md) · [Sitio en español](https://erwin-rs.github.io/tiendanube-cli/es/) · [Nuvemshop Brasil](https://erwin-rs.github.io/tiendanube-cli/pt-br/) · [Descargas](https://github.com/erwin-rs/tiendanube-cli/releases/latest)
 
-**Tiendanube CLI** permite que tu agente de IA consulte stock, prepare cambios de precio y revise pedidos en Tiendanube o Nuvemshop. El agente ejecuta los comandos en tu computadora. En Windows x64 le alcanza con un archivo ya compilado, sin Rust, Python, Node ni otro servidor.
+**Tiendanube CLI** permite que tu agente de IA consulte stock, prepare cambios de precio y revise pedidos en Tiendanube o Nuvemshop. El agente ejecuta binarios nativos ya compilados en Windows x64, macOS (Apple Silicon e Intel) o Linux x86_64, sin Rust, compilador C, Python, Node, Git ni otro servidor.
 
 **¿Venís de MCP o de la versión 3.0?** Pedile al agente que compruebe `tiendanube version` y actualice a la [versión vigente](https://github.com/erwin-rs/tiendanube-cli/releases/latest) si hace falta. Conservá tu perfil. Los paquetes mantienen los nombres `tiendanube-mcp`, `tiendanube-tools` y `cli-craft-tiendanube` para los scripts anteriores.
 
@@ -29,11 +29,11 @@ El agente necesita permiso para descargar archivos y ejecutar comandos locales. 
 
 ## Cómo trabaja el agente
 
-La [versión 3.1.3](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.3) incluye **248 herramientas** con 239 operaciones REST con nombre y nueve auxiliares. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API. La [CLI autónoma](src/direct.rs) usa las reglas de salida de Cli-craft 0.4.1 sin necesidad de instalarlo.
+La [versión 3.1.4](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.4) incluye **248 herramientas** con 239 operaciones REST con nombre y nueve auxiliares. La disponibilidad depende de los permisos, el plan de la tienda y la versión de la API. La [CLI autónoma](src/direct.rs) implementa **Cli-craft 0.5.0** (`generator_version: "0.5.0"`, Gold 8/8) sin necesidad de instalar Cli-craft en ejecución.
 
-Para JSON y NDJSON, `--max-bytes` incluye los metadatos y el salto de línea final. Si el límite es menor a 64 bytes, la CLI rechaza la escritura antes de ejecutarla con `OUTPUT_BUDGET_TOO_SMALL` (código 3). Si la respuesta de una escritura se trunca, incluye `backend_succeeded: true` y `retryable: false`.
+Para JSON y NDJSON, `--max-bytes` incluye los metadatos y el salto de línea final. Usá `--items-path /ruta` para paginar listas anidadas y `--result-file ARCHIVO` para guardar la salida completa en privado (`0600`; falla con `OUTPUT_PATH_EXISTS` si el archivo ya existe). Si el límite es menor a 64 bytes, la CLI rechaza la escritura antes de ejecutarla con `OUTPUT_BUDGET_TOO_SMALL` (código 3). Si la respuesta de una escritura se trunca, incluye `backend_succeeded: true` y `retryable: false`.
 
-**No repitas una escritura completada.** Si falla el filtrado o la impresión después de la escritura, la CLI informa `OUTPUT_AFTER_SUCCESS` por `stderr` (código 1). Verificá el resultado con una lectura y usá `error.details.id` si está disponible.
+**No repitas una escritura completada o incierta.** Si falla el filtrado o la impresión después de la escritura, la CLI informa `OUTPUT_AFTER_SUCCESS` por `stderr` (código 1). Si una escritura recibe un error transitorio de red o límite de tasa (código 5), marca `retryable: false` con resultado incierto. Verificá el resultado con una lectura y usá `error.details.id` si está disponible.
 
 ```sh
 tiendanube tools -s stock --json

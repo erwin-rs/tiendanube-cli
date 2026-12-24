@@ -144,6 +144,7 @@ fn introspection_ndjson_truncation_and_format_disambiguation() {
     let ver = success(&["--version", "--json"]);
     assert_eq!(ver["name"], "tiendanube");
     assert_eq!(ver["version"], env!("CARGO_PKG_VERSION"));
+    assert_eq!(ver["generator_version"], "0.5.0");
     assert_eq!(ver["standard"], "agent-first-cli-2026");
 
     let one = success(&["schema", "--fields", "command", "--limit", "1", "--json"]);
@@ -250,4 +251,56 @@ fn output_budget_includes_metadata_and_final_newline() {
         let err: Value = serde_json::from_slice(&tiny.stderr).unwrap();
         assert_eq!(err["error"]["code"], "OUTPUT_BUDGET_TOO_SMALL");
     }
+}
+
+#[test]
+fn result_file_and_items_path_follow_cli_craft_0_5_contract() {
+    let dir = tempfile::tempdir().unwrap();
+    let out_path = dir.path().join("schema.json");
+    let out_str = out_path.to_str().unwrap();
+
+    let saved = success(&["schema", "--limit", "2", "--result-file", out_str]);
+    assert_eq!(saved["saved"], true);
+    let raw = std::fs::read_to_string(&out_path).unwrap();
+    assert_eq!(saved["bytes"], raw.len());
+    let parsed: Value = serde_json::from_str(&raw).unwrap();
+    assert_eq!(parsed.as_array().unwrap().len(), 2);
+
+    let exists = run(&["schema", "--limit", "1", "--result-file", out_str]);
+    assert_eq!(exists.status.code(), Some(3));
+    assert!(exists.stdout.is_empty());
+    let err: Value = serde_json::from_slice(&exists.stderr).unwrap();
+    assert_eq!(err["error"]["code"], "OUTPUT_PATH_EXISTS");
+
+    let small_budget = run(&[
+        "schema",
+        "--limit",
+        "1",
+        "--max-bytes",
+        "63",
+        "--result-file",
+        dir.path().join("unused.json").to_str().unwrap(),
+    ]);
+    assert_eq!(small_budget.status.code(), Some(3));
+    let err: Value = serde_json::from_slice(&small_budget.stderr).unwrap();
+    assert_eq!(err["error"]["code"], "OUTPUT_BUDGET_TOO_SMALL");
+    assert!(!dir.path().join("unused.json").exists());
+
+    let bad_ptr = run(&["schema", "--items-path", "items"]);
+    assert_eq!(bad_ptr.status.code(), Some(3));
+
+    let paged = success(&[
+        "start-here",
+        "--items-path",
+        "/recipes",
+        "--page-size",
+        "2",
+        "--offset",
+        "1",
+        "--fields",
+        "id",
+    ]);
+    assert_eq!(paged["recipes"].as_array().unwrap().len(), 2);
+    assert!(paged["recipes"][0].as_object().unwrap().len() == 1);
+    assert!(paged["recipes"][0].get("id").is_some());
 }

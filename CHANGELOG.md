@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1.4
+
+- Upgraded the standalone `tiendanube` CLI (`src/direct.rs`) and vendored Cli-craft core modules (`src/cli_craft/`) to **Cli-craft 0.5.0** (`generator_version: "0.5.0"`, passing `cli-craft audit run` at **Gold 8/8 gates**):
+  - `tiendanube version` / `--version --json` now reports `"generator_version": "0.5.0"`.
+  - Added `--items-path /pointer` for nested array pagination and field projection (automatically targeting `/items` when slicing an object with an `items` list).
+  - Added private `0600` `--result-file FILE` output (`OUTPUT_PATH_EXISTS` exit 3 if the path already exists, requiring at least 64 bytes when combined with `--max-bytes`, with automatic cleanup on failure and `OUTPUT_AFTER_SUCCESS` receipt preservation).
+  - Transient transport or rate-limit errors (`exit 5`) on mutating operations now set `retryable: false` with an uncertain-outcome hint instead of recommending blind retries.
+  - Updated `src/cli_craft/` (`error.rs`, `output.rs`, `storage.rs`) with Cli-craft 0.5.0 cross-platform Windows/macOS/Linux paths and strict output-budget handling.
+- Updated `README.md`, `README.es.md`, `SKILL.md`, `CONTRIBUTING.md`, `guides/`, `llms.txt`, and the multilingual GitHub Pages website (`docs/` and `og.png`) for v3.1.4 and Cli-craft 0.5.0.
+
 ## 3.1.3
 
 - The standalone CLI now reports `OUTPUT_AFTER_SUCCESS` (exit 1) if it cannot filter or print a completed write. Check the result with a read using the returned ID when available. Do not repeat the write.

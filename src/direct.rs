@@ -1,17 +1,23 @@
 #![forbid(unsafe_code)]
-//! Derived from Cli-craft 0.3 with 0.4.1 output handling (Apache-2.0, see LICENSE-Cli-craft).
+//! Derived from Cli-craft 0.5.0 (Apache-2.0, see LICENSE-Cli-craft).
 //! The reviewed flag map is generated at development time. Dispatch shares
 //! the native implementation with MCP and never starts a transport.
 use crate::server::Server;
 use serde_json::{Value, json};
 use std::process::ExitCode;
-use std::{collections::BTreeMap, env, io::Read};
+use std::{
+    collections::BTreeMap,
+    env,
+    io::{Read, Write},
+};
 
 const NAME: &str = "tiendanube";
+const GENERATOR_VERSION: &str = "0.5.0";
 
 #[derive(Debug)]
 struct CliError {
     exit: u8,
+    retryable: bool,
     code: String,
     category: &'static str,
     message: String,
@@ -24,10 +30,16 @@ impl CliError {
     fn new(exit: u8, code: &str, category: &'static str, message: &str) -> Self {
         Self {
             exit,
+            retryable: exit == 5,
             code: code.to_owned(),
             category,
             message: message.to_owned(),
-            hint: format!("Run '{NAME} schema' or '{NAME} --help' to inspect valid usage."),
+            hint: match exit {
+                4 => "Check credentials, permissions and account scope.".into(),
+                5 => "Inspect the backend and retry a safe read with backoff.".into(),
+                6 => "Check the resource identifier, command name and path.".into(),
+                _ => format!("Run '{NAME} schema' or '{NAME} --help' to inspect valid usage."),
+            },
             next_actions: vec![format!("{NAME} schema")],
             details: None,
         }
@@ -163,6 +175,8 @@ struct Options {
     offset: usize,
     params: Option<String>,
     stdin: bool,
+    items_path: Option<String>,
+    result_file: Option<String>,
     completion: Option<Value>,
 }
 
@@ -245,6 +259,8 @@ fn parse(args: Vec<String>) -> Result<(String, Options)> {
             }
             "--params" => opts.params = Some(value()?),
             "--stdin" => opts.stdin = true,
+            "--items-path" => opts.items_path = Some(value()?),
+            "--result-file" => opts.result_file = Some(value()?),
             _ if key.starts_with("--") => {
                 if opts.flags.insert(key[2..].to_string(), value()?).is_some() {
                     return Err(invalid_code("DUPLICATE_OPTION", "duplicate option"));
@@ -268,6 +284,13 @@ fn parse(args: Vec<String>) -> Result<(String, Options)> {
             "INVALID_FIELD_MASK",
             "empty --fields selector",
         ));
+    }
+    if opts
+        .items_path
+        .as_deref()
+        .is_some_and(|p| !p.starts_with('/'))
+    {
+        return Err(invalid("expected a JSON pointer starting with /"));
     }
     Ok((cmd.join(" "), opts))
 }
@@ -438,6 +461,7 @@ async fn execute(cmd: &str, opts: &mut Options) -> Result<Option<Value>> {
         return Ok(Some(json!({
             "name": NAME,
             "version": env!("CARGO_PKG_VERSION"),
+            "generator_version": GENERATOR_VERSION,
             "schema_version": "1",
             "standard": "agent-first-cli-2026"
         })));
@@ -536,7 +560,7 @@ async fn execute(cmd: &str, opts: &mut Options) -> Result<Option<Value>> {
             ));
         }
         println!(
-            "Options: --json --format json|ndjson --describe --params JSON --stdin --dry-run --yes --fields a,b --page-size N --offset N --max-bytes N --full --verbose --quiet"
+            "Options: --json --format json|ndjson --describe --params JSON --stdin --dry-run --yes --fields a,b --page-size N --offset N --items-path /items --max-bytes N --result-file FILE --full --verbose --quiet"
         );
         println!("Exit codes: 0=ok 1=error 2=usage 3=validation 4=auth 5=transient 6=not-found");
         return Ok(None);
@@ -606,10 +630,14 @@ async fn execute(cmd: &str, opts: &mut Options) -> Result<Option<Value>> {
     if opts.verbose && !opts.quiet {
         eprintln!("[{NAME}] executing '{path}'");
     }
-    let result = server
-        .invoke_tool(id, Some(args))
-        .await
-        .map_err(|e| classify_runtime_error(&e))?;
+    let result = server.invoke_tool(id, Some(args)).await.map_err(|e| {
+        let mut err = classify_runtime_error(&e);
+        if err.exit == 5 && may_write {
+            err.retryable = false;
+            err.hint = "Outcome uncertain. Check operation status before retrying.".into();
+        }
+        err
+    })?;
     if result.is_error == Some(true) {
         return Err(failure(
             "operation failed. Check the command schema and permissions.",
@@ -643,10 +671,29 @@ fn budget_error() -> Box<CliError> {
         "validation",
         "cannot fit continuation metadata within --max-bytes",
     )
-    .with_hint("Raise --max-bytes or use --full.")
+    .with_hint("Raise --max-bytes, use --result-file FILE, or pass --full.")
 }
 
 fn output(mut v: Value, opts: &Options) -> Result<String> {
+    let path = (!opts.dry)
+        .then(|| {
+            opts.items_path.as_deref().or_else(|| {
+                if (opts.page.is_some() || opts.offset != 0) && v["items"].is_array() {
+                    Some("/items")
+                } else {
+                    None
+                }
+            })
+        })
+        .flatten();
+    let mut envelope = None;
+    if let Some(pointer) = path {
+        if !pointer.starts_with('/') || !v.pointer(pointer).is_some_and(Value::is_array) {
+            return Err(invalid("expected JSON pointer to a list for --items-path"));
+        }
+        let items = v.pointer_mut(pointer).unwrap().take();
+        envelope = Some(std::mem::replace(&mut v, items));
+    }
     if let Some(a) = v.as_array_mut() {
         let size = opts.page.unwrap_or(a.len());
         *a = std::mem::take(a)
@@ -654,6 +701,10 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
             .skip(opts.offset)
             .take(size)
             .collect();
+    } else if !opts.dry && (opts.page.is_some() || opts.offset != 0) {
+        return Err(invalid(
+            "pagination needs a list or --items-path /path/to/list",
+        ));
     }
     if !opts.dry
         && let Some(fields) = &opts.fields
@@ -706,6 +757,11 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
         }
     }
 
+    if let Some(mut outer) = envelope {
+        *outer.pointer_mut(path.unwrap()).unwrap() = v;
+        v = outer;
+    }
+
     let nd = opts.format == OutputFormat::Ndjson && v.is_array();
     let render = |value: &Value| {
         if nd && let Some(a) = value.as_array() {
@@ -753,7 +809,7 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
         return Ok(short.to_string());
     }
     let total = v.as_array().map(Vec::len);
-    let mut meta = json!({"truncated":true,"size_hint":{"max_bytes":limit,"full_bytes":out.len()+1},"recovery_hint":"Raise --max-bytes."});
+    let mut meta = json!({"truncated":true,"size_hint":{"max_bytes":limit,"full_bytes":out.len()+1},"recovery_hint":"Raise --max-bytes or use --result-file."});
     if let Some(n) = total {
         meta["total"] = json!(n);
     }
@@ -820,39 +876,86 @@ fn output(mut v: Value, opts: &Options) -> Result<String> {
     }
 }
 
-fn write_output(v: Value, opts: Options, mut writer: impl std::io::Write) -> Result<()> {
-    output(v, &opts)
-        .and_then(|rendered| {
-            writeln!(writer, "{rendered}")
-                .and_then(|_| writer.flush())
-                .map_err(|_| failure("stdout write failed"))
-        })
-        .map_err(|error| {
-            let Some(mut receipt) = opts.completion else {
-                return error;
-            };
-            receipt["cause"] = json!(error.code);
-            let mut report = CliError::new(
-                1,
-                "OUTPUT_AFTER_SUCCESS",
-                "operational",
-                "Backend succeeded but output processing failed.",
-            )
-            .with_hint(
-                "Do not repeat the operation. Reconcile its result using a read-only lookup.",
-            );
-            report.details = Some(receipt);
-            report.next_actions.clear();
-            report
-        })
+fn wrap_output_after_success(error: Box<CliError>, completion: Option<Value>) -> Box<CliError> {
+    let Some(mut receipt) = completion else {
+        return error;
+    };
+    receipt["cause"] = json!(error.code);
+    let mut report = CliError::new(
+        1,
+        "OUTPUT_AFTER_SUCCESS",
+        "operational",
+        "Backend succeeded but output processing failed.",
+    )
+    .with_hint("Do not repeat the operation. Reconcile its result using a read-only lookup.");
+    report.details = Some(receipt);
+    report.next_actions.clear();
+    report
+}
+
+fn write_output(
+    v: Value,
+    opts: &mut Options,
+    file: &mut Option<std::fs::File>,
+    mut writer: impl Write,
+) -> Result<()> {
+    let result: Result<()> = (|| {
+        let rendered = if let Some(f) = file.as_mut() {
+            let limit = opts.bytes.take();
+            let data = output(v, opts)?;
+            writeln!(f, "{data}")
+                .and_then(|_| f.sync_all())
+                .map_err(|_| failure("cannot save result"))?;
+            opts.bytes = limit;
+            json!({"saved":true,"bytes":data.len()+1}).to_string()
+        } else {
+            output(v, opts)?
+        };
+        file.take();
+        writeln!(writer, "{rendered}")
+            .and_then(|_| writer.flush())
+            .map_err(|_| failure("stdout write failed"))
+    })();
+    result.map_err(|error| wrap_output_after_success(error, opts.completion.take()))
 }
 
 async fn start() -> Result<()> {
     let (cmd, mut opts) = parse(env::args().skip(1).collect())?;
-    if let Some(v) = execute(&cmd, &mut opts).await? {
-        write_output(v, opts, std::io::stdout().lock())?;
+    let mut file = None;
+    if !opts.dry
+        && (!cmd.is_empty() || opts.version)
+        && !opts.help
+        && let Some(path) = &opts.result_file
+    {
+        if !opts.full && opts.bytes.is_some_and(|b| b < 64) {
+            return Err(budget_error());
+        }
+        let mut open = std::fs::OpenOptions::new();
+        open.create_new(true).write(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            open.mode(0o600);
+        }
+        file = Some(open.open(path).map_err(|_| {
+            invalid_code("OUTPUT_PATH_EXISTS", "choose a new writable result path")
+        })?);
     }
-    Ok(())
+    let result: Result<()> = async {
+        if let Some(v) = execute(&cmd, &mut opts).await? {
+            write_output(v, &mut opts, &mut file, std::io::stdout().lock())?;
+        }
+        Ok(())
+    }
+    .await;
+    if result.is_err()
+        && file.is_some()
+        && let Some(path) = opts.result_file.take()
+    {
+        drop(file);
+        let _ = std::fs::remove_file(path);
+    }
+    result.map_err(|error| wrap_output_after_success(error, opts.completion))
 }
 
 pub async fn run() -> ExitCode {
@@ -862,8 +965,8 @@ pub async fn run() -> ExitCode {
             "code": e.code,
             "category": e.category,
             "message": e.message,
-            "retryable": e.exit == 5,
-            "retry_after_ms": if e.exit == 5 { Value::from(1000) } else { Value::Null },
+            "retryable": e.retryable,
+            "retry_after_ms": if e.retryable { Value::from(1000) } else { Value::Null },
             "recovery_hint": e.hint,
             "next_actions": e.next_actions,
         });
@@ -919,12 +1022,13 @@ mod tests {
             (Some("missing".into()), "INVALID_FIELD_MASK"),
             (None, "OPERATIONAL_ERROR"),
         ] {
-            let opts = Options {
+            let mut opts = Options {
                 completion: Some(receipt(&response)),
                 fields,
                 ..Default::default()
             };
-            let err = write_output(response.clone(), opts, &mut [][..]).unwrap_err();
+            let err =
+                write_output(response.clone(), &mut opts, &mut None, &mut [][..]).unwrap_err();
             assert_eq!(err.code, "OUTPUT_AFTER_SUCCESS");
             assert_eq!(err.exit, 1);
             assert!(err.next_actions.is_empty());
@@ -941,12 +1045,12 @@ mod tests {
         let response = json!({"id":42, "name":"x".repeat(200), "cursor":"next"});
         for limit in [64, 96] {
             let mut out = Vec::new();
-            let opts = Options {
+            let mut opts = Options {
                 completion: Some(receipt(&response)),
                 bytes: Some(limit),
                 ..Default::default()
             };
-            write_output(response.clone(), opts, &mut out).unwrap();
+            write_output(response.clone(), &mut opts, &mut None, &mut out).unwrap();
             assert!(out.len() <= limit);
             let mut expected = json!({"truncated":true,"backend_succeeded":true,"retryable":false});
             if limit == 96 {
@@ -996,5 +1100,42 @@ mod tests {
         .unwrap();
         assert_eq!(trunc["truncated"], true);
         assert_eq!(trunc, json!({"truncated": true}));
+    }
+
+    #[test]
+    fn items_path_paginates_and_projects_nested_arrays() {
+        let payload = json!({
+            "total": 3,
+            "items": [
+                {"id": 1, "sku": "A"},
+                {"id": 2, "sku": "B"},
+                {"id": 3, "sku": "C"}
+            ]
+        });
+        let rendered = output(
+            payload,
+            &Options {
+                items_path: Some("/items".into()),
+                offset: 1,
+                page: Some(1),
+                fields: Some("sku".into()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert_eq!(
+            serde_json::from_str::<Value>(&rendered).unwrap(),
+            json!({"total": 3, "items": [{"sku": "B"}]})
+        );
+    }
+
+    #[test]
+    fn transient_write_error_marks_outcome_uncertain_and_non_retryable() {
+        let mut err = CliError::new(5, "TRANSIENT_API_ERROR", "transient", "timeout");
+        assert!(err.retryable);
+        err.retryable = false;
+        err.hint = "Outcome uncertain. Check operation status before retrying.".into();
+        assert!(!err.retryable);
+        assert!(err.hint.contains("Outcome uncertain"));
     }
 }

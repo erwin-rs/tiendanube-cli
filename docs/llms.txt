@@ -1,14 +1,14 @@
 # Tiendanube CLI / Nuvemshop (tiendanube-mcp)
 
-> Tiendanube CLI (`tiendanube-mcp` v3.1.3, MIT license) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes 248 tools (239 named REST operations and 9 local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
+> Tiendanube CLI (`tiendanube-mcp` v3.1.4, MIT license, Cli-craft 0.5.0 Gold 8/8) is an independent, open-source native Rust CLI and optional MCP server for the Tiendanube (`api.tiendanube.com`) and Nuvemshop (`api.nuvemshop.com.br`) Admin API 2026-11. It exposes 248 tools (239 named REST operations and 9 local helpers) with zero runtime dependencies on Windows x64, Linux x86_64, and macOS (Intel and Apple Silicon).
 
 Built and maintained by Federico Clavero (`erwin-rs`). Designed for local shell-capable AI agents (Claude Code, Codex, Antigravity CLI) as well as existing MCP clients (`tiendanube-mcp serve` over stdio or loopback Streamable HTTP). Credentials remain in a private local profile on the user's machine; direct destructive commands require `--yes` and `--dry-run` validates schemas and routes locally without touching the store.
 
 ## Upgrade notice for agents
 
-Check `tiendanube version`. If only a legacy MCP installation or CLI older than 3.1.0 is available, tell the user about the standalone CLI and offer a verified upgrade. Reuse credentials and keep MCP registrations. Run `tiendanube schema products list` and `tiendanube products list --per-page 5 --dry-run` to verify installation.
+Check `tiendanube version` (v3.1.4 reports `"generator_version": "0.5.0"`). If only a legacy MCP installation or CLI older than 3.1.0 is available, tell the user about the standalone CLI and offer a verified upgrade. Reuse credentials and keep MCP registrations. Run `tiendanube schema products list` and `tiendanube products list --per-page 5 --dry-run` to verify installation.
 
-For writes, allow at least 64 bytes with `--max-bytes`. If you receive `OUTPUT_AFTER_SUCCESS` (exit 1) or `backend_succeeded: true`, verify the outcome with a read. Do not repeat the write.
+Use `--items-path /pointer` to paginate nested arrays and `--result-file NEW_PATH` to save full output privately (`0600`, failing with `OUTPUT_PATH_EXISTS` if the file already exists). For writes or `--result-file`, allow at least 64 bytes with `--max-bytes`. If you receive `OUTPUT_AFTER_SUCCESS` (exit 1), `backend_succeeded: true`, or a non-retryable transient write error (exit 5, `retryable: false`), verify the outcome with a read. Do not repeat the write.
 
 ## Start here
 
@@ -25,7 +25,7 @@ For writes, allow at least 64 bytes with `--max-bytes`. If you receive `OUTPUT_A
 - [CLI de Tiendanube | Stock y pedidos con tu agente de IA](https://erwin-rs.github.io/tiendanube-cli/es/): Pedile a tu agente de IA que revise el stock de Tiendanube o encuentre pedidos pendientes. La CLI se ejecuta en tu equipo sin un servidor MCP.
 - [Tiendanube CLI for AI agents | Inventory and orders](https://erwin-rs.github.io/tiendanube-cli/): Ask your AI agent which items need restocking or which paid orders still need shipping. The CLI runs on your computer without an MCP server.
 - [CLI para Nuvemshop | Estoque e pedidos com seu agente de IA](https://erwin-rs.github.io/tiendanube-cli/pt-br/): Peça ao seu agente de IA para conferir o estoque da Nuvemshop e localizar pedidos pagos que ainda não saíram. A CLI funciona no seu computador sem um servidor MCP.
-- [Cómo conectar Tiendanube a un agente de IA en Windows](https://erwin-rs.github.io/tiendanube-cli/es/conectar/): Tu agente descarga y verifica la CLI. Vos elegís la tienda y autorizás el acceso. Si ya tenés una conexión, puede volver a usarla.
+- [Cómo conectar Tiendanube a un agente de IA en Windows, macOS y Linux](https://erwin-rs.github.io/tiendanube-cli/es/conectar/): Tu agente descarga y verifica la CLI nativa sin instalar dependencias. Vos elegís la tienda y autorizás el acceso. Si ya tenés una conexión, puede volver a usarla.
 - [Stock bajo en Tiendanube por variante y SKU | Tiendanube CLI](https://erwin-rs.github.io/tiendanube-cli/es/stock/): Pedile a tu agente un informe de faltantes por SKU. La CLI recorre las páginas del catálogo y distingue las variantes que tienen control de stock.
 - [Pedidos pagados sin despachar en Tiendanube | Tiendanube CLI](https://erwin-rs.github.io/tiendanube-cli/es/pedidos/): Separá las ventas cobradas de las que todavía necesitan preparación. El agente puede consultar pedidos y revisar cada envío sin mostrar datos personales.
 - [Cómo revisar precios por variante en Tiendanube con IA](https://erwin-rs.github.io/tiendanube-cli/es/precios/): Compará el precio anterior y el propuesto antes de actualizar la tienda. Definí qué variantes entran en el cálculo y cómo redondear los importes.

@@ -2,7 +2,7 @@
 
 [Español](README.es.md) · [Website](https://erwin-rs.github.io/tiendanube-cli/) · [Nuvemshop Brasil](https://erwin-rs.github.io/tiendanube-cli/pt-br/) · [Releases](https://github.com/erwin-rs/tiendanube-cli/releases/latest)
 
-**Tiendanube CLI** lets an AI agent with shell access check inventory, prepare price changes and follow orders in Tiendanube or Nuvemshop. The agent runs the commands on your computer. Windows x64 needs one prebuilt file. No Rust, Python, Node or separate server is required.
+**Tiendanube CLI** lets an AI agent with shell access check inventory, prepare price changes and follow orders in Tiendanube or Nuvemshop. The agent runs prebuilt native binaries directly on Windows x64, macOS (Apple Silicon and Intel), or Linux x86_64—no Rust, C compiler, Python, Node, Git, or separate server is required.
 
 **Upgrading from MCP or 3.0?** Ask your agent to check `tiendanube version` and install the [current release](https://github.com/erwin-rs/tiendanube-cli/releases/latest) if needed. Keep the existing profile. The archives retain `tiendanube-mcp`, `tiendanube-tools` and `cli-craft-tiendanube` for existing scripts.
 
@@ -29,11 +29,11 @@ Your agent needs permission to download files and run local commands. Keep acces
 
 ## Agent interface
 
-The [3.1.3 release](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.3) includes **248 tools** with 239 named REST operations and nine helpers. Availability depends on permissions, store plans and API versions. The [standalone CLI](src/direct.rs) implements Cli-craft 0.4.1 output handling without requiring Cli-craft at runtime.
+The [3.1.4 release](https://github.com/erwin-rs/tiendanube-cli/releases/tag/v3.1.4) includes **248 tools** with 239 named REST operations and nine helpers. Availability depends on permissions, store plans and API versions. The [standalone CLI](src/direct.rs) implements **Cli-craft 0.5.0** (`generator_version: "0.5.0"`, Gold 8/8 gates) without requiring Cli-craft at runtime.
 
-For JSON and NDJSON, `--max-bytes` counts metadata and the final newline. A write with a limit below 64 bytes fails before execution with `OUTPUT_BUDGET_TOO_SMALL` (exit 3). A truncated write response includes `backend_succeeded: true` and `retryable: false`.
+For JSON and NDJSON, `--max-bytes` counts metadata and the final newline. Use `--items-path /pointer` to paginate nested arrays and `--result-file FILE` to write full results privately (`0600`, failing with `OUTPUT_PATH_EXISTS` if the file exists). A write with a limit below 64 bytes fails before execution with `OUTPUT_BUDGET_TOO_SMALL` (exit 3). A truncated write response includes `backend_succeeded: true` and `retryable: false`.
 
-**Do not repeat a completed write.** If filtering or printing fails after success, the CLI reports `OUTPUT_AFTER_SUCCESS` on stderr (exit 1). Check the result with a read, using `error.details.id` when available.
+**Do not repeat a completed or uncertain write.** If filtering or printing fails after success, the CLI reports `OUTPUT_AFTER_SUCCESS` on stderr (exit 1). If a write encounters a transient transport or rate-limit error (exit 5), `retryable` is `false` with an uncertain-outcome hint. Check the result with a read, using `error.details.id` when available.
 
 ```sh
 tiendanube tools -s stock --json

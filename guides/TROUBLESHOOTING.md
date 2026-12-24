@@ -17,8 +17,10 @@
 | Local image upload rejected (`only available through stdio`) | Server is running over Streamable HTTP | Run via local `stdio` (`tiendanube-mcp serve`), omit `image_files` to reuse component photos, or pass a public URL to `tiendanube_product_images_create` |
 | Brazil store returns 401/404 | Wrong API origin | Pass `--region nuvemshop` to `configure`/`login`, or set `TIENDANUBE_API_DOMAIN=https://api.nuvemshop.com.br` |
 | Order list stops at page N | Hard cap `page * per_page <= 10000` | Filter by `created_at_min`/`created_at_max` or use `since_id` |
-| `OUTPUT_AFTER_SUCCESS` (exit 1) | The write succeeded but the CLI could not filter or print its result | Do not repeat the write. Read the resource using `error.details.id` when available |
-| `OUTPUT_BUDGET_TOO_SMALL` (exit 3) | The output limit cannot fit required metadata | Increase `--max-bytes` or use `--full`. Limits below 64 bytes block writes before execution |
+| `OUTPUT_AFTER_SUCCESS` (exit 1) | The write succeeded but the CLI could not filter, save, or print its result | Do not repeat the write. Read the resource using `error.details.id` when available |
+| `TRANSIENT_API_ERROR` on write (exit 5, `retryable: false`) | Network/rate-limit failure during a mutating request left the outcome uncertain | Do not blindly retry. Inspect the store with a read-only lookup first |
+| `OUTPUT_BUDGET_TOO_SMALL` (exit 3) | The output limit cannot fit required metadata | Increase `--max-bytes`, use `--result-file FILE`, or pass `--full`. Limits below 64 bytes block writes and `--result-file` before execution |
+| `OUTPUT_PATH_EXISTS` (exit 3) | The path passed to `--result-file` already exists or is not writable | Choose a new path; `--result-file` creates a private `0600` file and never overwrites existing files |
 | Output ends with `[Output truncated...]` | 25,000-character guard | Use `fields`, smaller `per_page`, or narrower filters |
 
 ## Diagnose in seconds

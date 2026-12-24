@@ -64,7 +64,9 @@ if len(sys.argv)>1:
     samples = json.loads(Path('website/dry-run-inputs.json').read_text())
     assert set(samples) == commands
     with TemporaryDirectory() as tmp:
-        assert json.loads(subprocess.check_output([cli, '--version', '--json'], cwd=tmp))['version'] == catalog['version']
+        version_info = json.loads(subprocess.check_output([cli, '--version', '--json'], cwd=tmp))
+        assert version_info['version'] == catalog['version']
+        assert version_info['generator_version'] == '0.5.0'
         operations = json.loads(subprocess.check_output([cli, 'schema'], cwd=tmp, env={**os.environ,'TIENDANUBE_MCP_HOME':tmp}))
         assert {entry['command'] for entry in operations} == commands
         for command, values in samples.items():
